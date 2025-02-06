@@ -1,0 +1,7 @@
+{
+  "name": "ionic-vue-enhanced-components",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
