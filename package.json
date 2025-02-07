@@ -1,6 +1,5 @@
 {
   "name": "ionic-vue-enhanced-components",
-  "private": true,
   "version": "0.0.1",
   "type": "module",
   "scripts": {
@@ -11,6 +10,12 @@
     "test:unit": "vitest",
     "lint": "eslint ."
   },
+  "main": "./dist/mi-libreria-ionic-vue.umd.js",
+  "module": "./dist/mi-libreria-ionic-vue.es.js",
+  "types": "./dist/src/lib/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "dependencies": {
     "@capacitor/app": "7.0.0",
     "@capacitor/core": "7.0.1",
@@ -38,6 +43,10 @@
     "vite": "~5.2.0",
     "vitest": "^0.34.6",
     "vue-tsc": "^2.1.10"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0",
+    "@ionic/vue": "^6.0.0"
   },
   "description": "An Ionic project"
 }
