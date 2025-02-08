@@ -33,3 +33,5 @@ npm-debug.log*
 
 *.tgz
 src/views/HomePage.vue
+src/theme/variables.css
+src/main.ts
