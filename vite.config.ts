@@ -19,8 +19,8 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, "src/lib/index.ts"),
-      name: "MiLibreriaIonicVue",
-      fileName: (format) => `mi-libreria-ionic-vue.${format}.js`,
+      name: "IonicExtraComponents",
+      fileName: (format) => `ionic-extra-components.${format}.js`,
     },
     rollupOptions: {
       external: ["vue", "@ionic/vue"],
