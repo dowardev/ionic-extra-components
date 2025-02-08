@@ -1,5 +1,5 @@
 {
-  "name": "ionic-vue-enhanced-components",
+  "name": "vue-enhanced-ionic-components",
   "version": "0.0.1",
   "type": "module",
   "scripts": {
@@ -22,10 +22,8 @@
     "@capacitor/haptics": "7.0.0",
     "@capacitor/keyboard": "7.0.0",
     "@capacitor/status-bar": "7.0.0",
-    "@ionic/vue": "^8.0.0",
     "@ionic/vue-router": "^8.0.0",
     "ionicons": "^7.0.0",
-    "vue": "^3.3.0",
     "vue-router": "^4.2.0"
   },
   "devDependencies": {
@@ -41,12 +39,13 @@
     "terser": "^5.4.0",
     "typescript": "~5.6.2",
     "vite": "~5.2.0",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
     "vitest": "^0.34.6",
     "vue-tsc": "^2.1.10"
   },
   "peerDependencies": {
-    "vue": "^3.0.0",
-    "@ionic/vue": "^6.0.0"
+    "@ionic/vue": "^8.0.0",
+    "vue": "^3.3.0"
   },
   "description": "An Ionic project"
 }

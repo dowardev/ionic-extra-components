@@ -3,9 +3,10 @@
 import vue from "@vitejs/plugin-vue";
 import path, { resolve } from "path";
 import { defineConfig } from "vite";
+import cssInjectedByJsPlugin from "vite-plugin-css-injected-by-js";
 
 export default defineConfig({
-  plugins: [vue()], // Elimina legacy() de aquí
+  plugins: [vue(), cssInjectedByJsPlugin()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -18,8 +19,11 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, "src/lib/index.ts"),
-      name: "MiLibreriaIonicVue", // Nombre global de la librería (para UMD)
+      name: "MiLibreriaIonicVue",
       fileName: (format) => `mi-libreria-ionic-vue.${format}.js`,
+    },
+    rollupOptions: {
+      external: ["vue", "@ionic/vue"],
     },
   },
 });
