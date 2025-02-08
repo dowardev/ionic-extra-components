@@ -3,11 +3,12 @@
     :style="{ border: '1px solid ' + borderCardColor }"
     :color="props.background ? props.color : ''"
   >
-    <ion-row>
+    <ion-row class="ion-padding-start">
       <ion-col>
         <div style="display: flex">
           <div style="display: flex; align-items: center">
             <div
+              v-if="$slots.icon"
               style="
                 border-radius: 50%;
                 display: flex;
@@ -33,7 +34,7 @@
                 <slot name="title"></slot>
               </ion-card-title>
 
-              <ion-card-subtitle>
+              <ion-card-subtitle v-if="$slots['sub-title']">
                 <slot name="sub-title"></slot>
               </ion-card-subtitle>
             </ion-card-header>
@@ -42,7 +43,7 @@
       </ion-col>
     </ion-row>
 
-    <ion-row>
+    <ion-row v-if="$slots.content">
       <ion-col size="11">
         <ion-card-content>
           <div>
