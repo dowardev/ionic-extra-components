@@ -1,7 +1,7 @@
 <template>
   <ion-card
-    class="ion-padding no-shadow"
-    :style="{ border: '1px solid ' + borderColor, 'background-color': tint }"
+    :style="{ border: '1px solid ' + borderCardColor }"
+    :color="props.background ? props.color : ''"
   >
     <ion-row>
       <ion-col>
@@ -17,8 +17,9 @@
                 align-items: center;
               "
               :style="{
-                'background-color': iconContainerColor,
-                color: iconColor,
+                'background-color': !props.background ? colorF : 'white',
+                border: !props.background ? '1px solid' + colorF : '',
+                color: props.background ? colorF : 'white',
               }"
               class="ion-padding"
             >
@@ -28,11 +29,11 @@
 
           <div>
             <ion-card-header>
-              <ion-card-title :style="{ color: text.title }">
+              <ion-card-title>
                 <slot name="title"></slot>
               </ion-card-title>
 
-              <ion-card-subtitle :style="{ color: text.subtitle }">
+              <ion-card-subtitle>
                 <slot name="sub-title"></slot>
               </ion-card-subtitle>
             </ion-card-header>
@@ -44,7 +45,7 @@
     <ion-row>
       <ion-col size="11">
         <ion-card-content>
-          <div :style="{ color: text.content }">
+          <div>
             <slot name="content"></slot>
           </div>
         </ion-card-content>
@@ -69,69 +70,45 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  shadow: {
+    type: Boolean,
+    default: true,
+  },
 });
 
 // vars
 const colorF = ref("");
-const borderColor = ref("transparent");
-const tint = ref("");
-const iconContainerColor = ref("");
-const iconColor = ref("");
-const text = reactive({ title: "", subtitle: "", content: "" });
+const colorShade = ref("");
+const borderCardColor = ref("transparent");
 // end vars
 
 // life
 onMounted(() => {
-  updateColors(props.color, props.background, props.border);
+  updateColors(props.color, props.border);
 });
 
 watch(
   () => props,
   (newValue) => {
-    updateColors(newValue.color, newValue.background, newValue.border);
+    updateColors(newValue.color, newValue.border);
   },
   { deep: true },
 );
 // end life
 
 // functions
-function updateColors(
-  colorName: string,
-  useBackground: boolean,
-  useBorder: boolean,
-) {
+function updateColors(colorName: string, useBorder: boolean) {
   colorF.value = getComputedStyle(document.documentElement).getPropertyValue(
     `--ion-color-${colorName}`,
   );
-  iconContainerColor.value = colorF.value;
-  iconColor.value = "white";
+  colorShade.value = getComputedStyle(
+    document.documentElement,
+  ).getPropertyValue(`--ion-color-${colorName}-shade`);
 
-  const r = parseInt(colorF.value.slice(1, 3), 16);
-  const g = parseInt(colorF.value.slice(3, 5), 16);
-  const b = parseInt(colorF.value.slice(5, 7), 16);
-
-  if (useBackground) {
-    tint.value = getComputedStyle(document.documentElement).getPropertyValue(
-      `--ion-color-${colorName}-tint`,
-    );
-    iconContainerColor.value = "white";
-    iconColor.value = colorF.value;
-    text.title = text.subtitle = text.content = "white";
+  if (useBorder) {
+    borderCardColor.value = colorShade.value;
   } else {
-    tint.value = "";
-    text.title = text.subtitle = text.content = "";
-  }
-
-  if (useBorder && !useBackground) {
-    borderColor.value = `rgba(${r}, ${g}, ${b}, 1)`;
-  } else {
-    borderColor.value = "transparent";
+    borderCardColor.value = "transparent";
   }
 }
 </script>
-
-<style scoped>
-ion-card {
-  box-shadow: none;
-}
-</style>
