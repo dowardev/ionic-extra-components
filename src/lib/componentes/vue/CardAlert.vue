@@ -1,7 +1,6 @@
 <template>
   <ion-card
     class="ion-padding no-shadow"
-    style="border: 1px solid red"
     :style="{ border: '1px solid ' + borderColor, 'background-color': tint }"
   >
     <ion-row>
@@ -21,7 +20,7 @@
                 'background-color': iconContainerColor,
                 color: iconColor,
               }"
-              class="ion-pading"
+              class="ion-padding"
             >
               <slot name="icon"></slot>
             </div>
@@ -33,7 +32,7 @@
                 <slot name="title"></slot>
               </ion-card-title>
 
-              <ion-card-subtitle :style="{ color: text.title }">
+              <ion-card-subtitle :style="{ color: text.subtitle }">
                 <slot name="sub-title"></slot>
               </ion-card-subtitle>
             </ion-card-header>
@@ -45,7 +44,7 @@
     <ion-row>
       <ion-col size="11">
         <ion-card-content>
-          <div :style="{ color: text.title }">
+          <div :style="{ color: text.content }">
             <slot name="content"></slot>
           </div>
         </ion-card-content>
@@ -57,11 +56,9 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref, watch } from "vue";
 
-// props component
 const props = defineProps({
   color: {
     type: String,
-    required: false,
     default: "primary",
   },
   border: {
@@ -85,8 +82,26 @@ const text = reactive({ title: "", subtitle: "", content: "" });
 
 // life
 onMounted(() => {
+  updateColors(props.color, props.background, props.border);
+});
+
+watch(
+  () => props,
+  (newValue) => {
+    updateColors(newValue.color, newValue.background, newValue.border);
+  },
+  { deep: true },
+);
+// end life
+
+// functions
+function updateColors(
+  colorName: string,
+  useBackground: boolean,
+  useBorder: boolean,
+) {
   colorF.value = getComputedStyle(document.documentElement).getPropertyValue(
-    `--ion-color-${props.color}`,
+    `--ion-color-${colorName}`,
   );
   iconContainerColor.value = colorF.value;
   iconColor.value = "white";
@@ -95,64 +110,24 @@ onMounted(() => {
   const g = parseInt(colorF.value.slice(3, 5), 16);
   const b = parseInt(colorF.value.slice(5, 7), 16);
 
-  if (props.background) {
+  if (useBackground) {
     tint.value = getComputedStyle(document.documentElement).getPropertyValue(
-      `--ion-color-${props.color}-tint`,
+      `--ion-color-${colorName}-tint`,
     );
     iconContainerColor.value = "white";
     iconColor.value = colorF.value;
-
-    text.title = "white";
-    text.subtitle = "white";
-    text.content = "white";
-  }
-
-  if (props.border && props.background == false) {
-    borderColor.value = `rgba(${r}, ${g}, ${b}, 1)`;
-  }
-});
-watch(
-  () => props,
-  (newValue) => {
-    console.log(newValue);
-    colorF.value = "";
-    borderColor.value = "transparent";
+    text.title = text.subtitle = text.content = "white";
+  } else {
     tint.value = "";
-    iconContainerColor.value = "";
-    iconColor.value = "";
-    text.title = "";
-    text.subtitle = "";
-    text.content = "";
+    text.title = text.subtitle = text.content = "";
+  }
 
-    colorF.value = getComputedStyle(document.documentElement).getPropertyValue(
-      `--ion-color-${newValue.color}`,
-    );
-    iconContainerColor.value = colorF.value;
-    iconColor.value = "white";
-
-    const r = parseInt(colorF.value.slice(1, 3), 16);
-    const g = parseInt(colorF.value.slice(3, 5), 16);
-    const b = parseInt(colorF.value.slice(5, 7), 16);
-
-    if (newValue.background) {
-      tint.value = getComputedStyle(document.documentElement).getPropertyValue(
-        `--ion-color-${newValue.color}-tint`,
-      );
-      iconContainerColor.value = "white";
-      iconColor.value = colorF.value;
-
-      text.title = "white";
-      text.subtitle = "white";
-      text.content = "white";
-    }
-
-    if (newValue.border && newValue.background == false) {
-      borderColor.value = `rgba(${r}, ${g}, ${b}, 1)`;
-    }
-  },
-  { deep: true },
-);
-// end life
+  if (useBorder && !useBackground) {
+    borderColor.value = `rgba(${r}, ${g}, ${b}, 1)`;
+  } else {
+    borderColor.value = "transparent";
+  }
+}
 </script>
 
 <style scoped>
