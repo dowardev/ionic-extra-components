@@ -1,7 +1,10 @@
 <template>
   <ion-button
     :mode="props.mode"
-    :class="config.status ? 'btn-refresh-expanded' : 'btn-refresh-normal'"
+    :class="[
+      config.status ? 'btn-refresh-expanded' : 'btn-refresh-normal',
+      config.shadow == false ? 'no-shadow' : '',
+    ]"
     :disabled="config.disabled"
     :fill="config.fill"
     :color="config.color"
@@ -44,6 +47,7 @@ const props = withDefaults(
     mode?: "md" | "ios" | "";
     disabled?: boolean;
     fill?: "clear" | "outline" | "solid" | "default";
+    shadow?: boolean;
   }>(),
   {
     status: false,
@@ -51,6 +55,7 @@ const props = withDefaults(
     mode: "",
     disabled: false,
     fill: "solid",
+    shadow: true,
   },
 );
 defineExpose({ updateConfig });
@@ -63,6 +68,7 @@ const config = reactive({
   color: props.color,
   mode: props.mode,
   disabled: props.disabled,
+  shadow: props.shadow,
 });
 // end vars
 
@@ -83,6 +89,12 @@ watch(
   () => props.color,
   (newValue) => {
     config.color = newValue;
+  },
+);
+watch(
+  () => props.shadow,
+  (newValue) => {
+    config.shadow = newValue;
   },
 );
 // end life
@@ -122,5 +134,8 @@ function updateConfig(params: {
 .fade-refresh-enter,
 .fade-refresh-leave-to {
   opacity: 0;
+}
+.no-shadow {
+  --box-shadow: none;
 }
 </style>

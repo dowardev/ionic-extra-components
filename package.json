@@ -1,5 +1,5 @@
 {
-  "name": "vue-enhanced-ionic-components",
+  "name": "ionic-extra-components",
   "version": "0.0.1",
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "test:unit": "vitest",
     "lint": "eslint ."
   },
-  "main": "./dist/mi-libreria-ionic-vue.umd.js",
-  "module": "./dist/mi-libreria-ionic-vue.es.js",
+  "main": "./dist/ionic-extra-components.umd.js",
+  "module": "./dist/ionic-extra-components.es.js",
   "types": "./dist/src/lib/index.d.ts",
   "files": [
     "dist"
