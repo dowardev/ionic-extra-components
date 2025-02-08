@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 - 2025-02-08
+
+### Added
+
+- Added CardAlert.
+
 ## 0.2.0 - 2025-02-08
 
 ### Added
