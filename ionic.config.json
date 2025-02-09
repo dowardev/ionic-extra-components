@@ -1,0 +1,7 @@
+{
+  "name": "ionic-components-lading",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
