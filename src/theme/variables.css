@@ -1,2 +1,19 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
+
+@font-face {
+  font-family: "OpenSans-Regular";
+  src: url("@/assets/fonts/open_sans/static/OpenSans/OpenSans-Regular.ttf");
+}
+@font-face {
+  font-family: "OpenSans-Medium";
+  src: url("@/assets/fonts/open_sans/static/OpenSans/OpenSans-Medium.ttf");
+}
+@font-face {
+  font-family: "Comfortaa-Bold";
+  src: url("@/assets/fonts/comfortaa/Comfortaa-Bold.ttf");
+}
+@font-face {
+  font-family: "Comfortaa-Light";
+  src: url("@/assets/fonts/comfortaa/Comfortaa-Light.ttf");
+}
