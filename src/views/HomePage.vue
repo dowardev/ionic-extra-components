@@ -20,7 +20,7 @@
           background-color: #f4f5f8;
         "
       >
-        <ion-col size="4">
+        <ion-col size="12">
           <ion-row>
             <ion-col>
               <p
