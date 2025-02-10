@@ -1,7 +1,7 @@
 <template>
   <ion-row>
     <ion-col>
-      <ion-item lines="full">
+      <ion-item style="background: transparent" lines="full">
         <ion-select interface="popover" label="Variante" value="vue">
           <ion-select-option value="vue"> Vue </ion-select-option>
           <ion-select-option disabled value="angular">
