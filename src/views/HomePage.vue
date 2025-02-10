@@ -20,7 +20,7 @@
           background-color: #f4f5f8;
         "
       >
-        <ion-col size="12">
+        <ion-col size="12" size-md="10" size-lg="5">
           <ion-row>
             <ion-col>
               <p
@@ -45,9 +45,9 @@
             </ion-col>
           </ion-row>
 
-          <ion-row style="height: 100%; display: flex; align-items: center">
+          <ion-row style="display: flex; align-items: center">
             <ion-col style="display: flex; justify-content: center">
-              <p>Compatible las variantes:</p>
+              <p>Compatible con las variantes:</p>
             </ion-col>
 
             <ion-col>
