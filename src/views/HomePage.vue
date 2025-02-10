@@ -87,7 +87,10 @@
 
           <ion-row>
             <ion-col style="display: flex; justify-content: center">
-              <ion-button fill="outline">
+              <ion-button
+                fill="outline"
+                @click="$router.push({ name: 'ComponentsPage' })"
+              >
                 Docs
                 <ion-icon :icon="chevronForwardOutline"></ion-icon>
               </ion-button>
@@ -100,15 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IonContent,
-  IonHeader,
-  IonPage,
-  IonTitle,
-  IonToolbar,
-  IonIcon,
-  IonButton,
-} from "@ionic/vue";
+import { IonContent, IonPage, IonIcon, IonButton } from "@ionic/vue";
 
 // media
 import IonicLogo from "@/assets/Ionic.png";
