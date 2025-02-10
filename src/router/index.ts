@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "@ionic/vue-router";
 import { RouteRecordRaw } from "vue-router";
 import HomePage from "../views/HomePage.vue";
 import ComponentsPage from "../views/ComponentsPage.vue";
+import ButtonExpandComponent from "@/components/ButtonExpandComponent.vue";
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -17,6 +18,13 @@ const routes: Array<RouteRecordRaw> = [
     path: "/components",
     name: "ComponentsPage",
     component: ComponentsPage,
+    children: [
+      {
+        path: "button-expand",
+        name: "ButtonExpandComponent",
+        component: ButtonExpandComponent,
+      },
+    ],
   },
 ];
 

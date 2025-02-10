@@ -233,257 +233,28 @@
 
     <ion-row>
       <ion-col>
-        <!-- color -->
-        <ion-row>
+        <ion-row v-for="(table, index) in tables" :key="index">
           <ion-col>
             <ion-row>
               <ion-col>
-                <h3>Color</h3>
+                <h3>{{ table.title }}</h3>
               </ion-col>
             </ion-row>
 
             <table style="border: 1px solid #b3b4b7">
               <tbody>
-                <tr style="border-bottom: 1px solid #b3b3b3">
+                <tr
+                  v-for="(row, rowIndex) in table.rows"
+                  :key="rowIndex"
+                  style="border-bottom: 1px solid #b3b3b3"
+                >
                   <td
                     class="ion-padding"
                     style="border-right: 1px solid #b3b4b7"
                   >
-                    <strong>Descripción</strong>
+                    <strong>{{ row.label }}</strong>
                   </td>
-
-                  <td class="ion-padding">
-                    Le indica al componente el color a usar.Default options are:
-                    "primary", "secondary", "tertiary", "success", "warning",
-                    "danger", "light", "medium", and "dark". For more
-                    information on colors, see theming.
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Atributo</strong>
-                  </td>
-
-                  <td class="ion-padding">color</td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Tipo</strong>
-                  </td>
-
-                  <td class="ion-padding">
-                    "danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜
-                    "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜
-                    string ｜ undefined
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Por defecto</strong>
-                  </td>
-
-                  <td class="ion-padding">primary</td>
-                </tr>
-              </tbody>
-            </table>
-          </ion-col>
-        </ion-row>
-
-        <!-- mode -->
-        <ion-row>
-          <ion-col>
-            <ion-row>
-              <ion-col>
-                <h3>Modo</h3>
-              </ion-col>
-            </ion-row>
-
-            <table style="border: 1px solid #b3b4b7">
-              <tbody>
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Descripción</strong>
-                  </td>
-
-                  <td class="ion-padding">
-                    El modo determina qué estilos de plataforma utilizar.
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Atributo</strong>
-                  </td>
-
-                  <td class="ion-padding">mode</td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Tipo</strong>
-                  </td>
-
-                  <td class="ion-padding">"ios" ｜ "md"</td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Por defecto</strong>
-                  </td>
-
-                  <td class="ion-padding">md</td>
-                </tr>
-              </tbody>
-            </table>
-          </ion-col>
-        </ion-row>
-
-        <!-- disabled -->
-        <ion-row>
-          <ion-col>
-            <ion-row>
-              <ion-col>
-                <h3>Deshabilitado</h3>
-              </ion-col>
-            </ion-row>
-
-            <table style="border: 1px solid #b3b4b7">
-              <tbody>
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Descripción</strong>
-                  </td>
-
-                  <td class="ion-padding">
-                    Si es verdadero, el usuario no puede interactuar con el
-                    botón.
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Atributo</strong>
-                  </td>
-
-                  <td class="ion-padding">disabled</td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Tipo</strong>
-                  </td>
-
-                  <td class="ion-padding">boolean</td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Por defecto</strong>
-                  </td>
-
-                  <td class="ion-padding">false</td>
-                </tr>
-              </tbody>
-            </table>
-          </ion-col>
-        </ion-row>
-
-        <!-- fill -->
-        <ion-row>
-          <ion-col>
-            <ion-row>
-              <ion-col>
-                <h3>Relleno</h3>
-              </ion-col>
-            </ion-row>
-
-            <table style="border: 1px solid #b3b4b7">
-              <tbody>
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Descripción</strong>
-                  </td>
-
-                  <td class="ion-padding">
-                    Establezca el valor "transparente" para un botón
-                    transparente que se parezca a un botón plano, el valor
-                    "contorno" para un botón transparente con borde o el valor
-                    "sólido" para un botón con fondo relleno.
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Atributo</strong>
-                  </td>
-
-                  <td class="ion-padding">disabled</td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Tipo</strong>
-                  </td>
-
-                  <td class="ion-padding">
-                    "clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid #b3b3b3">
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>Por defecto</strong>
-                  </td>
-
-                  <td class="ion-padding">solid</td>
+                  <td class="ion-padding">{{ row.value }}</td>
                 </tr>
               </tbody>
             </table>
@@ -501,6 +272,65 @@ import { ref } from "vue";
 
 // vars
 const statusButtonBasic = ref(false);
+const tables = [
+  {
+    title: "Color",
+    rows: [
+      {
+        label: "Descripción",
+        value:
+          'Le indica al componente el color a usar. Default options are: "primary", "secondary", "tertiary", "success", "warning", "danger", "light", "medium", and "dark". For more information on colors, see theming.',
+      },
+      { label: "Atributo", value: "color" },
+      {
+        label: "Tipo",
+        value:
+          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
+      },
+      { label: "Por defecto", value: "primary" },
+    ],
+  },
+  {
+    title: "Modo",
+    rows: [
+      {
+        label: "Descripción",
+        value: "El modo determina qué estilos de plataforma utilizar.",
+      },
+      { label: "Atributo", value: "mode" },
+      { label: "Tipo", value: '"ios" ｜ "md"' },
+      { label: "Por defecto", value: "md" },
+    ],
+  },
+  {
+    title: "Deshabilitado",
+    rows: [
+      {
+        label: "Descripción",
+        value: "Si es verdadero, el usuario no puede interactuar con el botón.",
+      },
+      { label: "Atributo", value: "disabled" },
+      { label: "Tipo", value: "boolean" },
+      { label: "Por defecto", value: "false" },
+    ],
+  },
+  {
+    title: "Relleno",
+    rows: [
+      {
+        label: "Descripción",
+        value:
+          'Establezca el valor "transparente" para un botón transparente que se parezca a un botón plano, el valor "contorno" para un botón transparente con borde o el valor "sólido" para un botón con fondo relleno.',
+      },
+      { label: "Atributo", value: "fill" },
+      {
+        label: "Tipo",
+        value: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
+      },
+      { label: "Por defecto", value: "solid" },
+    ],
+  },
+];
 // end vars
 
 // functions

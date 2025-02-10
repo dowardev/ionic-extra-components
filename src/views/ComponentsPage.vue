@@ -23,7 +23,7 @@
         >
           <ion-row style="display: flex; justify-content: center">
             <ion-col size="12" size-lg="6">
-              <div>
+              <div v-if="$route.name == 'ButtonExpandComponent'">
                 <ButtoneExpandComponent />
               </div>
             </ion-col>
