@@ -14,18 +14,36 @@
   </ion-row>
 
   <ion-row>
-    <ion-col
-      :class="{
-        'menu-option-selected': $route.name == 'ButtonExpandComponent',
-      }"
-    >
-      <ion-item
-        button
-        @click="$router.push({ name: 'ButtonExpandComponent' })"
-        lines="none"
+    <ion-col>
+      <!-- introduction -->
+      <div
+        :class="{
+          'menu-option-selected': $route.name == 'IntroComponent',
+        }"
       >
-        <ion-label>Button Expand</ion-label>
-      </ion-item>
+        <ion-item
+          button
+          @click="$router.push({ name: 'IntroComponent' })"
+          lines="none"
+        >
+          <ion-label>introducción</ion-label>
+        </ion-item>
+      </div>
+
+      <!-- button expand -->
+      <div
+        :class="{
+          'menu-option-selected': $route.name == 'ButtonExpandComponent',
+        }"
+      >
+        <ion-item
+          button
+          @click="$router.push({ name: 'ButtonExpandComponent' })"
+          lines="none"
+        >
+          <ion-label>Button Expand</ion-label>
+        </ion-item>
+      </div>
     </ion-col>
   </ion-row>
 </template>

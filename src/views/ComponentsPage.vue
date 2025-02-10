@@ -13,6 +13,7 @@
         </ion-header>
 
         <ion-content>
+          <!-- components list -->
           <ComponentsListComponent />
         </ion-content>
       </ion-menu>
@@ -44,6 +45,12 @@
             >
               <ion-row style="display: flex; justify-content: center">
                 <ion-col size="12" size-md="10" size-lg="6">
+                  <!-- intro -->
+                  <div v-if="$route.name === 'IntroComponent'">
+                    <IntroComponent />
+                  </div>
+
+                  <!-- button expand -->
                   <div v-if="$route.name === 'ButtonExpandComponent'">
                     <ButtoneExpandComponent />
                   </div>
@@ -71,6 +78,7 @@ import { onMounted } from "vue";
 // components
 import ComponentsListComponent from "@/components/ComponentsListComponent.vue";
 import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
+import IntroComponent from "@/components/IntroComponent.vue";
 
 // vars
 const route = useRoute();
@@ -81,7 +89,7 @@ const platform = isPlatform("ios") ? "ios" : "md";
 // life
 onMounted(async () => {
   if (route.name == "ComponentsPage")
-    await router.replace({ name: "ButtonExpandComponent" });
+    await router.replace({ name: "IntroComponent" });
 });
 // end life
 </script>

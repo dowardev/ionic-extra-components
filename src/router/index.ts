@@ -3,6 +3,7 @@ import { RouteRecordRaw } from "vue-router";
 import HomePage from "../views/HomePage.vue";
 import ComponentsPage from "../views/ComponentsPage.vue";
 import ButtonExpandComponent from "@/components/ButtonExpandComponent.vue";
+import IntroComponent from "@/components/IntroComponent.vue";
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -19,6 +20,11 @@ const routes: Array<RouteRecordRaw> = [
     name: "ComponentsPage",
     component: ComponentsPage,
     children: [
+      {
+        path: "introduction",
+        name: "IntroComponent",
+        component: IntroComponent,
+      },
       {
         path: "button-expand",
         name: "ButtonExpandComponent",

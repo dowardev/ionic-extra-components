@@ -27,7 +27,7 @@
     <!-- basic -->
     <ion-row>
       <ion-col>
-        <ion-card class="border">
+        <ion-card class="border-1">
           <ion-card-header>
             <ion-card-title>Básico</ion-card-title>
           </ion-card-header>
@@ -389,11 +389,3 @@ function toggleButtonFill(params: { name: string }) {
     statusButtonFill.example3 = !statusButtonFill.example3;
 }
 </script>
-
-<style scoped>
-ion-card.border {
-  box-shadow:
-    rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
-}
-</style>
