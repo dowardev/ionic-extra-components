@@ -7,7 +7,7 @@
     >
       <ion-header mode="ios" class="ion-no-border">
         <ion-toolbar>
-          <ion-title> Ionic components</ion-title>
+          <ion-title> Ionic components </ion-title>
         </ion-toolbar>
       </ion-header>
 

@@ -73,9 +73,9 @@
             </p>
 
             <LoadButton
-              :status="statusButtonBasic"
               :color="'primary'"
-              @click="toggleButton({ name: 'basic' })"
+              :status="statusButtonColor.example1"
+              @click="toggleButtonColor({ name: 'example1' })"
             >
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
@@ -85,9 +85,9 @@
             </LoadButton>
 
             <LoadButton
-              :status="statusButtonBasic"
               :color="'success'"
-              @click="toggleButton({ name: 'basic' })"
+              :status="statusButtonColor.example2"
+              @click="toggleButtonColor({ name: 'example2' })"
             >
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
@@ -97,9 +97,9 @@
             </LoadButton>
 
             <LoadButton
-              :status="statusButtonBasic"
               :color="'danger'"
-              @click="toggleButton({ name: 'basic' })"
+              :status="statusButtonColor.example3"
+              @click="toggleButtonColor({ name: 'example3' })"
             >
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
@@ -131,9 +131,9 @@
             </p>
 
             <LoadButton
-              :status="statusButtonBasic"
               :mode="'md'"
-              @click="toggleButton({ name: 'basic' })"
+              :status="statusButtonMode.example1"
+              @click="toggleButtonMode({ name: 'example1' })"
             >
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
@@ -143,9 +143,9 @@
             </LoadButton>
 
             <LoadButton
-              :status="statusButtonBasic"
               :mode="'ios'"
-              @click="toggleButton({ name: 'basic' })"
+              :status="statusButtonMode.example2"
+              @click="toggleButtonMode({ name: 'example2' })"
             >
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
@@ -169,7 +169,7 @@
           </ion-card-header>
 
           <ion-card-content>
-            <LoadButton :status="statusButtonBasic" :disabled="true">
+            <LoadButton :disabled="true">
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
               </template>
@@ -193,9 +193,9 @@
 
           <ion-card-content>
             <LoadButton
-              :status="statusButtonBasic"
               :fill="'clear'"
-              @click="toggleButton({ name: 'basic' })"
+              :status="statusButtonFill.example1"
+              @click="toggleButtonFill({ name: 'example1' })"
             >
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
@@ -205,9 +205,9 @@
             </LoadButton>
 
             <LoadButton
-              :status="statusButtonBasic"
               :fill="'outline'"
-              @click="toggleButton({ name: 'basic' })"
+              :status="statusButtonFill.example2"
+              @click="toggleButtonFill({ name: 'example2' })"
             >
               <template #icon-start>
                 <ion-icon :icon="refreshOutline"></ion-icon>
@@ -266,12 +266,31 @@
 </template>
 
 <script setup lang="ts">
-import { LoadButton } from "ionic-extra-components";
 import { refreshOutline } from "ionicons/icons";
-import { ref } from "vue";
+import { reactive, ref } from "vue";
+
+// components
+import { LoadButton } from "ionic-extra-components";
+// end components
 
 // vars
 const statusButtonBasic = ref(false);
+const statusButtonColor = reactive({
+  example1: false,
+  example2: false,
+  example3: false,
+});
+const statusButtonMode = reactive({
+  example1: false,
+  example2: false,
+  example3: false,
+});
+const statusButtonFill = reactive({
+  example1: false,
+  example2: false,
+  example3: false,
+});
+
 const tables = [
   {
     title: "Color",
@@ -338,6 +357,36 @@ function toggleButton(params: { name: string }) {
   const { name } = params;
 
   if (name == "basic") statusButtonBasic.value = !statusButtonBasic.value;
+}
+
+function toggleButtonColor(params: { name: string }) {
+  const { name } = params;
+  if (name == "example1")
+    statusButtonColor.example1 = !statusButtonColor.example1;
+  if (name == "example2")
+    statusButtonColor.example2 = !statusButtonColor.example2;
+  if (name == "example3")
+    statusButtonColor.example3 = !statusButtonColor.example3;
+}
+
+function toggleButtonMode(params: { name: string }) {
+  const { name } = params;
+  if (name == "example1")
+    statusButtonMode.example1 = !statusButtonMode.example1;
+  if (name == "example2")
+    statusButtonMode.example2 = !statusButtonMode.example2;
+  if (name == "example3")
+    statusButtonMode.example3 = !statusButtonMode.example3;
+}
+
+function toggleButtonFill(params: { name: string }) {
+  const { name } = params;
+  if (name == "example1")
+    statusButtonFill.example1 = !statusButtonFill.example1;
+  if (name == "example2")
+    statusButtonFill.example2 = !statusButtonFill.example2;
+  if (name == "example3")
+    statusButtonFill.example3 = !statusButtonFill.example3;
 }
 </script>
 
