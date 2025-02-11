@@ -32,15 +32,15 @@
                 :value="instalationOptionSelected"
                 @ion-change="instalationOptionSelected = $event.detail.value"
               >
-                <ion-segment-button value="pnpm">
+                <ion-segment-button value="pnpm" @click="instalationOptionSelected = 'pnpm'">
                   <ion-label> pnpm </ion-label>
                 </ion-segment-button>
 
-                <ion-segment-button value="npm">
+                <ion-segment-button value="npm" @click="instalationOptionSelected = 'npm'">
                   <ion-label>npm</ion-label>
                 </ion-segment-button>
 
-                <ion-segment-button value="yarn">
+                <ion-segment-button value="yarn" @click="instalationOptionSelected = 'yarn'">
                   <ion-label>yarn</ion-label>
                 </ion-segment-button>
               </ion-segment>
@@ -138,7 +138,7 @@
           </ion-item>
 
           <ion-item>
-            <ion-label>Comparteme tus ideas</ion-label>
+            <ion-label>Envíame tus ideas</ion-label>
           </ion-item>
         </ion-col>
       </ion-row>
