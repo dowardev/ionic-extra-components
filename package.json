@@ -2,7 +2,7 @@
   "name": "ionic-extra-components",
   "description": "Set of new components for Ionic Framework projects",
   "author": "dowardev",
-  "homepage": "https://ionic-components.dowar.xyz/components/button-expand",
+  "homepage": "https://ionic-components.dowar.xyz/",
   "repository": {
     "type": "git",
     "url": "https://gitlab.com/dowardev/ionic-extra-components"
