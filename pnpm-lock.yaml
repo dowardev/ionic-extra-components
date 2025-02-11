@@ -1927,7 +1927,7 @@ packages:
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
   ionic-extra-components@file:../ionic-vue-enhanced-components/ionic-extra-components-0.0.1.tgz:
-    resolution: {integrity: sha512-fTgVGer+QClOiDGm0DZAGdtAajsKnf9VeQGR/dniQjWYs436ZxKlp3MEW1vWvams7W79EgQMONsRcVgNQUyArg==, tarball: file:../ionic-vue-enhanced-components/ionic-extra-components-0.0.1.tgz}
+    resolution: {integrity: sha512-R8x0Va4sDZND88M8q6ja+zYKKo+jUcw7Vef6IHoJurmU0mmQeMbSsNQc+Vxx/g0v5M1HzahuuWY+fIFypTUYoA==, tarball: file:../ionic-vue-enhanced-components/ionic-extra-components-0.0.1.tgz}
     version: 0.0.1
     peerDependencies:
       '@ionic/vue': ^8.0.0

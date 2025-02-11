@@ -1,262 +1,228 @@
 <template>
-  <ion-row>
-    <ion-col>
-      <p>
-        <ion-text>
-          Button expand agrega la funcionalidad a un ion-button para expandirse
-        </ion-text>
-      </p>
-    </ion-col>
-  </ion-row>
+  <ComponentDocs :props-table="tables">
+    <template #introduction>
+      <ion-row>
+        <ion-col>
+          <p>
+            <ion-text>
+              Button expand agrega la funcionalidad a un ion-button para
+              expandirse
+            </ion-text>
+          </p>
+        </ion-col>
+      </ion-row>
+    </template>
 
-  <!-- example -->
-  <section>
-    <!-- use -->
-    <ion-row>
-      <ion-col>
-        <h2>Uso</h2>
-      </ion-col>
-    </ion-row>
-
-    <!-- basic -->
-    <ion-row>
-      <ion-col>
-        <ion-card class="border-1">
-          <ion-card-header>
-            <ion-card-title>Básico</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <LoadButton
-              :status="statusButtonBasic"
-              @click="toggleButton({ name: 'basic' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <!-- code -->
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-
-    <!-- color -->
-    <ion-row>
-      <ion-col>
-        <ion-card class="border-1">
-          <ion-card-header>
-            <ion-card-title>Color</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <p>
-              <ion-text>
-                Soporta los colores básicos de Ionic al igual que los creados
-                por el usuario usando la
-                <a
-                  href="https://ionicframework.com/docs/theming/colors#new-color-creator"
-                  target="_blank"
-                  >herramienta
-                </a>
-                de Ionic.
-              </ion-text>
-            </p>
-
-            <LoadButton
-              :color="'primary'"
-              :status="statusButtonColor.example1"
-              @click="toggleButtonColor({ name: 'example1' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <LoadButton
-              :color="'success'"
-              :status="statusButtonColor.example2"
-              @click="toggleButtonColor({ name: 'example2' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <LoadButton
-              :color="'danger'"
-              :status="statusButtonColor.example3"
-              @click="toggleButtonColor({ name: 'example3' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <!-- code -->
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-
-    <!-- mode -->
-    <ion-row>
-      <ion-col>
-        <ion-card class="border-1">
-          <ion-card-header>
-            <ion-card-title>Modo</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <p>
-              <ion-text>
-                Al igual que un boton de Ionic estandar este se adapata al
-                diseño del sistema operativo(md, ios)
-              </ion-text>
-            </p>
-
-            <LoadButton
-              :mode="'md'"
-              :status="statusButtonMode.example1"
-              @click="toggleButtonMode({ name: 'example1' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <LoadButton
-              :mode="'ios'"
-              :status="statusButtonMode.example2"
-              @click="toggleButtonMode({ name: 'example2' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <!-- code -->
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-
-    <!-- disabled -->
-    <ion-row>
-      <ion-col>
-        <ion-card class="border-1">
-          <ion-card-header>
-            <ion-card-title>Deshabilitar</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <LoadButton :disabled="true">
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <!-- code -->
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-
-    <!-- Relleno -->
-    <ion-row>
-      <ion-col>
-        <ion-card class="border-1">
-          <ion-card-header>
-            <ion-card-title>Relleno</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <LoadButton
-              :fill="'clear'"
-              :status="statusButtonFill.example1"
-              @click="toggleButtonFill({ name: 'example1' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <LoadButton
-              :fill="'outline'"
-              :status="statusButtonFill.example2"
-              @click="toggleButtonFill({ name: 'example2' })"
-            >
-              <template #icon-start>
-                <ion-icon :icon="refreshOutline"></ion-icon>
-              </template>
-
-              <template #message>Hola mundo</template>
-            </LoadButton>
-
-            <!-- code -->
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </section>
-
-  <!-- props -->
-  <section>
-    <ion-row>
-      <ion-col>
-        <h2>Propiedades</h2>
-      </ion-col>
-    </ion-row>
-
-    <ion-row>
-      <ion-col>
-        <ion-row v-for="(table, index) in tables" :key="index">
+    <template #examples>
+      <!-- example -->
+      <section>
+        <!-- use -->
+        <ion-row>
           <ion-col>
-            <ion-row>
-              <ion-col>
-                <h3>{{ table.title }}</h3>
-              </ion-col>
-            </ion-row>
-
-            <table style="border: 1px solid #b3b4b7">
-              <tbody>
-                <tr
-                  v-for="(row, rowIndex) in table.rows"
-                  :key="rowIndex"
-                  style="border-bottom: 1px solid #b3b3b3"
-                >
-                  <td
-                    class="ion-padding"
-                    style="border-right: 1px solid #b3b4b7"
-                  >
-                    <strong>{{ row.label }}</strong>
-                  </td>
-                  <td class="ion-padding">{{ row.value }}</td>
-                </tr>
-              </tbody>
-            </table>
+            <h2>Uso</h2>
           </ion-col>
         </ion-row>
-      </ion-col>
-    </ion-row>
-  </section>
+
+        <!-- basic -->
+        <ion-row>
+          <ion-col>
+            <ion-card class="border-1">
+              <ion-card-header>
+                <ion-card-title>Básico</ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <LoadButton
+                  :status="statusButtonBasic"
+                  @click="toggleButton({ name: 'basic' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <!-- code -->
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+        <!-- color -->
+        <ion-row>
+          <ion-col>
+            <ion-card class="border-1">
+              <ion-card-header>
+                <ion-card-title>Color</ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <p>
+                  <ion-text>
+                    Soporta los colores básicos de Ionic al igual que los
+                    creados por el usuario usando la
+                    <a
+                      href="https://ionicframework.com/docs/theming/colors#new-color-creator"
+                      target="_blank"
+                      >herramienta
+                    </a>
+                    de Ionic.
+                  </ion-text>
+                </p>
+
+                <LoadButton
+                  :color="'primary'"
+                  :status="statusButtonColor.example1"
+                  @click="toggleButtonColor({ name: 'example1' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <LoadButton
+                  :color="'success'"
+                  :status="statusButtonColor.example2"
+                  @click="toggleButtonColor({ name: 'example2' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <LoadButton
+                  :color="'danger'"
+                  :status="statusButtonColor.example3"
+                  @click="toggleButtonColor({ name: 'example3' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <!-- code -->
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+        <!-- mode -->
+        <ion-row>
+          <ion-col>
+            <ion-card class="border-1">
+              <ion-card-header>
+                <ion-card-title>Modo</ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <p>
+                  <ion-text>
+                    Al igual que un boton de Ionic estandar este se adapata al
+                    diseño del sistema operativo(md, ios)
+                  </ion-text>
+                </p>
+
+                <LoadButton
+                  :mode="'md'"
+                  :status="statusButtonMode.example1"
+                  @click="toggleButtonMode({ name: 'example1' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <LoadButton
+                  :mode="'ios'"
+                  :status="statusButtonMode.example2"
+                  @click="toggleButtonMode({ name: 'example2' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <!-- code -->
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+        <!-- disabled -->
+        <ion-row>
+          <ion-col>
+            <ion-card class="border-1">
+              <ion-card-header>
+                <ion-card-title>Deshabilitar</ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <LoadButton :disabled="true">
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <!-- code -->
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+        <!-- Relleno -->
+        <ion-row>
+          <ion-col>
+            <ion-card class="border-1">
+              <ion-card-header>
+                <ion-card-title>Relleno</ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <LoadButton
+                  :fill="'clear'"
+                  :status="statusButtonFill.example1"
+                  @click="toggleButtonFill({ name: 'example1' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <LoadButton
+                  :fill="'outline'"
+                  :status="statusButtonFill.example2"
+                  @click="toggleButtonFill({ name: 'example2' })"
+                >
+                  <template #icon-start>
+                    <ion-icon :icon="refreshOutline"></ion-icon>
+                  </template>
+
+                  <template #message>Hola mundo</template>
+                </LoadButton>
+
+                <!-- code -->
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </section>
+    </template>
+  </ComponentDocs>
 </template>
 
 <script setup lang="ts">
@@ -265,6 +231,7 @@ import { reactive, ref } from "vue";
 
 // components
 import { LoadButton } from "ionic-extra-components";
+import ComponentDocs from "./ComponentDocs.vue";
 // end components
 
 // vars
