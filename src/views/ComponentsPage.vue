@@ -28,7 +28,8 @@
                 :mode="platform"
               ></ion-menu-button>
             </ion-buttons>
-            <ion-title>Componentes</ion-title>
+
+            <ion-title>{{ pageTitle }}</ion-title>
           </ion-toolbar>
         </ion-header>
 
@@ -73,7 +74,7 @@ import {
   IonSplitPane,
 } from "@ionic/vue";
 import { useRoute, useRouter } from "vue-router";
-import { onMounted } from "vue";
+import { onMounted, ref, watch } from "vue";
 
 // components
 import ComponentsListComponent from "@/components/ComponentsListComponent.vue";
@@ -84,6 +85,7 @@ import IntroComponent from "@/components/IntroComponent.vue";
 const route = useRoute();
 const router = useRouter();
 const platform = isPlatform("ios") ? "ios" : "md";
+const pageTitle = ref<string>("");
 // end vars
 
 // life
@@ -91,6 +93,18 @@ onMounted(async () => {
   if (route.name == "ComponentsPage")
     await router.replace({ name: "IntroComponent" });
 });
+watch(
+  () => route.name,
+  (newRouteName) => {
+    pageTitle.value =
+      newRouteName === "IntroComponent"
+        ? "Introducción"
+        : newRouteName === "ButtonExpandComponent"
+          ? "Button Expand"
+          : "";
+  },
+  { immediate: true },
+);
 // end life
 </script>
 
