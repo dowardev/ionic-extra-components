@@ -56,7 +56,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
+import {
+  IonCard,
+  IonCardContent,
+  IonCardTitle,
+  IonCardHeader,
+  IonCardSubtitle,
+} from "@ionic/vue";
 
 const props = defineProps({
   color: {
@@ -70,10 +77,6 @@ const props = defineProps({
   background: {
     type: Boolean,
     default: false,
-  },
-  shadow: {
-    type: Boolean,
-    default: true,
   },
 });
 

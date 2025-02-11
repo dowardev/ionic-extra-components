@@ -12,8 +12,8 @@
     style="--ripple-color: transparent"
   >
     <div
-      slot="start"
       v-if="$slots['icon-start']"
+      slot="start"
       :class="{ 'ion-padding-end': config.status }"
     >
       <slot name="icon-start"></slot>
@@ -26,8 +26,8 @@
     </transition>
 
     <div
-      slot="end"
       v-if="$slots['icon-end']"
+      slot="end"
       :class="{ 'ion-padding-start': config.status }"
     >
       <slot name="icon-end"></slot>
