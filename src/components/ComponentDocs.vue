@@ -45,6 +45,8 @@
 </template>
 
 <script setup lang="ts">
+import { IonRow, IonCol } from "@ionic/vue";
+
 const props = defineProps({
   propsTable: {
     type: Object,

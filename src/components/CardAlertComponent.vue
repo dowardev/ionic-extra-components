@@ -262,6 +262,16 @@ import {
   closeOutline,
   informationOutline,
 } from "ionicons/icons";
+import {
+  IonRow,
+  IonCol,
+  IonText,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardContent,
+  IonIcon,
+} from "@ionic/vue";
 
 // components
 import { CardAlert } from "ionic-extra-components";

@@ -149,7 +149,20 @@
 <script setup lang="ts">
 import { copyOutline } from "ionicons/icons";
 import { ref } from "vue";
-import { toastController } from "@ionic/vue";
+import {
+  IonRow,
+  IonCol,
+  IonText,
+  IonCard,
+  IonCardContent,
+  IonSegment,
+  IonSegmentButton,
+  IonLabel,
+  IonIcon,
+  IonItem,
+  IonChip,
+  toastController,
+} from "@ionic/vue";
 import { Clipboard } from "@capacitor/clipboard";
 
 // vars

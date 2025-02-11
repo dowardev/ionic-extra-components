@@ -103,7 +103,14 @@
 </template>
 
 <script setup lang="ts">
-import { IonContent, IonPage, IonIcon, IonButton } from "@ionic/vue";
+import {
+  IonContent,
+  IonPage,
+  IonIcon,
+  IonButton,
+  IonCol,
+  IonRow,
+} from "@ionic/vue";
 
 // media
 import IonicLogo from "@/assets/Ionic.png";

@@ -228,6 +228,16 @@
 <script setup lang="ts">
 import { refreshOutline } from "ionicons/icons";
 import { reactive, ref } from "vue";
+import {
+  IonRow,
+  IonCol,
+  IonText,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardContent,
+  IonIcon,
+} from "@ionic/vue";
 
 // components
 import { LoadButton } from "ionic-extra-components";

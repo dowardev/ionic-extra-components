@@ -75,8 +75,15 @@ import {
   IonContent,
   IonPage,
   IonMenu,
-  isPlatform,
   IonSplitPane,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonMenuButton,
+  IonCol,
+  IonRow,
+  isPlatform,
 } from "@ionic/vue";
 import { useRoute, useRouter } from "vue-router";
 import { onMounted, ref, watch } from "vue";
