@@ -45,5 +45,5 @@ deploy_job:
   stage: deploy
   script:
     - scp -P 65002 dist.tar.gz u902881280@195.179.236.189:/home/u902881280/public_html
-    - ssh -p 65002 u902881280@195.179.236.189 "cd /home/u902881280/public_html/subdomains/ionic-components/ && tar xzvf dist.tar.gz && rm dist.tar.gz"
+    - ssh -p 65002 u902881280@195.179.236.189 "cd /home/u902881280/public_html/subdomains/ionic-components/ && tar xzvf dist.tar.gz"
   extends: .default_before_script
