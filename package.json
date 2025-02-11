@@ -20,7 +20,7 @@
     "@capacitor/status-bar": "7.0.0",
     "@ionic/vue": "^8.0.0",
     "@ionic/vue-router": "^8.0.0",
-    "ionic-extra-components": "file:../ionic-vue-enhanced-components/ionic-extra-components-0.0.1.tgz",
+    "ionic-extra-components": "^0.2.0",
     "ionicons": "^7.0.0",
     "vue": "^3.3.0",
     "vue-router": "^4.2.0"
