@@ -1,12 +1,6 @@
 <template>
   <ion-row>
     <ion-col>
-      <h1>Button expand</h1>
-    </ion-col>
-  </ion-row>
-
-  <ion-row>
-    <ion-col>
       <p>
         <ion-text>
           Button expand agrega la funcionalidad a un ion-button para expandirse
@@ -53,7 +47,7 @@
     <!-- color -->
     <ion-row>
       <ion-col>
-        <ion-card class="border">
+        <ion-card class="border-1">
           <ion-card-header>
             <ion-card-title>Color</ion-card-title>
           </ion-card-header>
@@ -117,7 +111,7 @@
     <!-- mode -->
     <ion-row>
       <ion-col>
-        <ion-card class="border">
+        <ion-card class="border-1">
           <ion-card-header>
             <ion-card-title>Modo</ion-card-title>
           </ion-card-header>
@@ -163,7 +157,7 @@
     <!-- disabled -->
     <ion-row>
       <ion-col>
-        <ion-card class="border">
+        <ion-card class="border-1">
           <ion-card-header>
             <ion-card-title>Deshabilitar</ion-card-title>
           </ion-card-header>
@@ -186,7 +180,7 @@
     <!-- Relleno -->
     <ion-row>
       <ion-col>
-        <ion-card class="border">
+        <ion-card class="border-1">
           <ion-card-header>
             <ion-card-title>Relleno</ion-card-title>
           </ion-card-header>

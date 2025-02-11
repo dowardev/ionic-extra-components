@@ -1,0 +1,356 @@
+<template>
+  <ion-row>
+    <ion-col>
+      <p>
+        <ion-text>
+          Card alert es una adaptación de una ion-card para diferentes tipos de
+          alertas
+        </ion-text>
+      </p>
+    </ion-col>
+  </ion-row>
+
+  <!-- example -->
+  <section>
+    <!-- use -->
+    <ion-row>
+      <ion-col>
+        <h2>Uso</h2>
+      </ion-col>
+    </ion-row>
+
+    <!-- basic -->
+    <ion-row>
+      <ion-col>
+        <ion-card class="border-1">
+          <ion-card-header>
+            <ion-card-title>Básico</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <CardAlert>
+              <template #icon>
+                <ion-icon :icon="closeOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <!-- code -->
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <!-- color -->
+    <ion-row>
+      <ion-col>
+        <ion-card class="border-1">
+          <ion-card-header>
+            <ion-card-title>Color</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p>
+              <ion-text>
+                Soporta los colores básicos de Ionic al igual que los creados
+                por el usuario usando la
+                <a
+                  href="https://ionicframework.com/docs/theming/colors#new-color-creator"
+                  target="_blank"
+                  >herramienta
+                </a>
+                de Ionic.
+              </ion-text>
+            </p>
+
+            <CardAlert :background="true" color="primary">
+              <template #icon>
+                <ion-icon :icon="informationOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <CardAlert :background="true" color="success">
+              <template #icon>
+                <ion-icon :icon="checkmarkOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <CardAlert :background="true" color="danger">
+              <template #icon>
+                <ion-icon :icon="alertOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <!-- code -->
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <!-- border -->
+    <ion-row>
+      <ion-col>
+        <ion-card class="border-1">
+          <ion-card-header>
+            <ion-card-title>Borde</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p>
+              <ion-text>
+                Soporta los colores básicos de Ionic al igual que los creados
+                por el usuario usando la
+                <a
+                  href="https://ionicframework.com/docs/theming/colors#new-color-creator"
+                  target="_blank"
+                  >herramienta
+                </a>
+                de Ionic.
+              </ion-text>
+            </p>
+
+            <CardAlert :border="true" color="primary">
+              <template #icon>
+                <ion-icon :icon="informationOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <CardAlert :border="true" color="success">
+              <template #icon>
+                <ion-icon :icon="checkmarkOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <CardAlert :border="true" color="danger">
+              <template #icon>
+                <ion-icon :icon="alertOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <!-- code -->
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <!-- mode -->
+    <ion-row>
+      <ion-col>
+        <ion-card class="border-1">
+          <ion-card-header>
+            <ion-card-title>Modo</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p>
+              <ion-text>
+                Al igual que una ion card de Ionic estándar este se adapta al
+                diseño del sistema operativo(md, ios)
+              </ion-text>
+            </p>
+
+            <CardAlert>
+              <template #icon>
+                <ion-icon :icon="alertOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <CardAlert mode="ios">
+              <template #icon>
+                <ion-icon :icon="alertOutline"></ion-icon>
+              </template>
+
+              <template #title>Hola </template>
+              <template #sub-title>Mundo</template>
+              <template #content>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Aliquid quod autem, consequatur inventore quidem minus non culpa
+                nulla fugit quaerat ab, at qui, nesciunt ducimus consectetur
+                illo reiciendis incidunt totam.
+              </template>
+            </CardAlert>
+
+            <!-- code -->
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </section>
+
+  <!-- props -->
+  <section>
+    <ion-row>
+      <ion-col>
+        <h2>Propiedades</h2>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <ion-row v-for="(table, index) in tables" :key="index">
+          <ion-col>
+            <ion-row>
+              <ion-col>
+                <h3>{{ table.title }}</h3>
+              </ion-col>
+            </ion-row>
+
+            <table style="border: 1px solid #b3b4b7">
+              <tbody>
+                <tr
+                  v-for="(row, rowIndex) in table.rows"
+                  :key="rowIndex"
+                  style="border-bottom: 1px solid #b3b3b3"
+                >
+                  <td
+                    class="ion-padding"
+                    style="border-right: 1px solid #b3b4b7"
+                  >
+                    <strong>{{ row.label }}</strong>
+                  </td>
+                  <td class="ion-padding">{{ row.value }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </ion-col>
+        </ion-row>
+      </ion-col>
+    </ion-row>
+  </section>
+</template>
+
+<script setup lang="ts">
+import {
+  alertOutline,
+  checkmarkOutline,
+  closeOutline,
+  informationOutline,
+} from "ionicons/icons";
+
+// components
+import { CardAlert } from "ionic-extra-components";
+// end components
+
+// vars
+
+const tables = [
+  {
+    title: "Color",
+    rows: [
+      {
+        label: "Descripción",
+        value:
+          'Le indica al componente el color de fondo a usar. Default options are: "primary", "secondary", "tertiary", "success", "warning", "danger", "light", "medium", and "dark". For more information on colors, see theming.',
+      },
+      { label: "Atributo", value: "color" },
+      {
+        label: "Tipo",
+        value:
+          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
+      },
+      { label: "Por defecto", value: "primary" },
+    ],
+  },
+  {
+    title: "Borde",
+    rows: [
+      {
+        label: "Descripción",
+        value:
+          'Le indica al componente el color del borde a usar. Default options are: "primary", "secondary", "tertiary", "success", "warning", "danger", "light", "medium", and "dark". For more information on colors, see theming.',
+      },
+      { label: "Atributo", value: "color" },
+      {
+        label: "Tipo",
+        value:
+          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
+      },
+      { label: "Por defecto", value: "primary" },
+    ],
+  },
+  {
+    title: "Modo",
+    rows: [
+      {
+        label: "Descripción",
+        value: "El modo determina qué estilos de plataforma utilizar.",
+      },
+      { label: "Atributo", value: "mode" },
+      { label: "Tipo", value: '"ios" ｜ "md"' },
+      { label: "Por defecto", value: "md" },
+    ],
+  },
+];
+// end vars
+</script>

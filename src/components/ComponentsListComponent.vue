@@ -44,6 +44,21 @@
           <ion-label>Button Expand</ion-label>
         </ion-item>
       </div>
+
+      <!-- card alert -->
+      <div
+        :class="{
+          'menu-option-selected': $route.name == 'CardAlertComponent',
+        }"
+      >
+        <ion-item
+          button
+          @click="$router.push({ name: 'CardAlertComponent' })"
+          lines="none"
+        >
+          <ion-label>Card Alert</ion-label>
+        </ion-item>
+      </div>
     </ion-col>
   </ion-row>
 </template>

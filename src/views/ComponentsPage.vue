@@ -55,6 +55,11 @@
                   <div v-if="$route.name === 'ButtonExpandComponent'">
                     <ButtoneExpandComponent />
                   </div>
+
+                  <!-- card alert -->
+                  <div v-if="$route.name === 'CardAlertComponent'">
+                    <CardAlertComponent />
+                  </div>
                 </ion-col>
               </ion-row>
             </ion-col>
@@ -80,6 +85,7 @@ import { onMounted, ref, watch } from "vue";
 import ComponentsListComponent from "@/components/ComponentsListComponent.vue";
 import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
 import IntroComponent from "@/components/IntroComponent.vue";
+import CardAlertComponent from "@/components/CardAlertComponent.vue";
 
 // vars
 const route = useRoute();
@@ -101,7 +107,9 @@ watch(
         ? "Introducción"
         : newRouteName === "ButtonExpandComponent"
           ? "Button Expand"
-          : "";
+          : newRouteName === "CardAlertComponent"
+            ? "Card Alert"
+            : "";
   },
   { immediate: true },
 );

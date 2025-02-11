@@ -4,6 +4,7 @@ import HomePage from "../views/HomePage.vue";
 import ComponentsPage from "../views/ComponentsPage.vue";
 import ButtonExpandComponent from "@/components/ButtonExpandComponent.vue";
 import IntroComponent from "@/components/IntroComponent.vue";
+import CardAlertComponent from "@/components/CardAlertComponent.vue";
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -29,6 +30,11 @@ const routes: Array<RouteRecordRaw> = [
         path: "button-expand",
         name: "ButtonExpandComponent",
         component: ButtonExpandComponent,
+      },
+      {
+        path: "card-alert",
+        name: "CardAlertComponent",
+        component: CardAlertComponent,
       },
     ],
   },
