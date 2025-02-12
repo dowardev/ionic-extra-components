@@ -209,7 +209,9 @@ watch(
         ...element,
         originalIndex: index,
       })) || [];
+    reorderElements(); 
   },
+  { immediate: true },
 );
 watch(
   elements,
