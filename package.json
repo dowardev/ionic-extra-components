@@ -7,7 +7,7 @@
     "type": "git",
     "url": "https://gitlab.com/dowardev/ionic-extra-components"
   },
-  "version": "0.6.0",
+  "version": "0.7.0",
   "license": "GPL-3.0",
   "type": "module",
   "scripts": {
@@ -45,8 +45,8 @@
     "vue-tsc": "^2.1.10"
   },
   "peerDependencies": {
-    "@ionic/vue": "^8.0.0",
-    "@ionic/vue-router": "^8.0.0",
+    "@ionic/vue": "^8.4.3",
+    "@ionic/vue-router": "^8.4.3",
     "ionicons": "^7.0.0",
     "vue": "^3.3.0"
   }
