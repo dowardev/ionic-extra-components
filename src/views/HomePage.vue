@@ -37,7 +37,7 @@ function getData() {
   console.log(componentRef.value?.getElements());
 }
 
-function printData(value) {
+function printData(value: string) {
   console.log(value);
 }
 </script>

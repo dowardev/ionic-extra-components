@@ -7,7 +7,7 @@
     "type": "git",
     "url": "https://gitlab.com/dowardev/ionic-extra-components"
   },
-  "version": "0.8.3",
+  "version": "0.8.4",
   "license": "GPL-3.0",
   "type": "module",
   "scripts": {
@@ -16,7 +16,8 @@
     "preview": "vite preview",
     "test:e2e": "cypress run",
     "test:unit": "vitest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "prepublishOnly": "npm run build"
   },
   "main": "./dist/ionic-extra-components.umd.js",
   "module": "./dist/ionic-extra-components.es.js",
