@@ -69,7 +69,9 @@
             @ion-change="element.checked = !element.checked"
           ></ion-checkbox>
 
-          <ion-label>{{ element.value }}</ion-label>
+          <ion-label :class="{ completed: element.checked }">{{
+            element.value
+          }}</ion-label>
 
           <div>
             <ion-button
@@ -183,18 +185,14 @@ const emit = defineEmits(["change"]);
 defineExpose({ getElements });
 // end component props
 
-// life
-watch(
-  () => props.elements,
-  (newElements) => {
-    elements.value = newElements || [];
-  },
-);
-// end life
-
 // vars
-const elements = ref<{ checked: boolean; value: string }[]>(
-  props.elements || [],
+const elements = ref<
+  { checked: boolean; value: string; originalIndex: number }[]
+>(
+  props.elements?.map((element, index) => ({
+    ...element,
+    originalIndex: index,
+  })) || [],
 );
 const inputValue = ref<string>("");
 const elementSelected = ref<number>(-1);
@@ -202,9 +200,34 @@ const elementEditIndex = ref<number>(-1);
 const elementEditValue = ref<string>("");
 // end vars
 
+// life
+watch(
+  () => props.elements,
+  (newElements) => {
+    elements.value =
+      newElements?.map((element, index) => ({
+        ...element,
+        originalIndex: index,
+      })) || [];
+  },
+);
+watch(
+  elements,
+  (newElements) => {
+    reorderElements();
+    emit("change", [newElements]);
+  },
+  { deep: true },
+);
+// end life
+
 // functions
 function insertElement(value: string) {
-  elements.value.push({ checked: false, value });
+  elements.value.push({
+    checked: false,
+    value,
+    originalIndex: elements.value.length,
+  });
   inputValue.value = "";
   emit("change", [elements.value]);
 }
@@ -224,5 +247,20 @@ function getElements() {
   return [elements.value];
 }
 
+function reorderElements() {
+  elements.value.sort((a, b) => {
+    if (a.checked === b.checked) {
+      return a.originalIndex - b.originalIndex;
+    }
+    return a.checked ? 1 : -1;
+  });
+}
+
 // end functions
 </script>
+
+<style scoped>
+.completed {
+  text-decoration: line-through;
+}
+</style>

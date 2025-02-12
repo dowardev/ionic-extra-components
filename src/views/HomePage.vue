@@ -14,6 +14,10 @@
           :elements="[
             { checked: true, value: 'test1' },
             { checked: false, value: 'test2' },
+            { checked: false, value: 'test3' },
+            { checked: false, value: 'test4' },
+            { checked: false, value: 'test5' },
+            { checked: false, value: 'test6' },
           ]"
           @change="printData"
         ></CustomComponent>
