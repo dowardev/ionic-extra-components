@@ -7,9 +7,9 @@ Estos componentes han sido creados con esmero para ampliar y mejorar las funcion
 Usa el gestor de paquetes de tu preferencia:
 
 ```sh
-pnpm install
-npm install
-yarn install
+pnpm install ionic-extra-components
+npm install ionic-extra-components
+yarn install ionic-extra-components
 ```
 
 ### Compatibilidad
