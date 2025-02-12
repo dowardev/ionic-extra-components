@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 - 2025-02-11
+
+### Added
+
+- Card Expand Options Component
+
 ## 0.3.0 - 2025-02-08
 
 ### Added
