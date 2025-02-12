@@ -11,7 +11,14 @@
             text: '',
             icon: { path: addOutline, type: 'icon', position: 'start' },
           }"
-          :elements="['Element 1', 'Element 2', 'Element 3']"
+          :elements="[
+            { checked: true, value: 'test1' },
+            { checked: false, value: 'test2' },
+            { checked: false, value: 'test3' },
+            { checked: false, value: 'test4' },
+            { checked: false, value: 'test5' },
+            { checked: false, value: 'test6' },
+          ]"
           @change="printData"
         ></CustomComponent>
       </ion-col>
@@ -21,7 +28,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import CustomComponent from "../lib/componentes/vue/ListComponent.vue";
+import CustomComponent from "../lib/componentes/vue/TODOComponent.vue";
 import { addOutline } from "ionicons/icons";
 
 const componentRef = ref<InstanceType<typeof CustomComponent> | null>(null);

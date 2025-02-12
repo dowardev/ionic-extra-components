@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.8.3 - 2025-02-12
+
+### Fixes
+
+- Items are not sorted when sharing via prop
+
+## 0.8.2 - 2025-02-12
+
+### Changed
+
+- Crossed out for completed tasks
+
+## 0.8.1 - 2025-02-12
+
+### Added
+
+- TODO Component
+
 ## 0.7.0 - 2025-02-12
 
 ### Added
