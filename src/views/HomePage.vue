@@ -1,29 +1,36 @@
 <template>
   <div style="height: 100%; background: white">
-    <CardOptionsExpand id="pr">
-      <template #header>
-        <ion-item>
-          <ion-label>1</ion-label>
-        </ion-item>
-      </template>
-      <template #content>
-        <ion-item>
-          <ion-label>2</ion-label>
-        </ion-item>
-
-        <ion-item>
-          <ion-label>2</ion-label>
-        </ion-item>
-
-        <ion-item>
-          <ion-label>2</ion-label>
-        </ion-item>
-      </template>
-    </CardOptionsExpand>
+    <ion-row>
+      <ion-col size="6">
+        <ion-button @click="getData">Get Data</ion-button>
+        <CustomComponent
+          ref="componentRef"
+          :input="{ placeholder: 'Enter text' }"
+          :button="{
+            fill: 'solid',
+            text: '',
+            icon: { path: addOutline, type: 'icon', position: 'start' },
+          }"
+          :elements="['Element 1', 'Element 2', 'Element 3']"
+          @change="printData"
+        ></CustomComponent>
+      </ion-col>
+    </ion-row>
   </div>
 </template>
 
 <script setup lang="ts">
-import CardOptionsExpand from "../lib/componentes/vue/CardOptionsExpand.vue";
-//
+import { ref } from "vue";
+import CustomComponent from "../lib/componentes/vue/ListComponent.vue";
+import { addOutline } from "ionicons/icons";
+
+const componentRef = ref<InstanceType<typeof CustomComponent> | null>(null);
+
+function getData() {
+  console.log(componentRef.value?.getElements());
+}
+
+function printData(value) {
+  console.log(value);
+}
 </script>
