@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 - 2025-02-14
+
+### Added
+
+- Added Card Options Expand
+
 ## 0.8.4 - 2025-02-12
 
 ### Fixes

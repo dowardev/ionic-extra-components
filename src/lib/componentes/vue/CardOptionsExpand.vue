@@ -1,6 +1,6 @@
 <template>
   <ion-card ref="cardRef">
-    <div @click="toggleExpand">
+    <div style="cursor: pointer" @click="toggleExpand">
       <slot name="header"></slot>
     </div>
 
@@ -11,14 +11,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from "vue";
+import { ref, watch, onMounted, nextTick } from "vue";
 import { Animation, createAnimation } from "@ionic/vue";
 
+// component props
+const props = defineProps({
+  expanded: {
+    type: Boolean,
+    default: false,
+  },
+});
+defineExpose({ toggleExpand });
+const emit = defineEmits(["expanded-change"]);
+// end component props
+
+// vars
 const cardRef = ref<HTMLElement | null>(null);
 const isExpanded = ref(false);
 let expandAnimation: Animation;
 let contractAnimation: Animation;
+// end vars
 
+// life
 onMounted(() => {
   if (cardRef.value) {
     const element = cardRef.value;
@@ -48,6 +62,18 @@ onMounted(() => {
   }
 });
 
+watch(
+  () => props.expanded,
+  (newVal) => {
+    console.log(newVal);
+    if (newVal !== isExpanded.value) {
+      toggleExpand();
+    }
+  },
+);
+// end life
+
+// functions
 async function toggleExpand() {
   if (isExpanded.value) {
     if (cardRef.value) {
@@ -76,6 +102,7 @@ async function toggleExpand() {
     isExpanded.value = true;
     await expandAnimation?.play();
   }
+  emit("expanded-change", isExpanded.value);
 }
 </script>
 
