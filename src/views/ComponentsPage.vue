@@ -1,9 +1,9 @@
 <template>
   <ion-page>
-    <ion-split-pane content-id="componentes-content" when="(min-width: 1024px)">
+    <ion-split-pane content-id="componentes-content" when="lg">
       <ion-menu
         menu-id="components-menu"
-        content-id="main-content"
+        content-id="componentes-content"
         style="--side-max-width: 340px"
       >
         <ion-header mode="ios" class="ion-no-border">

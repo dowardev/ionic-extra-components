@@ -1,5 +1,11 @@
 # changelog
 
+## 0.3.3 - 2025-02-14
+
+### Fixed
+
+- Minor fixes
+
 ## 0.3.2 - 2025-02-14
 
 ### Fixed
