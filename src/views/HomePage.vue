@@ -1,11 +1,5 @@
 <template>
   <ion-page>
-    <!-- <ion-header :translucent="true"> -->
-    <!--   <ion-toolbar> -->
-    <!--     <ion-title>Blank</ion-title> -->
-    <!--   </ion-toolbar> -->
-    <!-- </ion-header> -->
-
     <ion-content :fullscreen="true">
       <div class="logo-ionic">
         <img :src="IonicLogo" alt="Logo de Ionic" />

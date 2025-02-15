@@ -23,8 +23,8 @@
       >
         <ion-item
           button
-          @click="$router.push({ name: 'IntroComponent' })"
           lines="none"
+          @click="$router.push({ name: 'IntroComponent' })"
         >
           <ion-label>introducción</ion-label>
         </ion-item>
@@ -38,8 +38,8 @@
       >
         <ion-item
           button
-          @click="$router.push({ name: 'ButtonExpandComponent' })"
           lines="none"
+          @click="$router.push({ name: 'ButtonExpandComponent' })"
         >
           <ion-label>Button Expand</ion-label>
         </ion-item>
@@ -53,10 +53,25 @@
       >
         <ion-item
           button
-          @click="$router.push({ name: 'CardAlertComponent' })"
           lines="none"
+          @click="$router.push({ name: 'CardAlertComponent' })"
         >
           <ion-label>Card Alert</ion-label>
+        </ion-item>
+      </div>
+
+      <!-- Card expand -->
+      <div
+        :class="{
+          'menu-option-selected': $route.name == 'CardExpandOptions',
+        }"
+      >
+        <ion-item
+          button
+          lines="none"
+          @click="$router.push({ name: 'CardExpandOptions' })"
+        >
+          <ion-label>Card options expand</ion-label>
         </ion-item>
       </div>
     </ion-col>

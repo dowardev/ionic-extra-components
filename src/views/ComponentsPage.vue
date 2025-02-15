@@ -22,7 +22,6 @@
         <ion-header class="ion-no-border" mode="ios">
           <ion-toolbar>
             <ion-buttons slot="start">
-              <!-- El botón solo es visible cuando el split-pane no está activo en pantallas pequeñas -->
               <ion-menu-button
                 menu="components-menu"
                 :mode="platform"
@@ -60,6 +59,11 @@
                   <div v-if="$route.name === 'CardAlertComponent'">
                     <CardAlertComponent />
                   </div>
+
+                  <!-- card options expand -->
+                  <div v-if="$route.name === 'CardExpandOptions'">
+                    <CardExpandOptions />
+                  </div>
                 </ion-col>
               </ion-row>
             </ion-col>
@@ -93,6 +97,7 @@ import ComponentsListComponent from "@/components/ComponentsListComponent.vue";
 import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
 import IntroComponent from "@/components/IntroComponent.vue";
 import CardAlertComponent from "@/components/CardAlertComponent.vue";
+import CardExpandOptions from "@/components/CardExpandOptions.vue";
 
 // vars
 const route = useRoute();
