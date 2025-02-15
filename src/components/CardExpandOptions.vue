@@ -5,8 +5,8 @@
         <ion-col>
           <p>
             <ion-text>
-              Card alert es una adaptación de una ion-card para diferentes tipos
-              de alertas
+              <b>Card Options Expand</b> te permite mostrar elementos gracias a
+              su capacidad de expandirse.
             </ion-text>
           </p>
         </ion-col>
@@ -124,7 +124,7 @@ import {
 import { ref } from "vue";
 
 // components
-import { CardAlert, CardOptionsExpand } from "ionic-extra-components";
+import { CardOptionsExpand } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
 // end components
 
