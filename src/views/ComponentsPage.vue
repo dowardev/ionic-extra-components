@@ -1,9 +1,9 @@
 <template>
   <ion-page>
-    <ion-split-pane content-id="componentes-content" when="(min-width: 1024px)">
+    <ion-split-pane content-id="componentes-content" when="lg">
       <ion-menu
         menu-id="components-menu"
-        content-id="main-content"
+        content-id="componentes-content"
         style="--side-max-width: 340px"
       >
         <ion-header mode="ios" class="ion-no-border">
@@ -22,7 +22,6 @@
         <ion-header class="ion-no-border" mode="ios">
           <ion-toolbar>
             <ion-buttons slot="start">
-              <!-- El botón solo es visible cuando el split-pane no está activo en pantallas pequeñas -->
               <ion-menu-button
                 menu="components-menu"
                 :mode="platform"
@@ -36,14 +35,7 @@
         <ion-content>
           <ion-row>
             <!-- contenido principal -->
-            <ion-col
-              style="
-                display: flex;
-                justify-content: center;
-                height: 90dvh;
-                overflow: auto;
-              "
-            >
+            <ion-col style="height: 95dvh; overflow: auto">
               <ion-row style="display: flex; justify-content: center">
                 <ion-col size="12" size-md="10" size-lg="6">
                   <!-- intro -->
@@ -59,6 +51,11 @@
                   <!-- card alert -->
                   <div v-if="$route.name === 'CardAlertComponent'">
                     <CardAlertComponent />
+                  </div>
+
+                  <!-- card options expand -->
+                  <div v-if="$route.name === 'CardExpandOptions'">
+                    <CardExpandOptions />
                   </div>
                 </ion-col>
               </ion-row>
@@ -93,6 +90,7 @@ import ComponentsListComponent from "@/components/ComponentsListComponent.vue";
 import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
 import IntroComponent from "@/components/IntroComponent.vue";
 import CardAlertComponent from "@/components/CardAlertComponent.vue";
+import CardExpandOptions from "@/components/CardExpandOptions.vue";
 
 // vars
 const route = useRoute();

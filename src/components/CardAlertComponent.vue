@@ -5,8 +5,8 @@
         <ion-col>
           <p>
             <ion-text>
-              Card alert es una adaptación de una ion-card para diferentes tipos
-              de alertas
+              <b>Card alertCard alert</b> es una adaptación de una ion-card para
+              diferentes tipos de alertas
             </ion-text>
           </p>
         </ion-col>
