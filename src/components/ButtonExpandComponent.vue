@@ -5,7 +5,7 @@
         <ion-col>
           <p>
             <ion-text>
-              Button expand agrega la funcionalidad a un ion-button para
+              <b>Button expand</b> agrega la funcionalidad a un ion-button para
               expandirse
             </ion-text>
           </p>

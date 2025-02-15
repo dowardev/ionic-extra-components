@@ -35,14 +35,7 @@
         <ion-content>
           <ion-row>
             <!-- contenido principal -->
-            <ion-col
-              style="
-                display: flex;
-                justify-content: center;
-                height: 90dvh;
-                overflow: auto;
-              "
-            >
+            <ion-col style="height: 95dvh; overflow: auto">
               <ion-row style="display: flex; justify-content: center">
                 <ion-col size="12" size-md="10" size-lg="6">
                   <!-- intro -->

@@ -1,5 +1,17 @@
 # changelog
 
+## 0.3.2 - 2025-02-14
+
+### Fixed
+
+- Minor fixes
+
+## 0.3.1 - 2025-02-14
+
+### Fixed
+
+- Design corrections
+
 ## 0.3.0 - 2025-02-14
 
 ### Added
