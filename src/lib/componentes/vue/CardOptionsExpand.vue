@@ -10,9 +10,7 @@
       'border-solid': border.active && border.type === 'solid',
     }"
   >
-    <div style="cursor: pointer" @click="toggleExpand">
-      <slot name="header"></slot>
-    </div>
+    <slot name="header"></slot>
 
     <div v-show="isExpanded">
       <slot name="content"></slot>
@@ -43,7 +41,6 @@ const props = withDefaults(
     }),
   },
 );
-defineExpose({ toggleExpand });
 const emit = defineEmits(["expanded-change"]);
 // end component props
 
@@ -92,6 +89,7 @@ watch(
       toggleExpand();
     }
   },
+  { immediate: true },
 );
 watch(
   () => props.border.color,
@@ -141,6 +139,18 @@ async function toggleExpand() {
 </script>
 
 <style scoped>
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate {
+  to {
+    --angle: 360deg;
+  }
+}
+
 .border-animated {
   border: 2px solid transparent;
   border-radius: var(--ion-border-radius, 8px);
@@ -159,19 +169,12 @@ async function toggleExpand() {
   animation: 2.5s rotate linear infinite;
 }
 
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes rotate {
-  to {
-    --angle: 360deg;
-  }
-}
 .border-solid {
   border: 2px solid var(--ion-color-current);
   border-radius: var(--ion-border-radius, 8px);
+}
+
+ion-card {
+  border: 2px solid transparent;
 }
 </style>

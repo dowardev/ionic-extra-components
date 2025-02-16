@@ -2,32 +2,25 @@
   <div style="height: 100%; background: white">
     <ion-row>
       <ion-col size="6">
-        <button @click="toggleCard">Toggle Card</button>
         <CustomComponent
           ref="componentRef"
           :expanded="isCardExpanded"
-          :border="{ active: true, type: 'animated', color: 'primary' }"
-          @expanded-change="handleExpandChange"
+          :border="{ active: false, type: 'animated', color: 'primary' }"
         >
           <template #header>
-            <h3>Click to Expand/Collapse</h3>
+            <ion-item button @click="isCardExpanded = !isCardExpanded">
+              <ion-label>Click to Expand/Collapse</ion-label>
+            </ion-item>
           </template>
-          <template #content>
-            <p>This is the expandable content inside the card.</p>
-          </template>
-        </CustomComponent>
 
-        <CustomComponent
-          ref="componentRef"
-          :expanded="isCardExpanded"
-          :border="{ active: true, type: 'animated', color: 'success' }"
-          @expanded-change="handleExpandChange"
-        >
-          <template #header>
-            <h3>Click to Expand/Collapse</h3>
-          </template>
           <template #content>
-            <p>This is the expandable content inside the card.</p>
+            <ion-item button @click="isCardExpanded = !isCardExpanded">
+              <ion-label>lorem</ion-label>
+            </ion-item>
+
+            <ion-item button @click="isCardExpanded = !isCardExpanded">
+              <ion-label>lorem</ion-label>
+            </ion-item>
           </template>
         </CustomComponent>
       </ion-col>
@@ -41,7 +34,7 @@ import CustomComponent from "../lib/componentes/vue/CardOptionsExpand.vue";
 
 const componentRef = ref<InstanceType<typeof CustomComponent> | null>(null);
 
-const isCardExpanded = ref(false);
+const isCardExpanded = ref(true);
 
 function handleExpandChange(expanded: boolean) {
   isCardExpanded.value = expanded;

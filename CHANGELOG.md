@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.3 - 2025-02-16
+
+### Removed
+
+- The automatic expand toggle has been removed from the header of the expand card options
+
+- The option to invoke the toggleExpand function from outside has been removed.
+
 ## 0.9.2 - 2025-02-16
 
 ### Fixed
