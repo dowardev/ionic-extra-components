@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2 - 2025-02-16
+
+### Fixed
+
+- Fixed issue with border prop when creating multiple instances of card options expanded component
+
 ## 0.9.1 - 2025-02-16
 
 ### Added
@@ -14,13 +20,13 @@
 
 ## 0.8.4 - 2025-02-12
 
-### Fixes
+### Fixed
 
 - Minor Fix
 
 ## 0.8.3 - 2025-02-12
 
-### Fixes
+### Fixed
 
 - Items are not sorted when sharing via prop
 

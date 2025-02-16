@@ -1,10 +1,12 @@
 <template>
   <ion-card
     ref="cardRef"
-    style="margin: 0px"
+    :style="{
+      margin: '0px',
+      '--ion-color-current': `var(--ion-color-${props.border.color})`,
+    }"
     :class="{
       'border-animated': border.active && border.type === 'animated',
-
       'border-solid': border.active && border.type === 'solid',
     }"
   >
@@ -94,10 +96,12 @@ watch(
 watch(
   () => props.border.color,
   (newColor) => {
-    document.documentElement.style.setProperty(
-      "--ion-color-current",
-      `var(--ion-color-${newColor})`,
-    );
+    if (cardRef.value) {
+      cardRef.value.style.setProperty(
+        "--ion-color-current",
+        `var(--ion-color-${newColor})`,
+      );
+    }
   },
   { immediate: true },
 );

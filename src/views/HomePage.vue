@@ -6,7 +6,21 @@
         <CustomComponent
           ref="componentRef"
           :expanded="isCardExpanded"
-          :border="{ active: true, type: 'solid', color: 'warning' }"
+          :border="{ active: true, type: 'animated', color: 'primary' }"
+          @expanded-change="handleExpandChange"
+        >
+          <template #header>
+            <h3>Click to Expand/Collapse</h3>
+          </template>
+          <template #content>
+            <p>This is the expandable content inside the card.</p>
+          </template>
+        </CustomComponent>
+
+        <CustomComponent
+          ref="componentRef"
+          :expanded="isCardExpanded"
+          :border="{ active: true, type: 'animated', color: 'success' }"
           @expanded-change="handleExpandChange"
         >
           <template #header>
