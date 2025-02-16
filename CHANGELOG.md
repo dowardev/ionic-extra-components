@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1 - 2025-02-16
+
+### Added
+
+- Added border solid and border animation to the card options expanded component.
+
 ## 0.9.0 - 2025-02-14
 
 ### Added

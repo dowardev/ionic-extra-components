@@ -1,5 +1,13 @@
 <template>
-  <ion-card ref="cardRef">
+  <ion-card
+    ref="cardRef"
+    style="margin: 0px"
+    :class="{
+      'border-animated': border.active && border.type === 'animated',
+
+      'border-solid': border.active && border.type === 'solid',
+    }"
+  >
     <div style="cursor: pointer" @click="toggleExpand">
       <slot name="header"></slot>
     </div>
@@ -15,12 +23,24 @@ import { ref, watch, onMounted, nextTick } from "vue";
 import { Animation, createAnimation } from "@ionic/vue";
 
 // component props
-const props = defineProps({
-  expanded: {
-    type: Boolean,
-    default: false,
+const props = withDefaults(
+  defineProps<{
+    expanded?: boolean;
+    border?: {
+      active: boolean;
+      type: "solid" | "animated";
+      color: string;
+    };
+  }>(),
+  {
+    expanded: false,
+    border: () => ({
+      active: false,
+      type: "solid",
+      color: "primary",
+    }),
   },
-});
+);
 defineExpose({ toggleExpand });
 const emit = defineEmits(["expanded-change"]);
 // end component props
@@ -71,6 +91,16 @@ watch(
     }
   },
 );
+watch(
+  () => props.border.color,
+  (newColor) => {
+    document.documentElement.style.setProperty(
+      "--ion-color-current",
+      `var(--ion-color-${newColor})`,
+    );
+  },
+  { immediate: true },
+);
 // end life
 
 // functions
@@ -107,7 +137,37 @@ async function toggleExpand() {
 </script>
 
 <style scoped>
-.container {
-  overflow: hidden;
+.border-animated {
+  border: 2px solid transparent;
+  border-radius: var(--ion-border-radius, 8px);
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    conic-gradient(
+        from var(--angle),
+        color-mix(in srgb, var(--ion-color-current) 20%, white) 0%,
+        color-mix(in srgb, var(--ion-color-current) 40%, white) 20%,
+        color-mix(in srgb, var(--ion-color-current) 60%, white) 40%,
+        color-mix(in srgb, var(--ion-color-current) 80%, white) 60%,
+        var(--ion-color-current) 80%,
+        color-mix(in srgb, var(--ion-color-current) 20%, white) 95%
+      )
+      border-box;
+  animation: 2.5s rotate linear infinite;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate {
+  to {
+    --angle: 360deg;
+  }
+}
+.border-solid {
+  border: 2px solid var(--ion-color-current);
+  border-radius: var(--ion-border-radius, 8px);
 }
 </style>

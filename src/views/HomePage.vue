@@ -2,25 +2,20 @@
   <div style="height: 100%; background: white">
     <ion-row>
       <ion-col size="6">
-        <ion-button @click="getData">Get Data</ion-button>
+        <button @click="toggleCard">Toggle Card</button>
         <CustomComponent
           ref="componentRef"
-          :input="{ placeholder: 'Enter text' }"
-          :button="{
-            fill: 'solid',
-            text: '',
-            icon: { path: addOutline, type: 'icon', position: 'start' },
-          }"
-          :elements="[
-            { checked: true, value: 'test1' },
-            { checked: false, value: 'test2' },
-            { checked: false, value: 'test3' },
-            { checked: false, value: 'test4' },
-            { checked: false, value: 'test5' },
-            { checked: false, value: 'test6' },
-          ]"
-          @change="printData"
-        ></CustomComponent>
+          :expanded="isCardExpanded"
+          :border="{ active: true, type: 'solid', color: 'warning' }"
+          @expanded-change="handleExpandChange"
+        >
+          <template #header>
+            <h3>Click to Expand/Collapse</h3>
+          </template>
+          <template #content>
+            <p>This is the expandable content inside the card.</p>
+          </template>
+        </CustomComponent>
       </ion-col>
     </ion-row>
   </div>
@@ -28,16 +23,17 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import CustomComponent from "../lib/componentes/vue/TODOComponent.vue";
-import { addOutline } from "ionicons/icons";
+import CustomComponent from "../lib/componentes/vue/CardOptionsExpand.vue";
 
 const componentRef = ref<InstanceType<typeof CustomComponent> | null>(null);
 
-function getData() {
-  console.log(componentRef.value?.getElements());
+const isCardExpanded = ref(false);
+
+function handleExpandChange(expanded: boolean) {
+  isCardExpanded.value = expanded;
 }
 
-function printData(value: string) {
-  console.log(value);
+function toggleCard() {
+  isCardExpanded.value = !isCardExpanded.value;
 }
 </script>
