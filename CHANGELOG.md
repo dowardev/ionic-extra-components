@@ -1,5 +1,15 @@
 # changelog
 
+## 0.3.4 - 2025-02-16
+
+### Added
+
+- Added anatomy section
+
+### Changed
+
+- Tables have been changed to cards in the props section
+
 ## 0.3.3 - 2025-02-14
 
 ### Fixed
