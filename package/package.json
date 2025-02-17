@@ -7,7 +7,7 @@
     "type": "git",
     "url": "https://gitlab.com/dowardev/ionic-extra-components"
   },
-  "version": "0.9.4",
+  "version": "0.9.5",
   "license": "GPL-3.0",
   "type": "module",
   "scripts": {
@@ -28,15 +28,9 @@
   "devDependencies": {
     "@vitejs/plugin-legacy": "^5.0.0",
     "@vitejs/plugin-vue": "^4.0.0",
-    "@vue/eslint-config-typescript": "^14.3.0",
     "@vue/test-utils": "^2.3.0",
     "cypress": "^13.5.0",
-    "eslint": "^9.18.0",
-    "eslint-config-prettier": "^10.0.1",
-    "eslint-plugin-prettier": "^5.2.3",
-    "eslint-plugin-vue": "^9.32.0",
     "jsdom": "^22.1.0",
-    "prettier": "^3.4.2",
     "terser": "^5.4.0",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.23.0",
@@ -47,7 +41,6 @@
   },
   "peerDependencies": {
     "@ionic/vue": "^8.4.3",
-    "@ionic/vue-router": "^8.4.3",
     "ionicons": "^7.0.0",
     "vue": "^3.3.0"
   }

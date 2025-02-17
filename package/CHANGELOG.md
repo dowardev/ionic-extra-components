@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5 - 2025-02-17
+
+- Deleted unnecessary files
+
 ## 0.9.4 - 2025-02-17
 
 ### Fixed
