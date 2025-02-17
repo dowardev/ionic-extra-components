@@ -1,0 +1,47 @@
+{
+  "name": "ionic-extra-components",
+  "description": "Set of new components for Ionic Framework projects",
+  "author": "dowardev",
+  "homepage": "https://ionic-components.dowar.xyz/",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/dowardev/ionic-components-page/-/tree/master/package?ref_type=heads"
+  },
+  "version": "0.9.5",
+  "license": "GPL-3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "test:e2e": "cypress run",
+    "test:unit": "vitest",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run build"
+  },
+  "main": "./dist/ionic-extra-components.umd.js",
+  "module": "./dist/ionic-extra-components.es.js",
+  "types": "./dist/src/lib/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@vitejs/plugin-legacy": "^5.0.0",
+    "@vitejs/plugin-vue": "^4.0.0",
+    "@vue/test-utils": "^2.3.0",
+    "cypress": "^13.5.0",
+    "jsdom": "^22.1.0",
+    "terser": "^5.4.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.23.0",
+    "vite": "~5.2.0",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
+    "vitest": "^0.34.6",
+    "vue-tsc": "^2.1.10"
+  },
+  "peerDependencies": {
+    "@ionic/vue": "^8.4.3",
+    "ionicons": "^7.0.0",
+    "vue": "^3.3.0"
+  }
+}
