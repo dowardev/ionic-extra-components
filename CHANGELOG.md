@@ -1,5 +1,9 @@
 # changelog
 
+## 0.4.1 - 2025-02-17
+
+- Updated structure to organize package by type(Vue,React,Angular)
+
 ## 0.4.0 - 2025-02-17
 
 ### Added
