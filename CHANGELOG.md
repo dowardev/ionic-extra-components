@@ -1,5 +1,15 @@
 # changelog
 
+## 0.4.0 - 2025-02-17
+
+### Added
+
+- Project unification (landing and npm package)
+
+### Changed
+
+- Updated package ionic-extra-components to 0.9.5
+
 ## 0.3.4 - 2025-02-16
 
 ### Added

@@ -32,15 +32,24 @@
                 :value="instalationOptionSelected"
                 @ion-change="instalationOptionSelected = $event.detail.value"
               >
-                <ion-segment-button value="pnpm" @click="instalationOptionSelected = 'pnpm'">
+                <ion-segment-button
+                  value="pnpm"
+                  @click="instalationOptionSelected = 'pnpm'"
+                >
                   <ion-label> pnpm </ion-label>
                 </ion-segment-button>
 
-                <ion-segment-button value="npm" @click="instalationOptionSelected = 'npm'">
+                <ion-segment-button
+                  value="npm"
+                  @click="instalationOptionSelected = 'npm'"
+                >
                   <ion-label>npm</ion-label>
                 </ion-segment-button>
 
-                <ion-segment-button value="yarn" @click="instalationOptionSelected = 'yarn'">
+                <ion-segment-button
+                  value="yarn"
+                  @click="instalationOptionSelected = 'yarn'"
+                >
                   <ion-label>yarn</ion-label>
                 </ion-segment-button>
               </ion-segment>
@@ -48,8 +57,8 @@
               <ion-row class="ion-padding">
                 <ion-col>
                   <ion-item
-                    button
                     v-if="instalationOptionSelected == 'pnpm'"
+                    button
                     @click="
                       copyToClipboard({ text: 'pnpm i ionic-components' })
                     "
@@ -59,8 +68,8 @@
                   </ion-item>
 
                   <ion-item
-                    button
                     v-if="instalationOptionSelected == 'npm'"
+                    button
                     @click="copyToClipboard({ text: 'npm i ionic-components' })"
                   >
                     <ion-label>npm i ionic-components</ion-label>
@@ -68,8 +77,8 @@
                   </ion-item>
 
                   <ion-item
-                    button
                     v-if="instalationOptionSelected == 'yarn'"
+                    button
                     @click="
                       copyToClipboard({ text: 'yarn add ionic-components' })
                     "
