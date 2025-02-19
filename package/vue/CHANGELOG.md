@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.3 - 2025-02-19
+
+### Fixed
+
+- Problem with npmjs
+
 ## 0.10.2 - 2025-02-19
 
 ### Added
