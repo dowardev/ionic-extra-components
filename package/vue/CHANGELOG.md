@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1 - 2025-02-19
+
+### Fixed
+
+- Fixed issue preventing highlight from being applied when slot was updated
+
 ## 0.10.0 - 2025-02-18
 
 ### Added

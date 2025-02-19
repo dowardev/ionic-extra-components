@@ -47,10 +47,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch, nextTick, VNode } from "vue";
 import hljs from "highlight.js";
 import { useSlots } from "vue";
 import { copyOutline, codeOutline } from "ionicons/icons";
+import "highlight.js/styles/github.css";
 
 // interface
 type IndentationRule = {
@@ -128,6 +129,7 @@ const indentationRules: IndentationRules = {
   },
 };
 const hexColor = ref("#1B1F2326");
+const slots = useSlots() as { code?: () => VNode[] }; // Define el tipo de los slots
 // end vars
 
 // life
@@ -138,7 +140,7 @@ onMounted(() => {
 });
 
 const codeText = computed(() => {
-  const slot = useSlots().code;
+  const slot = slots.code;
   if (!slot) return "";
 
   let text = "";
@@ -203,6 +205,18 @@ watch(
         .getPropertyValue(`--ion-color-${newValue}`)
         .trim();
     else hexColor.value = "#1B1F2326";
+  },
+  { immediate: true },
+);
+
+watch(
+  codeText,
+  async () => {
+    if (codeBlock.value) {
+      codeBlock.value.removeAttribute("data-highlighted");
+      await nextTick();
+      hljs.highlightElement(codeBlock.value);
+    }
   },
   { immediate: true },
 );

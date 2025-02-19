@@ -71,11 +71,10 @@
                   </ion-text>
                 </p>
 
-                <CardCode
-                  card-title="Ejemplo de Título"
-                  card-subtitle="Ejemplo de Subtítulo"
-                  icon="codeOutline"
-                  :border="true"
+                <ion-button @click="code1()">1</ion-button>
+                <ion-button @click="code2()">2</ion-button>
+                <ComponentPR
+                  :border="false"
                   language="typescript"
                   :shadow="false"
                   color="primary"
@@ -85,9 +84,9 @@
                   </template>
 
                   <template #code>
-                    function pr(params:{n:string}) { console.log(params); }
+                    {{ code }}
                   </template>
-                </CardCode>
+                </ComponentPR>
 
                 <!-- code -->
               </ion-card-content>
@@ -114,7 +113,8 @@ import {
 } from "@ionic/vue";
 
 // components
-import { CardCode } from "ionic-extra-components";
+// import { CardCode as ComponentPR } from "ionic-extra-components";
+import ComponentPR from "./PruebaComponent.vue";
 import ComponentDocs from "./ComponentDocs.vue";
 // end components
 
@@ -195,6 +195,7 @@ const tables = [
     ],
   },
 ];
+const code = ref("function pr(params:{n:string}) { console.log(params); }");
 // end vars
 
 // functions
@@ -232,5 +233,11 @@ function toggleButtonFill(params: { name: string }) {
     statusButtonFill.example2 = !statusButtonFill.example2;
   if (name == "example3")
     statusButtonFill.example3 = !statusButtonFill.example3;
+}
+function code1() {
+  code.value = "function pr(params:{n:string}) { console.log(arams); }";
+}
+function code2() {
+  code.value = "function pr222222(params:{n:string}) { console.log(arams); }";
 }
 </script>
