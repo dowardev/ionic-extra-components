@@ -71,20 +71,13 @@
                   </ion-text>
                 </p>
 
-                <ion-button @click="code1()">1</ion-button>
-                <ion-button @click="code2()">2</ion-button>
-                <ComponentPR
-                  :border="false"
-                  language="typescript"
-                  :shadow="false"
-                  color="primary"
-                >
+                <ComponentPR language="typescript">
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
 
                   <template #code>
-                    {{ code }}
+                    function pr(params:{n:string}) { console.log(params); }
                   </template>
                 </ComponentPR>
 
@@ -195,7 +188,6 @@ const tables = [
     ],
   },
 ];
-const code = ref("function pr(params:{n:string}) { console.log(params); }");
 // end vars
 
 // functions
@@ -233,11 +225,5 @@ function toggleButtonFill(params: { name: string }) {
     statusButtonFill.example2 = !statusButtonFill.example2;
   if (name == "example3")
     statusButtonFill.example3 = !statusButtonFill.example3;
-}
-function code1() {
-  code.value = "function pr(params:{n:string}) { console.log(arams); }";
-}
-function code2() {
-  code.value = "function pr222222(params:{n:string}) { console.log(arams); }";
 }
 </script>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2 - 2025-02-19
+
+### Added
+
+- Update the border prop
+
 ## 0.10.1 - 2025-02-19
 
 ### Fixed

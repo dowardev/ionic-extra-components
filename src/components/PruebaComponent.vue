@@ -1,7 +1,7 @@
 <template>
   <ion-card
     :class="['custom-border', { 'no-shadow': props.shadow == false }]"
-    :style="{ '--hex-border': hexColor }"
+    :style="{ '--hex-border': borderColor }"
     class="ion-padding"
   >
     <ion-row>
@@ -129,6 +129,9 @@ const indentationRules: IndentationRules = {
   },
 };
 const hexColor = ref("#1B1F2326");
+const borderColor = computed(() =>
+  props.border ? hexColor.value : "transparent",
+);
 const slots = useSlots() as { code?: () => VNode[] }; // Define el tipo de los slots
 // end vars
 
