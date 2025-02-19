@@ -1,7 +1,7 @@
 {
   "name": "ionic-components-lading",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -20,7 +20,8 @@
     "@capacitor/status-bar": "7.0.0",
     "@ionic/vue": "^8.4.3",
     "@ionic/vue-router": "^8.4.3",
-    "ionic-extra-components": "^0.9.5",
+    "highlight.js": "^11.11.1",
+    "ionic-extra-components": "file:package/vue/ionic-extra-components-0.9.5.tgz",
     "ionicons": "^7.4.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"

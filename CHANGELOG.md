@@ -1,5 +1,11 @@
 # changelog
 
+## 0.5.0 - 2025-02-18
+
+### Added
+
+- CardCode component docs
+
 ## 0.4.1 - 2025-02-17
 
 - Updated structure to organize package by type(Vue,React,Angular)

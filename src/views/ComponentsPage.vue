@@ -57,6 +57,11 @@
                   <div v-if="$route.name === 'CardExpandOptions'">
                     <CardExpandOptions />
                   </div>
+
+                  <!-- card code -->
+                  <div v-if="$route.name === 'CardCode'">
+                    <CardCode />
+                  </div>
                 </ion-col>
               </ion-row>
             </ion-col>
@@ -91,6 +96,7 @@ import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
 import IntroComponent from "@/components/IntroComponent.vue";
 import CardAlertComponent from "@/components/CardAlertComponent.vue";
 import CardExpandOptions from "@/components/CardExpandOptions.vue";
+import CardCode from "@/components/CardCode.vue";
 
 // vars
 const route = useRoute();
