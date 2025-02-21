@@ -37,7 +37,7 @@
             <!-- contenido principal -->
             <ion-col style="height: 95dvh; overflow: auto">
               <ion-row style="display: flex; justify-content: center">
-                <ion-col size="12" size-md="10" size-lg="6">
+                <ion-col size="12" size-md="10" size-lg="7">
                   <!-- intro -->
                   <div v-if="$route.name === 'IntroComponent'">
                     <IntroComponent />

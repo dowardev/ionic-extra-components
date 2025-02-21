@@ -1,10 +1,16 @@
 # changelog
 
+## 0.5.2 - 2025-02-21
+
+### Added
+
+- Added code examples for the Card Alert
+
 ## 0.5.1 - 2025-02-21
 
 ### Added
 
-- Added code examples for the expand button
+- Added code examples for the Button Expand
 
 ## 0.5.0 - 2025-02-18
 
