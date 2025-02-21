@@ -1,5 +1,11 @@
 # changelog
 
+## 0.5.1 - 2025-02-21
+
+### Added
+
+- Added code examples for the expand button
+
 ## 0.5.0 - 2025-02-18
 
 ### Added
