@@ -110,6 +110,68 @@
                 </ion-row>
 
                 <!-- code -->
+                <CardCode
+                  language="vue"
+                  color="primary"
+                  :border="true"
+                  :shadow="false"
+                  :prettier-format="true"
+                >
+                  <template #icon>
+                    <ion-icon :icon="logoVue"> </ion-icon>
+                  </template>
+
+                  <template #code>
+                    <code>
+                      &lt;template&gt; &lt;ion-page&gt; &lt;div&gt;
+                      &lt;ion-row&gt; &lt;ion-col&gt; &lt;CardOptionsExpand
+                      :expanded=&quot;phraseCardExpanded&quot;&gt; &lt;template
+                      #header&gt; &lt;ion-row style=&quot;cursor: pointer&quot;
+                      class=&quot;ion-padding&quot;
+                      @click=&quot;phraseCardExpanded =
+                      !phraseCardExpanded&quot; &gt; &lt;ion-col
+                      size=&quot;10&quot;&gt; Frase: &lt;/ion-col&gt;
+                      &lt;ion-col size=&quot;2&quot;&gt;
+                      {{ phraseSelected }} &lt;/ion-col&gt; &lt;/ion-row&gt;
+                      &lt;/template&gt; &lt;template #content&gt; &lt;ion-item
+                      button @click=&quot; phraseSelected = 'lorem';
+                      phraseCardExpanded = false; &quot; &gt;
+                      &lt;ion-label&gt;Lorem&lt;/ion-label&gt; &lt;/ion-item&gt;
+                      &lt;ion-item button @click=&quot; phraseSelected =
+                      'ipsum'; phraseCardExpanded = false; &quot; &gt;
+                      &lt;ion-label&gt;ipsum&lt;/ion-label&gt; &lt;/ion-item&gt;
+                      &lt;/template&gt; &lt;/CardOptionsExpand&gt;
+                      &lt;/ion-col&gt; &lt;/ion-row&gt; &lt;ion-row&gt;
+                      &lt;ion-col&gt; &lt;CardOptionsExpand
+                      :expanded=&quot;tasksCardExpanded&quot;&gt; &lt;template
+                      #header&gt; &lt;ion-row style=&quot;cursor: pointer&quot;
+                      class=&quot;ion-padding&quot;
+                      @click=&quot;tasksCardExpanded = !tasksCardExpanded&quot;
+                      &gt; &lt;ion-col size=&quot;10&quot;&gt; Tareas
+                      &lt;/ion-col&gt; &lt;/ion-row&gt; &lt;/template&gt;
+                      &lt;template #content&gt; &lt;ion-item v-for=&quot;(task,
+                      indexTask) in tasks&quot; :key=&quot;indexTask&quot;
+                      button @click=&quot;task.checked = !task.checked&quot;
+                      &gt; &lt;ion-checkbox slot=&quot;start&quot;
+                      :checked=&quot;task.checked&quot;
+                      &gt;&lt;/ion-checkbox&gt; &lt;ion-label&gt;{{
+                        task.task
+                      }}&lt;/ion-label&gt; &lt;/ion-item&gt; &lt;/template&gt;
+                      &lt;/CardOptionsExpand&gt; &lt;/ion-col&gt;
+                      &lt;/ion-row&gt; &lt;/div&gt; &lt;/ion-page&gt;
+                      &lt;/template&gt; &lt;script setup lang=&quot;ts&quot;&gt;
+                      import { IonPage } from &quot;@ionic/vue&quot;; import {
+                      CardOptionsExpand } from
+                      &quot;ionic-extra-components&quot;; import { ref } from
+                      &quot;vue&quot;; const phraseCardExpanded = ref(false);
+                      const phraseSelected = ref(&quot;&quot;); const
+                      tasksCardExpanded = ref(false); const tasks = ref([ {
+                      checked: false, task: &quot;Tarea 1&quot; }, { checked:
+                      true, task: &quot;Tarea 2&quot; }, { checked: false, task:
+                      &quot;Tarea 3&quot; }, ]); &lt;/script&gt;
+                    </code>
+                  </template>
+                </CardCode>
               </ion-card-content>
             </ion-card>
           </ion-col>
@@ -222,6 +284,72 @@
                 </ion-row>
 
                 <!-- code -->
+                <CardCode
+                  language="vue"
+                  color="primary"
+                  :border="true"
+                  :shadow="false"
+                  :prettier-format="true"
+                >
+                  <template #icon>
+                    <ion-icon :icon="logoVue"> </ion-icon>
+                  </template>
+
+                  <template #code>
+                    <code>
+                      &lt;template&gt; &lt;ion-page&gt; &lt;div&gt;
+                      &lt;ion-row&gt; &lt;ion-col&gt; &lt;CardOptionsExpand
+                      :border=&quot;{ active: true, type: 'solid', color:
+                      'primary', }&quot;
+                      :expanded=&quot;cardBorderSolidExpanded&quot; &gt;
+                      &lt;template #header&gt; &lt;ion-row style=&quot;cursor:
+                      pointer&quot; class=&quot;ion-padding&quot;
+                      @click=&quot;cardBorderSolidExpanded =
+                      !cardBorderSolidExpanded&quot; &gt; &lt;ion-col
+                      size=&quot;10&quot;&gt; Tareas &lt;/ion-col&gt;
+                      &lt;/ion-row&gt; &lt;/template&gt; &lt;template
+                      #content&gt; &lt;ion-item v-for=&quot;(task, indexTask) in
+                      tasks&quot; :key=&quot;indexTask&quot; button
+                      @click=&quot;task.checked = !task.checked&quot; &gt;
+                      &lt;ion-checkbox slot=&quot;start&quot;
+                      :checked=&quot;task.checked&quot;
+                      &gt;&lt;/ion-checkbox&gt; &lt;ion-label&gt;{{
+                        task.task
+                      }}&lt;/ion-label&gt; &lt;/ion-item&gt; &lt;/template&gt;
+                      &lt;/CardOptionsExpand&gt; &lt;/ion-col&gt;
+                      &lt;/ion-row&gt; &lt;ion-row&gt; &lt;ion-col&gt;
+                      &lt;CardOptionsExpand
+                      :expanded=&quot;cardBorderAnimatedExpanded&quot;
+                      :border=&quot;{ active: cardBorderAnimatedExpanded, type:
+                      'animated', color: 'danger', }&quot; &gt; &lt;template
+                      #header&gt; &lt;ion-item button
+                      :lines=&quot;cardBorderAnimatedExpanded ? 'full' :
+                      'none'&quot; @click=&quot; cardBorderAnimatedExpanded =
+                      !cardBorderAnimatedExpanded &quot; &gt;
+                      &lt;ion-label&gt;Continuar?&lt;/ion-label&gt;
+                      &lt;/ion-item&gt; &lt;/template&gt; &lt;template
+                      #content&gt; &lt;ion-item button
+                      @click=&quot;cardBorderAnimatedExpanded = false&quot;&gt;
+                      &lt;ion-label
+                      color=&quot;danger&quot;&gt;Si&lt;/ion-label&gt;
+                      &lt;/ion-item&gt; &lt;ion-item button
+                      @click=&quot;cardBorderAnimatedExpanded = false&quot;&gt;
+                      &lt;ion-label&gt;No&lt;/ion-label&gt; &lt;/ion-item&gt;
+                      &lt;/template&gt; &lt;/CardOptionsExpand&gt;
+                      &lt;/ion-col&gt; &lt;/ion-row&gt; &lt;/div&gt;
+                      &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
+                      lang=&quot;ts&quot;&gt; import { IonPage } from
+                      &quot;@ionic/vue&quot;; import { CardOptionsExpand } from
+                      &quot;ionic-extra-components&quot;; import { ref } from
+                      &quot;vue&quot;; const cardBorderSolidExpanded =
+                      ref(false); const cardBorderAnimatedExpanded = ref(false);
+                      const tasks = ref([ { checked: false, task: &quot;Tarea
+                      1&quot; }, { checked: true, task: &quot;Tarea 2&quot; }, {
+                      checked: false, task: &quot;Tarea 3&quot; }, ]);
+                      &lt;/script&gt;
+                    </code>
+                  </template>
+                </CardCode>
               </ion-card-content>
             </ion-card>
           </ion-col>
@@ -245,8 +373,9 @@ import {
 import { ref } from "vue";
 
 // components
-import { CardOptionsExpand } from "ionic-extra-components";
+import { CardOptionsExpand, CardCode } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
+import { logoVue } from "ionicons/icons";
 // end components
 
 // vars
@@ -309,6 +438,10 @@ const basicTasks = ref([
 ]);
 const cardBorderSolidExpanded = ref(false);
 const cardBorderAnimatedExpanded = ref(false);
+
+// unitul vars
+const phraseSelected = "";
+const task = "" as unknown;
 // end vars
 
 // functions

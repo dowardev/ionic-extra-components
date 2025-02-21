@@ -1,5 +1,11 @@
 # changelog
 
+## 0.5.3 - 2025-02-21
+
+### Added
+
+- Added code examples for the Card Options Expand
+
 ## 0.5.2 - 2025-02-21
 
 ### Added
