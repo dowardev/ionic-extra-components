@@ -40,32 +40,34 @@
 
     <ion-row>
       <ion-col size="12">
-        <pre><code id="codeContent" ref="codeBlock" :class="languageClass">{{ codeText }}</code></pre>
+        <pre><code ref="codeBlock" :class="languageClass">{{ formattedCode }}</code></pre>
       </ion-col>
     </ion-row>
   </ion-card>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, nextTick, VNode } from "vue";
-import hljs from "highlight.js";
+import { computed, ref, watch, nextTick, VNode } from "vue";
 import { useSlots } from "vue";
 import { copyOutline, codeOutline } from "ionicons/icons";
+import hljs from "highlight.js/lib/core";
+import xml from "highlight.js/lib/languages/xml";
 import "highlight.js/styles/github.css";
+hljs.registerLanguage("vue", xml);
+import prettier from "prettier";
+import prettierPluginHtml from "prettier/plugins/html";
+import prettierPluginTypescript from "prettier/plugins/typescript";
+import * as prettierPluginPhp from "@prettier/plugin-php/standalone";
+import prettierJavascript from "prettier/parser-babel";
 
 // interface
-type IndentationRule = {
-  increase: RegExp;
-  decrease: RegExp;
-  skipIncrease: RegExp;
-};
 type SupportedLanguages =
   | "html"
   | "javascript"
   | "typescript"
   | "php"
+  | "vue"
   | "default";
-type IndentationRules = Record<SupportedLanguages, IndentationRule>;
 type SupportedColors =
   | "primary"
   | "secondary"
@@ -85,70 +87,44 @@ const props = withDefaults(
     border?: boolean;
     language?: SupportedLanguages;
     shadow?: boolean;
+    prettierFormat?: boolean;
+    code?: string;
   }>(),
   {
     language: "default",
     color: "",
     border: false,
     shadow: true,
+    prettier: false,
+    code: "",
   },
 );
 // end components props
 
 // vars
 const codeBlock = ref<HTMLElement | null>(null);
-const languageClass = computed(() => `language-${props.language}`);
-const indentationRules: IndentationRules = {
-  html: {
-    increase: /<[^/][^>]*>(?!.*<\/)/,
-    decrease: /<\//,
-    skipIncrease: /<.*\/>|<.*>.*<\/.*>/,
-  },
-  javascript: {
-    increase:
-      /({|\[|\()$|^(\s*)(if|else|while|for|function|class|do|switch)\b.*{$/,
-    decrease: /^(}|\]|\))$|^(\s*)(\}|\]|\))/,
-    skipIncrease: /^(?![^]*{).*$/,
-  },
-  typescript: {
-    increase:
-      /({|\[|\()$|^(\s*)(if|else|while|for|function|class|do|switch|interface)\b.*{$/,
-    decrease: /^(}|\]|\))$|^(\s*)(\}|\]|\))/,
-    skipIncrease: /^(?![^]*{).*$/,
-  },
-  php: {
-    increase:
-      /({|\[|\()$|^(\s*)(if|else|while|for|foreach|function|class|do)\b/,
-    decrease: /(}|\]|\))$|^(\s*)(\}|\]|\))/,
-    skipIncrease: /^(?![^]*{).*$/,
-  },
-  default: {
-    increase: /({|\[|\()$|.*{$/,
-    decrease: /^(}|\]|\))$|^(\s*)(\}|\]|\))/,
-    skipIncrease: /^(?![^]*{).*$/,
-  },
-};
 const hexColor = ref("#1B1F2326");
 const borderColor = computed(() =>
   props.border ? hexColor.value : "transparent",
 );
-const slots = useSlots() as { code?: () => VNode[] }; // Define el tipo de los slots
+const slots = useSlots() as { code?: () => VNode[] };
+const formattedCode = ref("");
 // end vars
 
 // life
-onMounted(() => {
-  if (codeBlock.value) {
-    hljs.highlightElement(codeBlock.value);
-  }
-});
+const languageClass = computed(() =>
+  props.language !== "default" ? `language-${props.language}` : "",
+);
 
-const codeText = computed(() => {
+const rawCode = computed(() => {
+  if (props.code) {
+    return props.code;
+  }
   const slot = slots.code;
   if (!slot) return "";
 
   let text = "";
   const nodes = slot();
-
   nodes.forEach((node) => {
     if (typeof node.children === "string") {
       text += node.children;
@@ -160,44 +136,7 @@ const codeText = computed(() => {
       });
     }
   });
-
-  text = text
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&")
-    .trim();
-
-  // Formatear el texto inicial
-  text = text
-    .replace(/({)/g, " $1\n")
-    .replace(/(})/g, "\n$1")
-    .replace(/;/g, ";\n")
-    .replace(/>\s+</g, ">\n<")
-    .replace(/\n\s+/g, "\n")
-    .replace(/^\s+|\s+$/g, "");
-
-  const language = props.language.toLowerCase() as SupportedLanguages;
-  const rules = indentationRules[language] || indentationRules.default;
-
-  const lines = text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
-
-  let indent = 0;
-  const indentedLines = lines.map((line) => {
-    if (rules.decrease.test(line)) {
-      indent = Math.max(0, indent - 1);
-    }
-    const currentIndent = " ".repeat(indent * 2);
-    const indentedLine = currentIndent + line;
-    if (rules.increase.test(line) && !rules.skipIncrease.test(line)) {
-      indent++;
-    }
-    return indentedLine;
-  });
-
-  return indentedLines.join("\n").trimStart();
+  return text;
 });
 
 watch(
@@ -213,12 +152,60 @@ watch(
 );
 
 watch(
-  codeText,
-  async () => {
+  () => [rawCode.value, props.prettierFormat, props.language],
+  async ([newCode]) => {
+    let code = typeof newCode === "string" ? newCode : "";
+
+    if (props.language !== "default" && props.prettierFormat) {
+      const plugins = [];
+      if (props.language === "php") {
+        plugins.push(prettierPluginPhp);
+      }
+      if (props.language === "javascript") {
+        plugins.push(prettierJavascript);
+      }
+      if (props.language === "typescript") {
+        plugins.push(prettierPluginTypescript);
+      }
+      if (props.language === "vue") {
+        plugins.push(prettierPluginHtml);
+        plugins.push(prettierPluginTypescript);
+      }
+
+      code = await prettier.format(code, {
+        parser: props.language,
+        plugins,
+        arrowParens: "always",
+        bracketSameLine: false,
+        objectWrap: "preserve",
+        bracketSpacing: true,
+        semi: true,
+        experimentalOperatorPosition: "end",
+        experimentalTernaries: false,
+        singleQuote: false,
+        jsxSingleQuote: false,
+        quoteProps: "as-needed",
+        trailingComma: "all",
+        singleAttributePerLine: false,
+        htmlWhitespaceSensitivity: "css",
+        vueIndentScriptAndStyle: false,
+        proseWrap: "preserve",
+        insertPragma: false,
+        printWidth: 80,
+        requirePragma: false,
+        tabWidth: 2,
+        useTabs: false,
+        embeddedLanguageFormatting: "off",
+      });
+    }
+    formattedCode.value = code;
+
     if (codeBlock.value) {
       codeBlock.value.removeAttribute("data-highlighted");
       await nextTick();
-      hljs.highlightElement(codeBlock.value);
+      if (props.language !== "default") {
+        hljs.highlightElement(codeBlock.value);
+      }
     }
   },
   { immediate: true },

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.4 - 2025-02-21
+
+### Added
+
+- Prettier was integrated
+
+### Removed
+
+- Removed rules for supported languages
+
 ## 0.10.3 - 2025-02-19
 
 ### Fixed
