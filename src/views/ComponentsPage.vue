@@ -37,7 +37,7 @@
             <!-- contenido principal -->
             <ion-col style="height: 95dvh; overflow: auto">
               <ion-row style="display: flex; justify-content: center">
-                <ion-col size="12" size-md="10" size-lg="6">
+                <ion-col size="12" size-md="10" size-lg="7">
                   <!-- intro -->
                   <div v-if="$route.name === 'IntroComponent'">
                     <IntroComponent />
@@ -56,6 +56,11 @@
                   <!-- card options expand -->
                   <div v-if="$route.name === 'CardExpandOptions'">
                     <CardExpandOptions />
+                  </div>
+
+                  <!-- card code -->
+                  <div v-if="$route.name === 'CardCode'">
+                    <CardCode />
                   </div>
                 </ion-col>
               </ion-row>
@@ -91,6 +96,7 @@ import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
 import IntroComponent from "@/components/IntroComponent.vue";
 import CardAlertComponent from "@/components/CardAlertComponent.vue";
 import CardExpandOptions from "@/components/CardExpandOptions.vue";
+import CardCode from "@/components/CardCode.vue";
 
 // vars
 const route = useRoute();

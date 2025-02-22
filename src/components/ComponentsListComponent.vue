@@ -74,6 +74,21 @@
           <ion-label>Card options expand</ion-label>
         </ion-item>
       </div>
+
+      <!-- Card code -->
+      <div
+        :class="{
+          'menu-option-selected': $route.name == 'CardCode',
+        }"
+      >
+        <ion-item
+          button
+          lines="none"
+          @click="$router.push({ name: 'CardCode' })"
+        >
+          <ion-label>Card code</ion-label>
+        </ion-item>
+      </div>
     </ion-col>
   </ion-row>
 </template>

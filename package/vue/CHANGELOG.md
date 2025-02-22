@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.10.4 - 2025-02-21
+
+### Added
+
+- Prettier was integrated
+
+### Removed
+
+- Removed rules for supported languages
+
+## 0.10.3 - 2025-02-19
+
+### Fixed
+
+- Problem with npmjs
+
+## 0.10.2 - 2025-02-19
+
+### Added
+
+- Update the border prop
+
+## 0.10.1 - 2025-02-19
+
+### Fixed
+
+- Fixed issue preventing highlight from being applied when slot was updated
+
+## 0.10.0 - 2025-02-18
+
+### Added
+
+- CardCode component
+
 ## 0.9.6 - 2025-02-17
 
 - Updated structure to organize package by type(Vue,React,Angular)

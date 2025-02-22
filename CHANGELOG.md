@@ -1,5 +1,35 @@
 # changelog
 
+## 0.5.4 - 2025-02-22
+
+### Added
+
+- Added code examples for the Card Code
+
+## 0.5.3 - 2025-02-21
+
+### Added
+
+- Added code examples for the Card Options Expand
+
+## 0.5.2 - 2025-02-21
+
+### Added
+
+- Added code examples for the Card Alert
+
+## 0.5.1 - 2025-02-21
+
+### Added
+
+- Added code examples for the Button Expand
+
+## 0.5.0 - 2025-02-18
+
+### Added
+
+- CardCode component docs
+
 ## 0.4.1 - 2025-02-17
 
 - Updated structure to organize package by type(Vue,React,Angular)
