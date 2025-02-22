@@ -1,5 +1,11 @@
 # changelog
 
+## 0.5.4 - 2025-02-22
+
+### Added
+
+- Added code examples for the Card Code
+
 ## 0.5.3 - 2025-02-21
 
 ### Added
