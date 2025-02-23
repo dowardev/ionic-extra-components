@@ -1,5 +1,9 @@
 # changelog
 
+## 0.5.8 - 2025-02-23
+
+- The structure of the props tables has been improved
+
 ## 0.5.7 - 2025-02-23
 
 ### Changed

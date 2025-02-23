@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :props-table="tables" :anatomy>
+  <ComponentDocs :props :anatomy>
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -384,56 +384,40 @@ import { logoVue } from "ionicons/icons";
 // end components
 
 // vars
-const tables = [
+const props = [
   {
-    title: "Border",
-    rows: [
-      {
-        label: "Descripción",
-          value:"Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
-      },
-      { label: "Atributo", value: "border" },
-      {
-        label: "Tipo",
-        value: "object",
-      },
-      {
-        label: "Por defecto",
-        value: {
-          active: false,
-          type: "solid",
-          color: "primary",
-        },
-      },
-    ],
+    name: "Border",
+    description:
+      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
+    attribute: "border",
+    type: "object",
+    default: JSON.stringify({
+      active: false,
+      type: "solid",
+      color: "primary",
+    }),
   },
   {
-    title: "Expanded",
-    rows: [
-      {
-        label: "Descripción",
-        value: "Determina si el componente debe expandirse o colapsarse.",
-      },
-      { label: "Atributo", value: "expanded" },
-      {
-        label: "Tipo",
-        value: "boolean",
-      },
-      { label: "Por defecto", value: "false" },
-    ],
+    name: "Expanded",
+    description: "Determina si el componente debe expandirse o colapsarse.",
+    attribute: "expanded",
+    type: "boolean",
+    default: "false",
   },
 ];
 const anatomy = [
   {
     attribute: "header",
-    description: "Este es el elemento que estará siempre visible y funciona como trigger para expandir/colapsar el contenido",
-    name: "Header"
+    description:
+      "Este es el elemento que estará siempre visible y funciona como trigger para expandir/colapsar el contenido",
+    name: "Header",
   },
   {
-    attribute: "content", 
-    description: "Es el contenido que será mostrado u ocultado al expandir/colapsar el componente",
-    name: "Content"
-  }
+    attribute: "content",
+    description:
+      "Es el contenido que será mostrado u ocultado al expandir/colapsar el componente",
+    name: "Content",
+  },
 ];
 const basicPhrase = ref("");
 const basicPhraseExpanded = ref(false);

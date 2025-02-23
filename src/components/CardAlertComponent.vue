@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :anatomy :props-table="tables">
+  <ComponentDocs :anatomy :props>
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -470,51 +470,29 @@ import ComponentDocs from "./ComponentDocs.vue";
 // end components
 
 // vars
-const tables = [
+const props = [
   {
-    title: "Borde",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
-      },
-      { label: "Atributo", value: "border" },
-      {
-        label: "Tipo",
-        value: "bolean",
-      },
-      { label: "Por defecto", value: "false" },
-    ],
+    name: "Borde",
+    description:
+      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
+    attribute: "border",
+    type: "boolean",
+    default: "false",
   },
   {
-    title: "Color",
-    rows: [
-      {
-        label: "Descripción",
-        value: "Especifica el esquema de color del componente.",
-      },
-      { label: "Atributo", value: "color" },
-      {
-        label: "Tipo",
-        value:
-          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
-      },
-      { label: "Por defecto", value: "primary" },
-    ],
+    name: "Color",
+    description: "Especifica el esquema de color del componente.",
+    attribute: "color",
+    type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
+    default: "primary",
   },
   {
-    title: "Modo",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
-      },
-      { label: "Atributo", value: "mode" },
-      { label: "Tipo", value: '"ios" ｜ "md"' },
-      { label: "Por defecto", value: "md" },
-    ],
+    name: "Modo",
+    description:
+      "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
+    attribute: "mode",
+    type: '"ios" ｜ "md"',
+    default: "md",
   },
 ];
 const anatomy = [

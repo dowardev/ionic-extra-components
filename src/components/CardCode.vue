@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :anatomy :props-table="tables">
+  <ComponentDocs :anatomy :props>
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -343,103 +343,53 @@ import ComponentDocs from "./ComponentDocs.vue";
 // end components
 
 // vars
-const tables = [
+const props = [
   {
-    title: "Borde",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
-      },
-      { label: "Atributo", value: "border" },
-      {
-        label: "Tipo",
-        value: "bolean",
-      },
-      { label: "Por defecto", value: "false" },
-    ],
+    name: "Border",
+    description:
+      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
+    attribute: "border",
+    type: "boolean",
+    default: "false",
   },
   {
-    title: "Codigo",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Permite establecer el contenido del código a mostrar mediante un atributo. Esta es una de las dos formas disponibles para proporcionar código al componente.",
-      },
-      { label: "Atributo", value: "code" },
-      {
-        label: "Tipo",
-        value: "string",
-      },
-      { label: "Por defecto", value: "undefined" },
-    ],
+    name: "Code",
+    description:
+      "Permite establecer el contenido del código a mostrar mediante un atributo. Esta es una de las dos formas disponibles para proporcionar código al componente.",
+    attribute: "code",
+    type: "string",
+    default: "undefined",
   },
   {
-    title: "Color",
-    rows: [
-      {
-        label: "Descripción",
-        value: "Especifica el esquema de color del componente.",
-      },
-      { label: "Atributo", value: "color" },
-      {
-        label: "Tipo",
-        value:
-          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
-      },
-      { label: "Por defecto", value: "undefined" },
-    ],
+    name: "Color",
+    description: "Especifica el esquema de color del componente.",
+    attribute: "color",
+    type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
+    default: "undefined",
   },
   {
-    title: "Lenguaje",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Define el lenguaje de programación del código para aplicar el resaltado de sintaxis correspondiente. La especificación correcta del lenguaje garantiza una visualización óptima del código.",
-      },
-      { label: "Atributo", value: "language" },
-      {
-        label: "Tipo",
-        value:
-          '"html" ｜ "javascript" ｜ "typescript" ｜ "php" ｜ "vue" ｜ "default" ',
-      },
-      { label: "Por defecto", value: "default" },
-    ],
+    name: "Language",
+    description:
+      "Define el lenguaje de programación del código para aplicar el resaltado de sintaxis correspondiente. La especificación correcta del lenguaje garantiza una visualización óptima del código.",
+    attribute: "language",
+    type: '"html" ｜ "javascript" ｜ "typescript" ｜ "php" ｜ "vue" ｜ "default"',
+    default: "default",
   },
   {
-    title: "Prettier",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Habilita o deshabilita el formateador automático Prettier para el código ingresado. Cuando está activo, aplica las reglas de formato estándar para mejorar la legibilidad del código.",
-      },
-      { label: "Atributo", value: "prettierFormat" },
-      {
-        label: "Tipo",
-        value: "boolean",
-      },
-      { label: "Por defecto", value: "false" },
-    ],
+    name: "Prettier Format",
+    description:
+      "Habilita o deshabilita el formateador automático Prettier para el código ingresado. Cuando está activo, aplica las reglas de formato estándar para mejorar la legibilidad del código.",
+    attribute: "prettierFormat",
+    type: "boolean",
+    default: "false",
   },
   {
-    title: "Sombra",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Controla la visualización del efecto de elevación mediante una sombra alrededor del componente. Este elemento visual ayuda a establecer la jerarquía y profundidad en la interfaz.",
-      },
-      { label: "Atributo", value: "shadow" },
-      {
-        label: "Tipo",
-        value: "boolean",
-      },
-      { label: "Por defecto", value: "true" },
-    ],
+    name: "Shadow",
+    description:
+      "Controla la visualización del efecto de elevación mediante una sombra alrededor del componente. Este elemento visual ayuda a establecer la jerarquía y profundidad en la interfaz.",
+    attribute: "shadow",
+    type: "boolean",
+    default: "true",
   },
 ];
 const anatomy = [

@@ -42,31 +42,48 @@
   </section>
 
   <!-- props -->
-  <section v-if="props.propsTable.length">
+  <section v-if="props.props.length">
     <ion-row>
       <ion-col>
         <h2>Propiedades</h2>
       </ion-col>
     </ion-row>
 
-    <ion-row v-for="(table, index) in props.propsTable" :key="index">
+    <ion-row v-for="(table, index) in props.props" :key="index">
       <ion-col>
         <ion-row>
           <ion-col>
             <ion-card class="border-1">
               <ion-card-header>
                 <ion-card-title>
-                  {{ table.title }}
+                  {{ table.name }}
                 </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
-                <ion-list v-for="(row, rowIndex) in table.rows" :key="rowIndex">
+                <ion-list>
                   <p>
-                    <b>{{ row.label }}</b>
+                    <b>Descripción</b>
                   </p>
-                  <p>{{ row.value }}</p>
+                  <p>{{ table.description }}</p>
                   <hr class="style1" />
+
+                  <p>
+                    <b>Atributo</b>
+                  </p>
+                  <p>{{ table.attribute }}</p>
+                  <hr class="style1" />
+
+                  <p>
+                    <b>Tipo</b>
+                  </p>
+                  <p>{{ table.type }}</p>
+                  <hr class="style1" />
+
+                  <p>
+                    <b>Por defecto</b>
+                  </p>
+                  <p>{{ table.default }}</p>
                 </ion-list>
               </ion-card-content>
             </ion-card>
@@ -87,24 +104,22 @@ interface AnatomyItem {
   name: string;
 }
 
-interface PropTableRow {
-  label: string;
-  value: string | { active: boolean; type: string; color: string };
-}
-
 interface PropsTableItem {
-  title: string;
-  rows: PropTableRow[];
+  name: string;
+  description: string;
+  attribute: string;
+  type: string;
+  default: string;
 }
 
 const props = withDefaults(
   defineProps<{
     anatomy?: AnatomyItem[];
-    propsTable?: PropsTableItem[];
+    props?: PropsTableItem[];
   }>(),
   {
     anatomy: () => [] as AnatomyItem[],
-    propsTable: () => [] as PropsTableItem[],
+    props: () => [] as PropsTableItem[],
   },
 );
 </script>
