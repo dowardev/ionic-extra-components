@@ -1,5 +1,12 @@
 # changelog
 
+## 0.5.5 - 2025-02-23
+
+### Changed
+
+- Updated documentation
+- Minor UI changes
+
 ## 0.5.4 - 2025-02-22
 
 ### Added

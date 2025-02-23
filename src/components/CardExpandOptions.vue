@@ -26,17 +26,19 @@
         <!-- basic -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Básico</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
-                <p>
-                  <ion-text>
-                    Existen muchas posibilidades, aquí están algunos ejemplos.
-                  </ion-text>
-                </p>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Existen muchas posibilidades, aquí están algunos ejemplos.
+                    </ion-text>
+                  </p>
+                </section>
 
                 <ion-row>
                   <ion-col>
@@ -178,28 +180,31 @@
         </ion-row>
 
         <!-- border -->
+        <!-- TODO: simplificar prop border -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Border</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
-                <p>
-                  <ion-text>
-                    Se pueden definir dos tipos de bordes, sólido y animado,
-                    como color se le puede asignar cualquier color de los ya
-                    predefinidos por Ionic(primary,danger,success,etc) o los
-                    creados por el usuario usando la
-                    <a
-                      href="https://ionicframework.com/docs/theming/colors#new-color-creator"
-                      target="_blank"
-                      >herramienta
-                    </a>
-                    de Ionic.
-                  </ion-text>
-                </p>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Define la visibilidad del borde del componente. El borde
+                      será visible únicamente cuando se especifique un color
+                      válido.
+                    </ion-text>
+                  </p>
+
+                  <a
+                    href="https://ionicframework.com/docs/theming/colors"
+                    target="_blank"
+                  >
+                    <p>Documentación de Ionic Framework.</p>
+                  </a>
+                </section>
 
                 <ion-row>
                   <ion-col>
@@ -385,7 +390,7 @@ const tables = [
     rows: [
       {
         label: "Descripción",
-        value: "Define el borde del componente",
+          value:"Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
       },
       { label: "Atributo", value: "border" },
       {
@@ -407,7 +412,7 @@ const tables = [
     rows: [
       {
         label: "Descripción",
-        value: "Le indica al componente si debe expandirse o colapsarse",
+        value: "Determina si el componente debe expandirse o colapsarse.",
       },
       { label: "Atributo", value: "expanded" },
       {
@@ -446,3 +451,9 @@ const task = "" as unknown;
 
 // functions
 </script>
+
+<style scoped>
+.sect-component-description {
+  margin-bottom: 16px;
+}
+</style>

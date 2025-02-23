@@ -39,11 +39,24 @@
 import { reactive, watch } from "vue";
 import { IonButton } from "@ionic/vue";
 
+// interface
+type SupportedColors =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "success"
+  | "warning"
+  | "danger"
+  | "light"
+  | "medium"
+  | "dark"
+  | string;
+
 // component props
 const props = withDefaults(
   defineProps<{
     status?: boolean;
-    color?: "primary" | "danger";
+    color?: SupportedColors;
     mode?: "md" | "ios" | "";
     disabled?: boolean;
     fill?: "clear" | "outline" | "solid" | "default";
