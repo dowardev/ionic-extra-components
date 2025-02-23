@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :props-table="tables">
+  <ComponentDocs :anatomy :props-table="tables">
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -56,21 +56,17 @@
                   </template>
 
                   <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
-                    language=&quot;html&quot; code=&quot;&lt;b&gt;Hola
-                    mundo&lt;/b&gt;&quot;&gt; &lt;template #icon&gt;
-                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;/CardCode&gt;
-                    &lt;CardCode language=&quot;html&quot;&gt; &lt;template
-                    #icon&gt; &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;template #code&gt;
-                    &amp;lt;b&amp;gt;Hola mundo&amp;lt;/b&amp;gt;
-                    &lt;/template&gt; &lt;/CardCode&gt; &lt;/div&gt;
+                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;LoadButton
+                    :status=&quot;status&quot; @click=&quot;status =
+                    !status&quot;&gt; &lt;template #icon-start&gt; &lt;ion-icon
+                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
+                    &lt;/template&gt; &lt;template #message&gt;Hola
+                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/div&gt;
                     &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
                     lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { CardCode } from
-                    &quot;ionic-extra-components&quot;; import { logoHtml5 }
-                    from &quot;ionicons/icons&quot;; &lt;/script&gt;
+                    &quot;@ionic/vue&quot;; import { refreshOutline } from
+                    &quot;ionicons/icons&quot;; import { ref } from
+                    &quot;vue&quot;; const status = ref(false); &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -493,12 +489,14 @@ const tables = [
       },
       { label: "Por defecto", value: "primary" },
     ],
-  },{
+  },
+  {
     title: "Disabled",
     rows: [
       {
         label: "Descripción",
-        value: "Controla el estado de activación del botón. Cuando está habilitada, el botón se renderiza en estado inactivo, impidiendo la interacción del usuario y aplicando los estilos visuales correspondientes.",
+        value:
+          "Controla el estado de activación del botón. Cuando está habilitada, el botón se renderiza en estado inactivo, impidiendo la interacción del usuario y aplicando los estilos visuales correspondientes.",
       },
       { label: "Atributo", value: "disabled" },
       { label: "Tipo", value: "boolean" },
@@ -533,6 +531,20 @@ const tables = [
       },
       { label: "Por defecto", value: "solid" },
     ],
+  },
+];
+const anatomy = [
+  {
+    header: "icon-start",
+    content: "Permite añadir un ícono al comienzo del botón.",
+  },
+  {
+    header: "icon-end",
+    content: "Permite añadir un ícono al final del botón.",
+  },
+  {
+    header: "message",
+    content: "Este es el mensaje que se mostrará al hacer clic en el botón.",
   },
 ];
 // end vars

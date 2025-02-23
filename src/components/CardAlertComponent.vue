@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :props-table="tables">
+  <ComponentDocs :anatomy :props-table="tables">
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -515,6 +515,20 @@ const tables = [
       { label: "Tipo", value: '"ios" ｜ "md"' },
       { label: "Por defecto", value: "md" },
     ],
+  },
+];
+const anatomy = [
+  {
+    header: "icon",
+    content: "Permite añadir un ícono.",
+  },
+  {
+    header: "title",
+    content: "Establece el titulo de la alerta.",
+  },
+  {
+    header: "content",
+    content: "Establece el contenido de la la alerta.",
   },
 ];
 // end vars

@@ -1,5 +1,9 @@
 # changelog
 
+## 0.5.6 - 2025-02-23
+
+- Updated documentation
+
 ## 0.5.5 - 2025-02-23
 
 ### Changed
