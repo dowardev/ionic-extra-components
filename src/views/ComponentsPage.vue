@@ -103,6 +103,13 @@ const route = useRoute();
 const router = useRouter();
 const platform = isPlatform("ios") ? "ios" : "md";
 const pageTitle = ref<string>("");
+const routeTitles: Record<string, string> = {
+  IntroComponent: "Introducción",
+  ButtonExpandComponent: "Button Expand",
+  CardAlertComponent: "Card Alert",
+  CardExpandOptions: "Card Expand Options",
+  CardCode: "Card Code",
+};
 // end vars
 
 // life
@@ -110,17 +117,16 @@ onMounted(async () => {
   if (route.name == "ComponentsPage")
     await router.replace({ name: "IntroComponent" });
 });
+
 watch(
   () => route.name,
   (newRouteName) => {
+    if (typeof newRouteName !== "string") {
+      pageTitle.value = "";
+      return;
+    }
     pageTitle.value =
-      newRouteName === "IntroComponent"
-        ? "Introducción"
-        : newRouteName === "ButtonExpandComponent"
-          ? "Button Expand"
-          : newRouteName === "CardAlertComponent"
-            ? "Card Alert"
-            : "";
+      newRouteName in routeTitles ? routeTitles[newRouteName] : "";
   },
   { immediate: true },
 );
