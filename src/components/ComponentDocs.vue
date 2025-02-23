@@ -6,21 +6,35 @@
   <section v-if="props.anatomy.length">
     <ion-row>
       <ion-col>
-        <h2>Anatomia</h2>
+        <h2>Anatomía</h2>
       </ion-col>
     </ion-row>
 
-    <ion-row v-for="(item, index) in props.anatomy" :key="index">
+    <ion-row v-for="(item, indexAnatomy) in props.anatomy" :key="indexAnatomy">
       <ion-col>
         <ion-card class="border-1">
           <ion-card-header>
             <ion-card-title>
-              <h3>{{ item.header }}</h3>
+              <h3>{{ item.name }}</h3>
             </ion-card-title>
           </ion-card-header>
 
           <ion-card-content>
-            <p>{{ item.content }}</p>
+            <!-- attribute -->
+            <ion-list>
+              <p>
+                <b>Atributo</b>
+              </p>
+
+              <p>{{ item.attribute }}</p>
+              <hr class="style1" />
+
+              <p>
+                <b>Descripción</b>
+              </p>
+
+              <p>{{ item.description }}</p>
+            </ion-list>
           </ion-card-content>
         </ion-card>
       </ion-col>
@@ -68,8 +82,9 @@ import { IonRow, IonCol } from "@ionic/vue";
 import { withDefaults, defineProps } from "vue";
 
 interface AnatomyItem {
-  header: string;
-  content: string;
+  attribute: string;
+  description: string;
+  name: string;
 }
 
 interface PropTableRow {

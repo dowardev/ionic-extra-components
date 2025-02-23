@@ -444,14 +444,16 @@ const tables = [
 ];
 const anatomy = [
   {
-    header: "Icon",
-    content:
+    attribute: "icono",
+    description:
       "Indica el icono a mostrar en el header del componente.Si no se suministra, se usara el icono por defecto.",
+    name: "Icon",
   },
   {
-    header: "Code",
-    content:
+    attribute: "code",
+    description:
       "Este campo mostrará el código que debe renderizar el componente. Si no se proporciona, el componente permanecerá vacío. Es necesario que el contenido esté escapado.",
+    name: "Código",
   },
 ];
 // end vars

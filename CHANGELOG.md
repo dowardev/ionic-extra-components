@@ -1,5 +1,11 @@
 # changelog
 
+## 0.5.7 - 2025-02-23
+
+### Changed
+
+- The structure of the anatomy tables has been improved
+
 ## 0.5.6 - 2025-02-23
 
 - Updated documentation

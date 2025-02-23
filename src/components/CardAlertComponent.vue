@@ -519,16 +519,19 @@ const tables = [
 ];
 const anatomy = [
   {
-    header: "icon",
-    content: "Permite añadir un ícono.",
+    attribute: "icon",
+    description: "Permite añadir un ícono.",
+    name: "Icono",
   },
   {
-    header: "title",
-    content: "Establece el titulo de la alerta.",
+    attribute: "title",
+    description: "Establece el titulo de la alerta.",
+    name: "Título",
   },
   {
-    header: "content",
-    content: "Establece el contenido de la la alerta.",
+    attribute: "content",
+    description: "Establece el contenido de la alerta.",
+    name: "Contenido",
   },
 ];
 // end vars

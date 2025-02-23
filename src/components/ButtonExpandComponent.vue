@@ -535,16 +535,20 @@ const tables = [
 ];
 const anatomy = [
   {
-    header: "icon-start",
-    content: "Permite añadir un ícono al comienzo del botón.",
+    attribute: "icon-start",
+    description: "Permite añadir un ícono al comienzo del botón.",
+    name: "Icono al inicio",
   },
   {
-    header: "icon-end",
-    content: "Permite añadir un ícono al final del botón.",
+    attribute: "icon-end",
+    description: "Permite añadir un ícono al final del botón.",
+    name: "Icono al final",
   },
   {
-    header: "message",
-    content: "Este es el mensaje que se mostrará al hacer clic en el botón.",
+    attribute: "message",
+    description:
+      "Este es el mensaje que se mostrará al hacer clic en el botón.",
+    name: "Mensaje",
   },
 ];
 // end vars

@@ -425,13 +425,15 @@ const tables = [
 ];
 const anatomy = [
   {
-    header: "Header",
-    content: "Este es el elemento que estara siempre visible",
+    attribute: "header",
+    description: "Este es el elemento que estará siempre visible y funciona como trigger para expandir/colapsar el contenido",
+    name: "Header"
   },
   {
-    header: "Content",
-    content: "Es el contenido que sera oculto.",
-  },
+    attribute: "content", 
+    description: "Es el contenido que será mostrado u ocultado al expandir/colapsar el componente",
+    name: "Content"
+  }
 ];
 const basicPhrase = ref("");
 const basicPhraseExpanded = ref(false);
