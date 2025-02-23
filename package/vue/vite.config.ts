@@ -17,6 +17,7 @@ export default defineConfig({
     environment: "jsdom",
   },
   build: {
+    emptyOutDir: false,
     lib: {
       entry: resolve(__dirname, "src/lib/index.ts"),
       name: "IonicExtraComponents",

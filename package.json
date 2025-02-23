@@ -22,7 +22,7 @@
     "@ionic/vue-router": "^8.4.3",
     "@prettier/plugin-php": "^0.22.4",
     "highlight.js": "^11.11.1",
-    "ionic-extra-components": "^0.10.4",
+    "ionic-extra-components": "file:package/vue/ionic-extra-components-0.10.5.tgz",
     "ionicons": "^7.4.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
