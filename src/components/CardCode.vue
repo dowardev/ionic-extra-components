@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :anatomy :props-table="tables">
+  <ComponentDocs :anatomy :props>
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -26,9 +26,9 @@
         <!-- basic -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Básico</ion-card-title>
+                <ion-card-title>Predeterminado</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -72,97 +72,10 @@
           </ion-col>
         </ion-row>
 
-        <!-- color -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="border-1">
-              <ion-card-header>
-                <ion-card-title>Color</ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
-                <p>
-                  <ion-text>
-                    Soporta los colores básicos de Ionic al igual que los
-                    creados por el usuario usando la
-                    <a
-                      href="https://ionicframework.com/docs/theming/colors#new-color-creator"
-                      target="_blank"
-                      >herramienta
-                    </a>
-                    de Ionic.
-                  </ion-text>
-                </p>
-
-                <CardCode language="html" color="primary">
-                  <template #icon>
-                    <ion-icon :icon="logoHtml5"> </ion-icon>
-                  </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
-                </CardCode>
-
-                <CardCode language="html" color="success">
-                  <template #icon>
-                    <ion-icon :icon="logoHtml5"> </ion-icon>
-                  </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
-                </CardCode>
-
-                <CardCode language="html" color="danger">
-                  <template #icon>
-                    <ion-icon :icon="logoHtml5"> </ion-icon>
-                  </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
-                </CardCode>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
-                  :prettier-format="true"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
-                    language=&quot;html&quot; color=&quot;primary&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;logoHtml5&quot;&gt; &lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #code&gt; &lt;b&gt;Hola
-                    mundo&lt;/b&gt; &lt;/template&gt; &lt;/CardCode&gt;
-                    &lt;CardCode language=&quot;html&quot;
-                    color=&quot;success&quot;&gt; &lt;template #icon&gt;
-                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;template #code&gt;
-                    &lt;b&gt;Hola mundo&lt;/b&gt; &lt;/template&gt;
-                    &lt;/CardCode&gt; &lt;CardCode language=&quot;html&quot;
-                    color=&quot;danger&quot;&gt; &lt;template #icon&gt;
-                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;template #code&gt;
-                    &lt;b&gt;Hola mundo&lt;/b&gt; &lt;/template&gt;
-                    &lt;/CardCode&gt; &lt;/div&gt; &lt;/ion-page&gt;
-                    &lt;/template&gt; &lt;script setup lang=&quot;ts&quot;&gt;
-                    import { IonPage } from &quot;@ionic/vue&quot;; import {
-                    CardCode } from &quot;ionic-extra-components&quot;; import {
-                    logoHtml5 } from &quot;ionicons/icons&quot;; &lt;/script&gt;
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
-
         <!-- border -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Borde</ion-card-title>
               </ion-card-header>
@@ -170,18 +83,20 @@
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Soporta los colores básicos de Ionic al igual que los
-                    creados por el usuario usando la
-                    <a
-                      href="https://ionicframework.com/docs/theming/colors#new-color-creator"
-                      target="_blank"
-                      >herramienta
-                    </a>
-                    de Ionic.
+                    Define la visibilidad del borde del componente. El borde
+                    será visible únicamente cuando se especifique un color
+                    válido.
                   </ion-text>
                 </p>
 
-                <CardCode language="html" color="primary" border="true">
+                <a
+                  href="https://ionicframework.com/docs/theming/colors"
+                  target="_blank"
+                >
+                  <p>Documentación de Ionic Framework.</p>
+                </a>
+
+                <CardCode language="html" color="primary" :border="true">
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
@@ -189,7 +104,7 @@
                   <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
-                <CardCode language="html" color="success" border="true">
+                <CardCode language="html" color="success" :border="true">
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
@@ -197,7 +112,7 @@
                   <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
-                <CardCode language="html" color="danger" border="true">
+                <CardCode language="html" color="danger" :border="true">
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
@@ -248,10 +163,97 @@
           </ion-col>
         </ion-row>
 
+        <!-- Codigo -->
+        <ion-row>
+          <ion-col>
+            <ion-card class="no-shadow">
+              <ion-card-header>
+                <ion-card-title>Código</ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <p>
+                  <ion-text>
+                    Permite establecer el contenido del código a mostrar
+                    mediante un atributo. Esta es una de las dos formas
+                    disponibles para proporcionar código al componente.
+                  </ion-text>
+                </p>
+
+                <!-- note -->
+                <CardAlert color="success" border :shadow="false">
+                  <template #icon>
+                    <ion-icon :icon="informationOutline"></ion-icon>
+                  </template>
+                  <template #title>Nota</template>
+                  <template #content>
+                    <p>
+                      - Si se decide utilizar el slot, es necesario que el
+                      contenido sea escapado adecuadamente.
+                      <a
+                        href="https://developer.mozilla.org/en-US/docs/Glossary/Escape_character"
+                        target="_blank"
+                        >Más información</a
+                      >
+                    </p>
+
+                    <p>
+                      - Si se decide utilizar el slot sin definir un lenguaje
+                      específico, el contenido debe ser incluido dentro de una
+                      etiqueta code.
+                    </p>
+                  </template>
+                </CardAlert>
+
+                <CardCode language="html" code="<b>Hola mundo</b>">
+                  <template #icon>
+                    <ion-icon :icon="logoHtml5"> </ion-icon>
+                  </template>
+                </CardCode>
+
+                <CardCode>
+                  <template #code>
+                    <code>&lt;b&gt;Hola mundo&lt;/b&gt;</code>
+                  </template>
+                </CardCode>
+
+                <!-- code -->
+                <CardCode
+                  language="vue"
+                  color="primary"
+                  :border="true"
+                  :shadow="false"
+                  :prettier-format="true"
+                >
+                  <template #icon>
+                    <ion-icon :icon="logoVue"> </ion-icon>
+                  </template>
+
+                  <template #code>
+                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
+                    language=&quot;html&quot; code=&quot;&lt;b&gt;Hola
+                    mundo&lt;/b&gt;&quot;&gt; &lt;template #icon&gt;
+                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
+                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;/CardCode&gt;
+                    &lt;CardCode&gt; &lt;template #code&gt;
+                    &lt;code&gt;&amp;lt;b&amp;gt;Hola
+                    mundo&amp;lt;/b&amp;gt;&lt;/code&gt; &lt;/template&gt;
+                    &lt;/CardCode&gt; &lt;/div&gt; &lt;/ion-page&gt;
+                    &lt;/template&gt; &lt;script setup lang=&quot;ts&quot;&gt;
+                    import { IonPage } from &quot;@ionic/vue&quot;; import {
+                    CardCode } from &quot;ionic-extra-components&quot;; import {
+                    logoHtml5 } from &quot;ionicons/icons&quot;; &lt;/script&gt;
+                  </template>
+                </CardCode>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
         <!-- shadow -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Sombra</ion-card-title>
               </ion-card-header>
@@ -259,14 +261,10 @@
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Soporta los colores básicos de Ionic al igual que los
-                    creados por el usuario usando la
-                    <a
-                      href="https://ionicframework.com/docs/theming/colors#new-color-creator"
-                      target="_blank"
-                      >herramienta
-                    </a>
-                    de Ionic.
+                    Controla la visualización del efecto de elevación mediante
+                    una sombra alrededor del componente. Este elemento visual
+                    ayuda a establecer la jerarquía y profundidad en la
+                    interfaz.
                   </ion-text>
                 </p>
 
@@ -321,87 +319,6 @@
             </ion-card>
           </ion-col>
         </ion-row>
-
-        <!-- Codigo -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="border-1">
-              <ion-card-header>
-                <ion-card-title>Código</ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
-                <p>
-                  <ion-text>
-                    El codigo que el componente mostrara puede ser adminsitrado
-                    de dos formas: usando el slot o mediante la prop del
-                    componente.
-                  </ion-text>
-                </p>
-
-                <CardAlert color="success" border :shadow="false">
-                  <template #icon>
-                    <ion-icon :icon="informationOutline"></ion-icon>
-                  </template>
-                  <template #title>Nota</template>
-                  <template #content>
-                    Si optamos por usar el slot, el contenido debe ser escapado.
-                    <a
-                      href="https://developer.mozilla.org/en-US/docs/Glossary/Escape_character"
-                      target="_blank"
-                      >Mas información</a
-                    >
-                  </template>
-                </CardAlert>
-
-                <CardCode language="html" code="<b>Hola mundo</b>">
-                  <template #icon>
-                    <ion-icon :icon="logoHtml5"> </ion-icon>
-                  </template>
-                </CardCode>
-
-                <CardCode language="html">
-                  <template #icon>
-                    <ion-icon :icon="logoHtml5"> </ion-icon>
-                  </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
-                </CardCode>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
-                  :prettier-format="true"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
-                    language=&quot;html&quot; code=&quot;&lt;b&gt;Hola
-                    mundo&lt;/b&gt;&quot;&gt; &lt;template #icon&gt;
-                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;/CardCode&gt;
-                    &lt;CardCode language=&quot;html&quot;&gt; &lt;template
-                    #icon&gt; &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;template #code&gt;
-                    &amp;lt;b&amp;gt;Hola mundo&amp;lt;/b&amp;gt;
-                    &lt;/template&gt; &lt;/CardCode&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { CardCode } from
-                    &quot;ionic-extra-components&quot;; import { logoHtml5 }
-                    from &quot;ionicons/icons&quot;; &lt;/script&gt;
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
       </section>
     </template>
   </ComponentDocs>
@@ -426,68 +343,67 @@ import ComponentDocs from "./ComponentDocs.vue";
 // end components
 
 // vars
-const tables = [
+const props = [
   {
-    title: "Borde",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          'Le indica al componente el color del borde a usar. Default options are: "primary", "secondary", "tertiary", "success", "warning", "danger", "light", "medium", and "dark". For more information on colors, see theming.',
-      },
-      { label: "Atributo", value: "color" },
-      {
-        label: "Tipo",
-        value:
-          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
-      },
-      { label: "Por defecto", value: "primary" },
-    ],
+    name: "Border",
+    description:
+      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
+    attribute: "border",
+    type: "boolean",
+    default: "false",
   },
   {
-    title: "Codigo",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          "Es una de los dos formas en las que se le pueden suinistrar el codigo a el componente",
-      },
-      { label: "Atributo", value: "code" },
-      {
-        label: "Tipo",
-        value: "string",
-      },
-      { label: "Por defecto", value: "" },
-    ],
+    name: "Code",
+    description:
+      "Permite establecer el contenido del código a mostrar mediante un atributo. Esta es una de las dos formas disponibles para proporcionar código al componente.",
+    attribute: "code",
+    type: "string",
+    default: "undefined",
   },
   {
-    title: "Color",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          'Le indica al componente el color a usar. Default options are: "primary", "secondary", "tertiary", "success", "warning", "danger", "light", "medium", and "dark". For more information on colors, see theming.',
-      },
-      { label: "Atributo", value: "color" },
-      {
-        label: "Tipo",
-        value:
-          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
-      },
-      { label: "Por defecto", value: "undefined" },
-    ],
+    name: "Color",
+    description: "Especifica el esquema de color del componente.",
+    attribute: "color",
+    type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
+    default: "undefined",
+  },
+  {
+    name: "Language",
+    description:
+      "Define el lenguaje de programación del código para aplicar el resaltado de sintaxis correspondiente. La especificación correcta del lenguaje garantiza una visualización óptima del código.",
+    attribute: "language",
+    type: '"html" ｜ "javascript" ｜ "typescript" ｜ "php" ｜ "vue" ｜ "default"',
+    default: "default",
+  },
+  {
+    name: "Prettier Format",
+    description:
+      "Habilita o deshabilita el formateador automático Prettier para el código ingresado. Cuando está activo, aplica las reglas de formato estándar para mejorar la legibilidad del código.",
+    attribute: "prettierFormat",
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: "Shadow",
+    description:
+      "Controla la visualización del efecto de elevación mediante una sombra alrededor del componente. Este elemento visual ayuda a establecer la jerarquía y profundidad en la interfaz.",
+    attribute: "shadow",
+    type: "boolean",
+    default: "true",
   },
 ];
 const anatomy = [
   {
-    header: "Icon",
-    content:
+    attribute: "icono",
+    description:
       "Indica el icono a mostrar en el header del componente.Si no se suministra, se usara el icono por defecto.",
+    name: "Icon",
   },
   {
-    header: "Code",
-    content:
+    attribute: "code",
+    description:
       "Este campo mostrará el código que debe renderizar el componente. Si no se proporciona, el componente permanecerá vacío. Es necesario que el contenido esté escapado.",
+    name: "Código",
   },
 ];
 // end vars

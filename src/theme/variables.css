@@ -19,6 +19,9 @@ http://ionicframework.com/docs/theming/ */
 }
 
 /* cards */
+ion-card.no-shadow {
+  box-shadow: none;
+}
 ion-card.border-1 {
   box-shadow:
     rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,

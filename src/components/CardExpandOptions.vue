@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :props-table="tables" :anatomy>
+  <ComponentDocs :props :anatomy>
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -26,17 +26,19 @@
         <!-- basic -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Básico</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
-                <p>
-                  <ion-text>
-                    Existen muchas posibilidades, aquí están algunos ejemplos.
-                  </ion-text>
-                </p>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Existen muchas posibilidades, aquí están algunos ejemplos.
+                    </ion-text>
+                  </p>
+                </section>
 
                 <ion-row>
                   <ion-col>
@@ -178,28 +180,31 @@
         </ion-row>
 
         <!-- border -->
+        <!-- TODO: simplificar prop border -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Border</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
-                <p>
-                  <ion-text>
-                    Se pueden definir dos tipos de bordes, sólido y animado,
-                    como color se le puede asignar cualquier color de los ya
-                    predefinidos por Ionic(primary,danger,success,etc) o los
-                    creados por el usuario usando la
-                    <a
-                      href="https://ionicframework.com/docs/theming/colors#new-color-creator"
-                      target="_blank"
-                      >herramienta
-                    </a>
-                    de Ionic.
-                  </ion-text>
-                </p>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Define la visibilidad del borde del componente. El borde
+                      será visible únicamente cuando se especifique un color
+                      válido.
+                    </ion-text>
+                  </p>
+
+                  <a
+                    href="https://ionicframework.com/docs/theming/colors"
+                    target="_blank"
+                  >
+                    <p>Documentación de Ionic Framework.</p>
+                  </a>
+                </section>
 
                 <ion-row>
                   <ion-col>
@@ -379,53 +384,39 @@ import { logoVue } from "ionicons/icons";
 // end components
 
 // vars
-const tables = [
+const props = [
   {
-    title: "Border",
-    rows: [
-      {
-        label: "Descripción",
-        value: "Define el borde del componente",
-      },
-      { label: "Atributo", value: "border" },
-      {
-        label: "Tipo",
-        value: "object",
-      },
-      {
-        label: "Por defecto",
-        value: {
-          active: false,
-          type: "solid",
-          color: "primary",
-        },
-      },
-    ],
+    name: "Border",
+    description:
+      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
+    attribute: "border",
+    type: "object",
+    default: JSON.stringify({
+      active: false,
+      type: "solid",
+      color: "primary",
+    }),
   },
   {
-    title: "Expanded",
-    rows: [
-      {
-        label: "Descripción",
-        value: "Le indica al componente si debe expandirse o colapsarse",
-      },
-      { label: "Atributo", value: "expanded" },
-      {
-        label: "Tipo",
-        value: "boolean",
-      },
-      { label: "Por defecto", value: "false" },
-    ],
+    name: "Expanded",
+    description: "Determina si el componente debe expandirse o colapsarse.",
+    attribute: "expanded",
+    type: "boolean",
+    default: "false",
   },
 ];
 const anatomy = [
   {
-    header: "Header",
-    content: "Este es el elemento que estara siempre visible",
+    attribute: "header",
+    description:
+      "Este es el elemento que estará siempre visible y funciona como trigger para expandir/colapsar el contenido",
+    name: "Header",
   },
   {
-    header: "Content",
-    content: "Es el contenido que sera oculto.",
+    attribute: "content",
+    description:
+      "Es el contenido que será mostrado u ocultado al expandir/colapsar el componente",
+    name: "Content",
   },
 ];
 const basicPhrase = ref("");
@@ -446,3 +437,9 @@ const task = "" as unknown;
 
 // functions
 </script>
+
+<style scoped>
+.sect-component-description {
+  margin-bottom: 16px;
+}
+</style>

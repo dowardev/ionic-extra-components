@@ -1,5 +1,32 @@
 # changelog
 
+## 0.5.9 - 2025-02-23
+
+### Fixed
+
+- Minor fixes
+
+## 0.5.8 - 2025-02-23
+
+- The structure of the props tables has been improved
+
+## 0.5.7 - 2025-02-23
+
+### Changed
+
+- The structure of the anatomy tables has been improved
+
+## 0.5.6 - 2025-02-23
+
+- Updated documentation
+
+## 0.5.5 - 2025-02-23
+
+### Changed
+
+- Updated documentation
+- Minor UI changes
+
 ## 0.5.4 - 2025-02-22
 
 ### Added

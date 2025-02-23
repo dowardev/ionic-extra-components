@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.5 - 2025-02-22
+
+### Fixed
+
+- Fixed type issue in Typescript
+
 ## 0.10.4 - 2025-02-21
 
 ### Added

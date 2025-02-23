@@ -1,5 +1,5 @@
 <template>
-  <ComponentDocs :props-table="tables">
+  <ComponentDocs :anatomy :props>
     <template #introduction>
       <ion-row>
         <ion-col>
@@ -26,9 +26,9 @@
         <!-- basic -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Básico</ion-card-title>
+                <ion-card-title>Predeterminado</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -45,8 +45,8 @@
 
                 <!-- code -->
                 <CardCode
-                  language="vue"
                   color="primary"
+                  language="vue"
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
@@ -56,18 +56,17 @@
                   </template>
 
                   <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;LoadButton
+                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;LoadButton
                     :status=&quot;status&quot; @click=&quot;status =
                     !status&quot;&gt; &lt;template #icon-start&gt; &lt;ion-icon
                     :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
                     &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/ion-page&gt;
-                    &lt;/template&gt; &lt;script setup lang=&quot;ts&quot;&gt;
-                    import { IonPage } from &quot;@ionic/vue&quot;; import {
-                    refreshOutline } from &quot;ionicons/icons&quot;; import {
-                    LoadButton } from &quot;ionic-extra-components&quot;; import
-                    { ref } from &quot;vue&quot;; const status = ref(false);
-                    &lt;/script&gt;
+                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/div&gt;
+                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
+                    lang=&quot;ts&quot;&gt; import { IonPage } from
+                    &quot;@ionic/vue&quot;; import { refreshOutline } from
+                    &quot;ionicons/icons&quot;; import { ref } from
+                    &quot;vue&quot;; const status = ref(false); &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -78,27 +77,29 @@
         <!-- color -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Color</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
-                <p>
-                  <ion-text>
-                    Soporta los colores básicos de Ionic al igual que los
-                    creados por el usuario usando la
-                    <a
-                      href="https://ionicframework.com/docs/theming/colors#new-color-creator"
-                      target="_blank"
-                      >herramienta
-                    </a>
-                    de Ionic.
-                  </ion-text>
-                </p>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Especifica el esquema de color del componente.
+                    </ion-text>
+                  </p>
+
+                  <a
+                    href="https://ionicframework.com/docs/theming/colors"
+                    target="_blank"
+                  >
+                    <p>Documentación de Ionic Framework.</p>
+                  </a>
+                </section>
 
                 <LoadButton
-                  :color="'primary'"
+                  color="primary"
                   :status="statusButtonColor.example1"
                   @click="toggleButtonColor({ name: 'example1' })"
                 >
@@ -110,7 +111,7 @@
                 </LoadButton>
 
                 <LoadButton
-                  :color="'success'"
+                  color="success"
                   :status="statusButtonColor.example2"
                   @click="toggleButtonColor({ name: 'example2' })"
                 >
@@ -122,7 +123,7 @@
                 </LoadButton>
 
                 <LoadButton
-                  :color="'danger'"
+                  color="danger"
                   :status="statusButtonColor.example3"
                   @click="toggleButtonColor({ name: 'example3' })"
                 >
@@ -183,18 +184,24 @@
         <!-- mode -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Modo</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
-                <p>
-                  <ion-text>
-                    Al igual que un boton de Ionic estandar este se adapata al
-                    diseño del sistema operativo(md, ios)
-                  </ion-text>
-                </p>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Define el modo de diseño visual del componente. Por
+                      defecto, se adapta automáticamente según la plataforma del
+                      dispositivo (Material Design para Android o Cupertino para
+                      iOS). Esta propiedad permite sobrescribir el
+                      comportamiento predeterminado y forzar un estilo
+                      específico.
+                    </ion-text>
+                  </p>
+                </section>
 
                 <LoadButton
                   :mode="'md'"
@@ -264,12 +271,23 @@
         <!-- disabled -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Deshabilitar</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Controla el estado de activación del botón. Cuando está
+                      habilitada, el botón se renderiza en estado inactivo,
+                      impidiendo la interacción del usuario y aplicando los
+                      estilos visuales correspondientes.
+                    </ion-text>
+                  </p>
+                </section>
+
                 <LoadButton :disabled="true">
                   <template #icon-start>
                     <ion-icon :icon="refreshOutline"></ion-icon>
@@ -312,12 +330,24 @@
         <!-- Relleno -->
         <ion-row>
           <ion-col>
-            <ion-card class="border-1">
+            <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>Relleno</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      Define el estilo visual del botón mediante tres variantes
+                      disponibles: 'solid' (relleno sólido), 'clear'
+                      (transparente) y 'outline' (contorno). Cada variante se
+                      adapta a diferentes contextos de interfaz y niveles de
+                      énfasis visual.
+                    </ion-text>
+                  </p>
+                </section>
+
                 <LoadButton
                   :fill="'solid'"
                   :status="statusButtonFill.example1"
@@ -443,63 +473,55 @@ const statusButtonFill = reactive({
   example3: false,
 });
 
-const tables = [
+const props = [
   {
-    title: "Color",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          'Le indica al componente el color a usar. Default options are: "primary", "secondary", "tertiary", "success", "warning", "danger", "light", "medium", and "dark". For more information on colors, see theming.',
-      },
-      { label: "Atributo", value: "color" },
-      {
-        label: "Tipo",
-        value:
-          '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
-      },
-      { label: "Por defecto", value: "primary" },
-    ],
+    name: "Color",
+    description: "Especifica el esquema de color del componente.",
+    attribute: "color",
+    type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
+    default: "primary",
   },
   {
-    title: "Modo",
-    rows: [
-      {
-        label: "Descripción",
-        value: "El modo determina qué estilos de plataforma utilizar.",
-      },
-      { label: "Atributo", value: "mode" },
-      { label: "Tipo", value: '"ios" ｜ "md"' },
-      { label: "Por defecto", value: "md" },
-    ],
+    name: "Disabled",
+    description:
+      "Controla el estado de activación del botón. Cuando está habilitada, el botón se renderiza en estado inactivo, impidiendo la interacción del usuario y aplicando los estilos visuales correspondientes.",
+    attribute: "disabled",
+    type: "boolean",
+    default: "false",
   },
   {
-    title: "Deshabilitado",
-    rows: [
-      {
-        label: "Descripción",
-        value: "Si es verdadero, el usuario no puede interactuar con el botón.",
-      },
-      { label: "Atributo", value: "disabled" },
-      { label: "Tipo", value: "boolean" },
-      { label: "Por defecto", value: "false" },
-    ],
+    name: "Modo",
+    description:
+      "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
+    attribute: "mode",
+    type: '"ios" ｜ "md"',
+    default: "md",
   },
   {
-    title: "Relleno",
-    rows: [
-      {
-        label: "Descripción",
-        value:
-          'Establezca el valor "transparente" para un botón transparente que se parezca a un botón plano, el valor "contorno" para un botón transparente con borde o el valor "sólido" para un botón con fondo relleno.',
-      },
-      { label: "Atributo", value: "fill" },
-      {
-        label: "Tipo",
-        value: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
-      },
-      { label: "Por defecto", value: "solid" },
-    ],
+    name: "Relleno",
+    description:
+      "Define el estilo visual del botón mediante tres variantes disponibles: 'solid' (relleno sólido), 'clear' (transparente) y 'outline' (contorno). Cada variante se adapta a diferentes contextos de interfaz y niveles de énfasis visual.",
+    attribute: "fill",
+    type: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
+    default: "solid",
+  },
+];
+const anatomy = [
+  {
+    attribute: "icon-start",
+    description: "Permite añadir un ícono al comienzo del botón.",
+    name: "Icono al inicio",
+  },
+  {
+    attribute: "icon-end",
+    description: "Permite añadir un ícono al final del botón.",
+    name: "Icono al final",
+  },
+  {
+    attribute: "message",
+    description:
+      "Este es el mensaje que se mostrará al hacer clic en el botón.",
+    name: "Mensaje",
   },
 ];
 // end vars
@@ -541,3 +563,9 @@ function toggleButtonFill(params: { name: string }) {
     statusButtonFill.example3 = !statusButtonFill.example3;
 }
 </script>
+
+<style scoped>
+.sect-component-description {
+  margin-bottom: 16px;
+}
+</style>
