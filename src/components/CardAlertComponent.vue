@@ -1,12 +1,12 @@
 <template>
-  <ComponentDocs :anatomy :props>
+  <ComponentDocs :anatomy="anatomy" :props="props">
     <template #introduction>
       <ion-row>
         <ion-col>
           <p>
             <ion-text>
-              <b>Card alert</b> es una adaptación de una ion-card para
-              diferentes tipos de alertas.
+              <b>{{ t("cardAlert.introduction.title") }}</b>
+              {{ t("cardAlert.introduction.description") }}
             </ion-text>
           </p>
         </ion-col>
@@ -19,7 +19,7 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>Uso</h2>
+            <h2>{{ t("cardAlert.examples.usage") }}</h2>
           </ion-col>
         </ion-row>
 
@@ -28,7 +28,9 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Básico</ion-card-title>
+                <ion-card-title>{{
+                  t("cardAlert.examples.default")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -88,24 +90,24 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Borde</ion-card-title>
+                <ion-card-title>{{
+                  t("cardAlert.examples.border.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define la visibilidad del borde del componente. El borde
-                      será visible únicamente cuando se especifique un color
-                      válido.
+                      {{ t("cardAlert.examples.border.description") }}
                     </ion-text>
                   </p>
 
                   <a
-                    href="https://ionicframework.com/docs/theming/colors"
+                    :href="t('cardAlert.examples.border.documentation')"
                     target="_blank"
                   >
-                    <p>Documentación de Ionic Framework.</p>
+                    <p>{{ t("cardAlert.examples.border.documentation") }}</p>
                   </a>
                 </section>
 
@@ -219,22 +221,24 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Color</ion-card-title>
+                <ion-card-title>{{
+                  t("cardAlert.examples.color.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Especifica el esquema de color del componente.
+                      {{ t("cardAlert.examples.color.description") }}
                     </ion-text>
                   </p>
 
                   <a
-                    href="https://ionicframework.com/docs/theming/colors"
+                    :href="t('cardAlert.examples.color.documentation')"
                     target="_blank"
                   >
-                    <p>Documentación de Ionic Framework.</p>
+                    <p>{{ t("cardAlert.examples.color.documentation") }}</p>
                   </a>
                 </section>
 
@@ -348,19 +352,16 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Modo</ion-card-title>
+                <ion-card-title>{{
+                  t("cardAlert.examples.mode.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define el modo de diseño visual del componente. Por
-                      defecto, se adapta automáticamente según la plataforma del
-                      dispositivo (Material Design para Android o Cupertino para
-                      iOS). Esta propiedad permite sobrescribir el
-                      comportamiento predeterminado y forzar un estilo
-                      específico.
+                      {{ t("cardAlert.examples.mode.description") }}
                     </ion-text>
                   </p>
                 </section>
@@ -463,56 +464,61 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
+import { useI18n } from "vue-i18n";
 
 // components
 import { CardAlert, CardCode } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
+import { computed } from "vue";
 // end components
 
 // vars
-const props = [
+const { t } = useI18n();
+// end vars
+
+// life
+const props = computed(() => [
   {
-    name: "Borde",
-    description:
-      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
+    name: t("cardAlert.props.border.name"),
+    description: t("cardAlert.props.border.description"),
     attribute: "border",
     type: "boolean",
     default: "false",
   },
   {
-    name: "Color",
-    description: "Especifica el esquema de color del componente.",
+    name: t("cardAlert.props.color.name"),
+    description: t("cardAlert.props.color.description"),
     attribute: "color",
     type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
     default: "primary",
   },
   {
-    name: "Modo",
-    description:
-      "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
+    name: t("cardAlert.props.mode.name"),
+    description: t("cardAlert.props.mode.description"),
     attribute: "mode",
     type: '"ios" ｜ "md"',
     default: "md",
   },
-];
-const anatomy = [
+]);
+
+const anatomy = computed(() => [
   {
     attribute: "icon",
-    description: "Permite añadir un ícono.",
-    name: "Icono",
+    description: t("cardAlert.anatomy.icon.description"),
+    name: t("cardAlert.anatomy.icon.name"),
   },
   {
     attribute: "title",
-    description: "Establece el titulo de la alerta.",
-    name: "Título",
+    description: t("cardAlert.anatomy.title.description"),
+    name: t("cardAlert.anatomy.title.name"),
   },
   {
     attribute: "content",
-    description: "Establece el contenido de la alerta.",
-    name: "Contenido",
+    description: t("cardAlert.anatomy.content.description"),
+    name: t("cardAlert.anatomy.content.name"),
   },
-];
-// end vars
+]);
+// end life
 </script>
 
 <style scoped>

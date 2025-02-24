@@ -2,7 +2,11 @@
   <ion-row>
     <ion-col>
       <ion-item style="background: transparent" lines="full">
-        <ion-select interface="popover" label="Variante" value="vue">
+        <ion-select
+          interface="popover"
+          :label="$t('menu.framework-selector.main-label')"
+          value="vue"
+        >
           <ion-select-option value="vue"> Vue </ion-select-option>
           <ion-select-option disabled value="angular">
             Angular</ion-select-option
@@ -26,7 +30,7 @@
           lines="none"
           @click="$router.push({ name: 'IntroComponent' })"
         >
-          <ion-label>introducción</ion-label>
+          <ion-label>{{ $t("menu.introduccion") }}</ion-label>
         </ion-item>
       </div>
 
@@ -102,6 +106,11 @@ import {
   IonSelect,
   IonSelectOption,
 } from "@ionic/vue";
+import { useI18n } from "vue-i18n";
+
+// vars
+const { t } = useI18n();
+// end vars
 </script>
 
 <style scoped>

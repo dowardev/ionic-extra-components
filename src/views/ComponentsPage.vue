@@ -29,6 +29,24 @@
             </ion-buttons>
 
             <ion-title>{{ pageTitle }}</ion-title>
+
+            <ion-buttons slot="end">
+              <ion-button
+                href="https://gitlab.com/dowardev/ionic-components-page"
+                target="blank"
+              >
+                <ion-icon :icon="logoGitlab"></ion-icon>
+              </ion-button>
+
+              <ion-button
+                @click="
+                  popoverTranslate.event = $event;
+                  popoverTranslate.open = true;
+                "
+              >
+                <ion-icon :icon="languageOutline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
           </ion-toolbar>
         </ion-header>
 
@@ -69,6 +87,52 @@
         </ion-content>
       </div>
     </ion-split-pane>
+
+    <!-- popovers -->
+    <ion-popover
+      :is-open="popoverTranslate.open"
+      :event="popoverTranslate.event"
+      @did-dismiss="popoverTranslate.open = false"
+    >
+      <ion-content>
+        <CardOptionsExpand :expanded="cardLanguajeExpanded">
+          <template #header>
+            <ion-row
+              style="cursor: pointer"
+              class="ion-padding"
+              @click="cardLanguajeExpanded = !cardLanguajeExpanded"
+            >
+              <ion-col size="10"> Lenguaje: </ion-col>
+              <ion-col size="2"> {{ getLanguage() }}</ion-col>
+            </ion-row>
+          </template>
+
+          <template #content>
+            <ion-item
+              :disabled="getLanguage() === 'es'"
+              button
+              @click="
+                setLanguage({ lang: 'es' });
+                cardLanguajeExpanded = false;
+              "
+            >
+              <ion-label>Español</ion-label>
+            </ion-item>
+
+            <ion-item
+              :disabled="getLanguage() === 'en'"
+              button
+              @click="
+                setLanguage({ lang: 'en' });
+                cardLanguajeExpanded = false;
+              "
+            >
+              <ion-label>English</ion-label>
+            </ion-item>
+          </template>
+        </CardOptionsExpand>
+      </ion-content>
+    </ion-popover>
   </ion-page>
 </template>
 
@@ -86,9 +150,16 @@ import {
   IonCol,
   IonRow,
   isPlatform,
+  IonButton,
 } from "@ionic/vue";
 import { useRoute, useRouter } from "vue-router";
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, reactive, ref } from "vue";
+import { languageOutline, logoGitlab } from "ionicons/icons";
+import { useI18n } from "vue-i18n";
+import { CardOptionsExpand } from "ionic-extra-components";
+
+// interface
+import { LanguajesType } from "@/utils/types";
 
 // components
 import ComponentsListComponent from "@/components/ComponentsListComponent.vue";
@@ -98,18 +169,17 @@ import CardAlertComponent from "@/components/CardAlertComponent.vue";
 import CardExpandOptions from "@/components/CardExpandOptions.vue";
 import CardCode from "@/components/CardCode.vue";
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+
 // vars
 const route = useRoute();
 const router = useRouter();
 const platform = isPlatform("ios") ? "ios" : "md";
-const pageTitle = ref<string>("");
-const routeTitles: Record<string, string> = {
-  IntroComponent: "Introducción",
-  ButtonExpandComponent: "Button Expand",
-  CardAlertComponent: "Card Alert",
-  CardExpandOptions: "Card Expand Options",
-  CardCode: "Card Code",
-};
+const popoverTranslate = reactive({ open: false, event: Event });
+const cardLanguajeExpanded = ref(false);
+const { t } = useI18n();
 // end vars
 
 // life
@@ -118,19 +188,33 @@ onMounted(async () => {
     await router.replace({ name: "IntroComponent" });
 });
 
-watch(
-  () => route.name,
-  (newRouteName) => {
-    if (typeof newRouteName !== "string") {
-      pageTitle.value = "";
-      return;
-    }
-    pageTitle.value =
-      newRouteName in routeTitles ? routeTitles[newRouteName] : "";
-  },
-  { immediate: true },
-);
+const routeTitles = computed(() => ({
+  IntroComponent: t("pageTitles.introduction"),
+  ButtonExpandComponent: "Button Expand",
+  CardAlertComponent: "Card Alert",
+  CardExpandOptions: "Card Expand Options",
+  CardCode: "Card Code",
+}));
+
+const pageTitle = computed(() => {
+  const currentRoute = route.name;
+  if (typeof currentRoute !== "string") return "";
+  if (currentRoute in routeTitles.value) {
+    return routeTitles.value[currentRoute as keyof typeof routeTitles.value];
+  }
+  return "";
+});
 // end life
+
+// functions
+function setLanguage(params: { lang: LanguajesType }) {
+  const { lang } = params;
+  translationComponent.setLanguage({ lang });
+}
+
+function getLanguage() {
+  return translationComponent.getLanguage();
+}
 </script>
 
 <style scoped>

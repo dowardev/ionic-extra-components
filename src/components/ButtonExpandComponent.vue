@@ -5,7 +5,8 @@
         <ion-col>
           <p>
             <ion-text>
-              <b>Button expand</b> agrega la funcionalidad a un ion-button para
+              <b>{{ $t("buttonExpand.introduction.title") }}</b>
+              {{ $t("buttonExpand.introduction.description") }}
               expandirse
             </ion-text>
           </p>
@@ -19,7 +20,7 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>Uso</h2>
+            <h2>{{ $t("buttonExpand.examples.usage") }}</h2>
           </ion-col>
         </ion-row>
 
@@ -28,7 +29,9 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Predeterminado</ion-card-title>
+                <ion-card-title>{{
+                  $t("buttonExpand.examples.default")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -79,14 +82,16 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Color</ion-card-title>
+                <ion-card-title>{{
+                  $t("buttonExpand.examples.color.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Especifica el esquema de color del componente.
+                      {{ $t("buttonExpand.examples.color.description") }}
                     </ion-text>
                   </p>
 
@@ -94,7 +99,7 @@
                     href="https://ionicframework.com/docs/theming/colors"
                     target="_blank"
                   >
-                    <p>Documentación de Ionic Framework.</p>
+                    <p>{{ $t("buttonExpand.examples.color.documentation") }}</p>
                   </a>
                 </section>
 
@@ -186,19 +191,16 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Modo</ion-card-title>
+                <ion-card-title>{{
+                  $t("buttonExpand.examples.mode.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define el modo de diseño visual del componente. Por
-                      defecto, se adapta automáticamente según la plataforma del
-                      dispositivo (Material Design para Android o Cupertino para
-                      iOS). Esta propiedad permite sobrescribir el
-                      comportamiento predeterminado y forzar un estilo
-                      específico.
+                      {{ $t("buttonExpand.examples.mode.description") }}
                     </ion-text>
                   </p>
                 </section>
@@ -273,17 +275,16 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Deshabilitar</ion-card-title>
+                <ion-card-title>{{
+                  $t("buttonExpand.examples.disabled.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Controla el estado de activación del botón. Cuando está
-                      habilitada, el botón se renderiza en estado inactivo,
-                      impidiendo la interacción del usuario y aplicando los
-                      estilos visuales correspondientes.
+                      {{ $t("buttonExpand.examples.disabled.description") }}
                     </ion-text>
                   </p>
                 </section>
@@ -327,23 +328,21 @@
           </ion-col>
         </ion-row>
 
-        <!-- Relleno -->
+        <!-- fill -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Relleno</ion-card-title>
+                <ion-card-title>{{
+                  $t("buttonExpand.examples.fill.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define el estilo visual del botón mediante tres variantes
-                      disponibles: 'solid' (relleno sólido), 'clear'
-                      (transparente) y 'outline' (contorno). Cada variante se
-                      adapta a diferentes contextos de interfaz y niveles de
-                      énfasis visual.
+                      {{ $t("buttonExpand.examples.fill.description") }}
                     </ion-text>
                   </p>
                 </section>
@@ -437,7 +436,7 @@
 
 <script setup lang="ts">
 import { logoVue, refreshOutline } from "ionicons/icons";
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import {
   IonRow,
   IonCol,
@@ -448,6 +447,7 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
+import { useI18n } from "vue-i18n";
 
 // components
 import { LoadButton, CardCode } from "ionic-extra-components";
@@ -456,6 +456,7 @@ import ComponentDocs from "./ComponentDocs.vue";
 // end components
 
 // vars
+const { t } = useI18n();
 const statusButtonBasic = ref(false);
 const statusButtonColor = reactive({
   example1: false,
@@ -472,59 +473,58 @@ const statusButtonFill = reactive({
   example2: false,
   example3: false,
 });
+// end vars
 
-const props = [
+// life
+const props = computed(() => [
   {
-    name: "Color",
-    description: "Especifica el esquema de color del componente.",
+    name: t("buttonExpand.props.color.name"),
+    description: t("buttonExpand.props.color.description"),
     attribute: "color",
     type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
     default: "primary",
   },
   {
-    name: "Disabled",
-    description:
-      "Controla el estado de activación del botón. Cuando está habilitada, el botón se renderiza en estado inactivo, impidiendo la interacción del usuario y aplicando los estilos visuales correspondientes.",
+    name: t("buttonExpand.props.disabled.name"),
+    description: t("buttonExpand.props.disabled.description"),
     attribute: "disabled",
     type: "boolean",
     default: "false",
   },
   {
-    name: "Modo",
-    description:
-      "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
+    name: t("buttonExpand.props.mode.name"),
+    description: t("buttonExpand.props.mode.description"),
     attribute: "mode",
     type: '"ios" ｜ "md"',
     default: "md",
   },
   {
-    name: "Relleno",
-    description:
-      "Define el estilo visual del botón mediante tres variantes disponibles: 'solid' (relleno sólido), 'clear' (transparente) y 'outline' (contorno). Cada variante se adapta a diferentes contextos de interfaz y niveles de énfasis visual.",
+    name: t("buttonExpand.props.fill.name"),
+    description: t("buttonExpand.props.fill.description"),
     attribute: "fill",
     type: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
     default: "solid",
   },
-];
-const anatomy = [
+]);
+
+const anatomy = computed(() => [
   {
     attribute: "icon-start",
-    description: "Permite añadir un ícono al comienzo del botón.",
-    name: "Icono al inicio",
+    description: t("buttonExpand.anatomy.iconStart.description"),
+    name: t("buttonExpand.anatomy.iconStart.name"),
   },
   {
     attribute: "icon-end",
-    description: "Permite añadir un ícono al final del botón.",
-    name: "Icono al final",
+    description: t("buttonExpand.anatomy.iconEnd.description"),
+    name: t("buttonExpand.anatomy.iconEnd.name"),
   },
   {
     attribute: "message",
-    description:
-      "Este es el mensaje que se mostrará al hacer clic en el botón.",
-    name: "Mensaje",
+    description: t("buttonExpand.anatomy.message.description"),
+    name: t("buttonExpand.anatomy.message.name"),
   },
-];
-// end vars
+]);
+// life vars
 
 // functions
 function toggleButton(params: { name: string }) {

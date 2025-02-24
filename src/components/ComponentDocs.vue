@@ -1,12 +1,12 @@
 <template>
-  <slot name="introduction"> </slot>
-  <slot name="examples"> </slot>
+  <slot name="introduction">{{ t("componentDocs.introduction") }}</slot>
+  <slot name="examples">{{ t("componentDocs.examples") }}</slot>
 
   <!-- anatomy -->
   <section v-if="props.anatomy.length">
     <ion-row>
       <ion-col>
-        <h2>Anatomía</h2>
+        <h2>{{ t("componentDocs.anatomy") }}</h2>
       </ion-col>
     </ion-row>
 
@@ -23,14 +23,14 @@
             <!-- attribute -->
             <ion-list>
               <p>
-                <b>Atributo</b>
+                <b>{{ t("componentDocs.attribute") }}</b>
               </p>
 
               <p>{{ item.attribute }}</p>
               <hr class="style1" />
 
               <p>
-                <b>Descripción</b>
+                <b>{{ t("componentDocs.description") }}</b>
               </p>
 
               <p>{{ item.description }}</p>
@@ -45,7 +45,7 @@
   <section v-if="props.props.length">
     <ion-row>
       <ion-col>
-        <h2>Propiedades</h2>
+        <h2>{{ t("componentDocs.properties") }}</h2>
       </ion-col>
     </ion-row>
 
@@ -63,25 +63,25 @@
               <ion-card-content>
                 <ion-list>
                   <p>
-                    <b>Descripción</b>
+                    <b>{{ t("componentDocs.description") }}</b>
                   </p>
                   <p>{{ table.description }}</p>
                   <hr class="style1" />
 
                   <p>
-                    <b>Atributo</b>
+                    <b>{{ t("componentDocs.attribute") }}</b>
                   </p>
                   <p>{{ table.attribute }}</p>
                   <hr class="style1" />
 
                   <p>
-                    <b>Tipo</b>
+                    <b>{{ t("componentDocs.type") }}</b>
                   </p>
                   <p>{{ table.type }}</p>
                   <hr class="style1" />
 
                   <p>
-                    <b>Por defecto</b>
+                    <b>{{ t("componentDocs.default") }}</b>
                   </p>
                   <p>{{ table.default }}</p>
                 </ion-list>
@@ -97,6 +97,7 @@
 <script setup lang="ts">
 import { IonRow, IonCol } from "@ionic/vue";
 import { withDefaults, defineProps } from "vue";
+import { useI18n } from "vue-i18n";
 
 interface AnatomyItem {
   attribute: string;
@@ -122,4 +123,8 @@ const props = withDefaults(
     props: () => [] as PropsTableItem[],
   },
 );
+
+// vars
+const { t } = useI18n();
+// end vars
 </script>

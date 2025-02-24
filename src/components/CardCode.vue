@@ -1,12 +1,13 @@
 <template>
-  <ComponentDocs :anatomy :props>
+  <ComponentDocs :props="props" :anatomy="anatomy">
+    <!-- Introduction -->
     <template #introduction>
       <ion-row>
         <ion-col>
           <p>
             <ion-text>
-              <b>CardCode</b> permite visualizar bloques de código con resaltado
-              de sintaxis y formato optimizado mediante Prettier.
+              <b>{{ t("cardCode.introduction.title") }}</b>
+              {{ t("cardCode.introduction.description") }}
             </ion-text>
           </p>
         </ion-col>
@@ -14,21 +15,22 @@
     </template>
 
     <template #examples>
-      <!-- example -->
       <section>
-        <!-- use -->
+        <!-- Usage -->
         <ion-row>
           <ion-col>
-            <h2>Uso</h2>
+            <h2>{{ t("cardCode.examples.usage") }}</h2>
           </ion-col>
         </ion-row>
 
-        <!-- basic -->
+        <!-- Default -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Predeterminado</ion-card-title>
+                <ion-card-title>{{
+                  t("cardCode.examples.default")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -72,28 +74,27 @@
           </ion-col>
         </ion-row>
 
-        <!-- border -->
+        <!-- Border -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Borde</ion-card-title>
+                <ion-card-title>{{
+                  t("cardCode.examples.border.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Define la visibilidad del borde del componente. El borde
-                    será visible únicamente cuando se especifique un color
-                    válido.
+                    {{ t("cardCode.examples.border.description") }}
                   </ion-text>
                 </p>
-
                 <a
                   href="https://ionicframework.com/docs/theming/colors"
                   target="_blank"
                 >
-                  <p>Documentación de Ionic Framework.</p>
+                  <p>{{ t("cardCode.examples.border.documentation") }}</p>
                 </a>
 
                 <CardCode language="html" color="primary" :border="true">
@@ -163,45 +164,32 @@
           </ion-col>
         </ion-row>
 
-        <!-- Codigo -->
+        <!-- Code -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Código</ion-card-title>
+                <ion-card-title>{{
+                  t("cardCode.examples.code.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Permite establecer el contenido del código a mostrar
-                    mediante un atributo. Esta es una de las dos formas
-                    disponibles para proporcionar código al componente.
+                    {{ t("cardCode.examples.code.description") }}
                   </ion-text>
                 </p>
-
-                <!-- note -->
                 <CardAlert color="success" border :shadow="false">
                   <template #icon>
                     <ion-icon :icon="informationOutline"></ion-icon>
                   </template>
-                  <template #title>Nota</template>
+                  <template #title>{{
+                    t("cardCode.examples.code.note.title")
+                  }}</template>
                   <template #content>
-                    <p>
-                      - Si se decide utilizar el slot, es necesario que el
-                      contenido sea escapado adecuadamente.
-                      <a
-                        href="https://developer.mozilla.org/en-US/docs/Glossary/Escape_character"
-                        target="_blank"
-                        >Más información</a
-                      >
-                    </p>
-
-                    <p>
-                      - Si se decide utilizar el slot sin definir un lenguaje
-                      específico, el contenido debe ser incluido dentro de una
-                      etiqueta code.
-                    </p>
+                    <p>- {{ t("cardCode.examples.code.note.content[0]") }}</p>
+                    <p>- {{ t("cardCode.examples.code.note.content[1]") }}</p>
                   </template>
                 </CardAlert>
 
@@ -250,21 +238,20 @@
           </ion-col>
         </ion-row>
 
-        <!-- shadow -->
+        <!-- Shadow -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Sombra</ion-card-title>
+                <ion-card-title>{{
+                  t("cardCode.examples.shadow.title")
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Controla la visualización del efecto de elevación mediante
-                    una sombra alrededor del componente. Este elemento visual
-                    ayuda a establecer la jerarquía y profundidad en la
-                    interfaz.
+                    {{ t("cardCode.examples.shadow.description") }}
                   </ion-text>
                 </p>
 
@@ -336,75 +323,75 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
+import { useI18n } from "vue-i18n";
 
 // components
 import { CardCode, CardAlert } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
+import { computed } from "vue";
 // end components
 
 // vars
-const props = [
-  {
-    name: "Border",
-    description:
-      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
-    attribute: "border",
-    type: "boolean",
-    default: "false",
-  },
-  {
-    name: "Code",
-    description:
-      "Permite establecer el contenido del código a mostrar mediante un atributo. Esta es una de las dos formas disponibles para proporcionar código al componente.",
-    attribute: "code",
-    type: "string",
-    default: "undefined",
-  },
-  {
-    name: "Color",
-    description: "Especifica el esquema de color del componente.",
-    attribute: "color",
-    type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
-    default: "undefined",
-  },
-  {
-    name: "Language",
-    description:
-      "Define el lenguaje de programación del código para aplicar el resaltado de sintaxis correspondiente. La especificación correcta del lenguaje garantiza una visualización óptima del código.",
-    attribute: "language",
-    type: '"html" ｜ "javascript" ｜ "typescript" ｜ "php" ｜ "vue" ｜ "default"',
-    default: "default",
-  },
-  {
-    name: "Prettier Format",
-    description:
-      "Habilita o deshabilita el formateador automático Prettier para el código ingresado. Cuando está activo, aplica las reglas de formato estándar para mejorar la legibilidad del código.",
-    attribute: "prettierFormat",
-    type: "boolean",
-    default: "false",
-  },
-  {
-    name: "Shadow",
-    description:
-      "Controla la visualización del efecto de elevación mediante una sombra alrededor del componente. Este elemento visual ayuda a establecer la jerarquía y profundidad en la interfaz.",
-    attribute: "shadow",
-    type: "boolean",
-    default: "true",
-  },
-];
-const anatomy = [
-  {
-    attribute: "icono",
-    description:
-      "Indica el icono a mostrar en el header del componente.Si no se suministra, se usara el icono por defecto.",
-    name: "Icon",
-  },
-  {
-    attribute: "code",
-    description:
-      "Este campo mostrará el código que debe renderizar el componente. Si no se proporciona, el componente permanecerá vacío. Es necesario que el contenido esté escapado.",
-    name: "Código",
-  },
-];
+const { t } = useI18n();
 // end vars
+
+// life
+const props = computed(() => [
+  {
+    name: t("cardCode.props.border.name"),
+    description: t("cardCode.props.border.description"),
+    attribute: t("cardCode.props.border.attribute"),
+    type: t("cardCode.props.border.type"),
+    default: t("cardCode.props.border.default"),
+  },
+  {
+    name: t("cardCode.props.code.name"),
+    description: t("cardCode.props.code.description"),
+    attribute: t("cardCode.props.code.attribute"),
+    type: t("cardCode.props.code.type"),
+    default: t("cardCode.props.code.default"),
+  },
+  {
+    name: t("cardCode.props.color.name"),
+    description: t("cardCode.props.color.description"),
+    attribute: t("cardCode.props.color.attribute"),
+    type: t("cardCode.props.color.type"),
+    default: t("cardCode.props.color.default"),
+  },
+  {
+    name: t("cardCode.props.language.name"),
+    description: t("cardCode.props.language.description"),
+    attribute: t("cardCode.props.language.attribute"),
+    type: t("cardCode.props.language.type"),
+    default: t("cardCode.props.language.default"),
+  },
+  {
+    name: t("cardCode.props.prettierFormat.name"),
+    description: t("cardCode.props.prettierFormat.description"),
+    attribute: t("cardCode.props.prettierFormat.attribute"),
+    type: t("cardCode.props.prettierFormat.type"),
+    default: t("cardCode.props.prettierFormat.default"),
+  },
+  {
+    name: t("cardCode.props.shadow.name"),
+    description: t("cardCode.props.shadow.description"),
+    attribute: t("cardCode.props.shadow.attribute"),
+    type: t("cardCode.props.shadow.type"),
+    default: t("cardCode.props.shadow.default"),
+  },
+]);
+
+const anatomy = computed(() => [
+  {
+    name: t("cardCode.anatomy.icon.name"),
+    description: t("cardCode.anatomy.icon.description"),
+    attribute: t("cardCode.anatomy.icon.attribute"),
+  },
+  {
+    name: t("cardCode.anatomy.code.name"),
+    description: t("cardCode.anatomy.code.description"),
+    attribute: t("cardCode.anatomy.code.attribute"),
+  },
+]);
+// end life
 </script>
