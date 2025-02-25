@@ -4,14 +4,14 @@
       <ion-item style="background: transparent" lines="full">
         <ion-select
           interface="popover"
-          :label="$t('menu.framework-selector.main-label')"
+          :label="getTranslation({ key: 'menu.framework-selector.main-label' })"
           value="vue"
         >
           <ion-select-option value="vue"> Vue </ion-select-option>
           <ion-select-option disabled value="angular">
-            Angular</ion-select-option
-          >
-          <ion-select-option disabled vue="react"> React</ion-select-option>
+            Angular
+          </ion-select-option>
+          <ion-select-option disabled value="react"> React</ion-select-option>
         </ion-select>
       </ion-item>
     </ion-col>
@@ -30,7 +30,9 @@
           lines="none"
           @click="$router.push({ name: 'IntroComponent' })"
         >
-          <ion-label>{{ $t("menu.introduccion") }}</ion-label>
+          <ion-label>{{
+            getTranslation({ key: "menu.introduccion" })
+          }}</ion-label>
         </ion-item>
       </div>
 
@@ -106,11 +108,18 @@ import {
   IonSelect,
   IonSelectOption,
 } from "@ionic/vue";
-import { useI18n } from "vue-i18n";
+// Removed unused "useI18n" import
 
-// vars
-const { t } = useI18n();
-// end vars
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
+// functions
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
 </script>
 
 <style scoped>

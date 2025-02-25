@@ -155,7 +155,6 @@ import {
 import { useRoute, useRouter } from "vue-router";
 import { computed, onMounted, reactive, ref } from "vue";
 import { languageOutline, logoGitlab } from "ionicons/icons";
-import { useI18n } from "vue-i18n";
 import { CardOptionsExpand } from "ionic-extra-components";
 
 // interface
@@ -179,7 +178,6 @@ const router = useRouter();
 const platform = isPlatform("ios") ? "ios" : "md";
 const popoverTranslate = reactive({ open: false, event: Event });
 const cardLanguajeExpanded = ref(false);
-const { t } = useI18n();
 // end vars
 
 // life
@@ -189,7 +187,7 @@ onMounted(async () => {
 });
 
 const routeTitles = computed(() => ({
-  IntroComponent: t("pageTitles.introduction"),
+  IntroComponent: getTranslation({ key: "pageTitles.introduction" }),
   ButtonExpandComponent: "Button Expand",
   CardAlertComponent: "Card Alert",
   CardExpandOptions: "Card Expand Options",
@@ -214,6 +212,11 @@ function setLanguage(params: { lang: LanguajesType }) {
 
 function getLanguage() {
   return translationComponent.getLanguage();
+}
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
 }
 </script>
 

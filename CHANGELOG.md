@@ -1,5 +1,11 @@
 # changelog
 
+## 0.6.1 - 2025-02-24
+
+### Added
+
+- Added function to get the translation
+
 ## 0.6.0 - 2025-02-24
 
 ### Added

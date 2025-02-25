@@ -49,7 +49,7 @@
                   font-family: Comfortaa-Bold;
                 "
               >
-                {{ $t("home.intro.description") }}
+                {{ getTranslation({ key: "home.intro.description" }) }}
               </p>
             </ion-col>
           </ion-row>
@@ -57,14 +57,18 @@
           <ion-row>
             <ion-col>
               <p style="font-size: 1.2rem; text-align: center">
-                {{ $t("home.intro.installation.description") }}
+                {{
+                  getTranslation({ key: "home.intro.installation.description" })
+                }}
               </p>
             </ion-col>
           </ion-row>
 
           <ion-row style="display: flex; align-items: center">
             <ion-col style="display: flex; justify-content: center">
-              <p>{{ $t("home.intro.compatibility.title") }}</p>
+              <p>
+                {{ getTranslation({ key: "home.intro.compatibility.title" }) }}
+              </p>
             </ion-col>
 
             <ion-col>
@@ -108,7 +112,7 @@
                 fill="outline"
                 @click="$router.push({ name: 'ComponentsPage' })"
               >
-                {{ $t("home.buttonExpand.docs") }}
+                {{ getTranslation({ key: "home.buttonExpand.docs" }) }}
                 <ion-icon :icon="chevronForwardOutline"></ion-icon>
               </ion-button>
             </ion-col>
@@ -208,6 +212,11 @@ function setLanguage(params: { lang: LanguajesType }) {
 
 function getLanguage() {
   return translationComponent.getLanguage();
+}
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
 }
 </script>
 

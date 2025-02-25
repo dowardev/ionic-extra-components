@@ -5,8 +5,12 @@
         <ion-col>
           <p>
             <ion-text>
-              <b>{{ t("cardAlert.introduction.title") }}</b>
-              {{ t("cardAlert.introduction.description") }}
+              <b>{{
+                getTranslation({ key: "cardAlert.introduction.title" })
+              }}</b>
+              {{
+                getTranslation({ key: "cardAlert.introduction.description" })
+              }}
             </ion-text>
           </p>
         </ion-col>
@@ -19,7 +23,7 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>{{ t("cardAlert.examples.usage") }}</h2>
+            <h2>{{ getTranslation({ key: "cardAlert.examples.usage" }) }}</h2>
           </ion-col>
         </ion-row>
 
@@ -28,9 +32,9 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardAlert.examples.default")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardAlert.examples.default" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -90,24 +94,40 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardAlert.examples.border.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardAlert.examples.border.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ t("cardAlert.examples.border.description") }}
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.border.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
 
                   <a
-                    :href="t('cardAlert.examples.border.documentation')"
+                    :href="
+                      getTranslation({
+                        key: 'cardAlert.examples.border.documentation',
+                      })
+                    "
                     target="_blank"
                   >
-                    <p>{{ t("cardAlert.examples.border.documentation") }}</p>
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.border.documentation",
+                        })
+                      }}
+                    </p>
                   </a>
                 </section>
 
@@ -221,24 +241,40 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardAlert.examples.color.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardAlert.examples.color.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ t("cardAlert.examples.color.description") }}
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.color.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
 
                   <a
-                    :href="t('cardAlert.examples.color.documentation')"
+                    :href="
+                      getTranslation({
+                        key: 'cardAlert.examples.color.documentation',
+                      })
+                    "
                     target="_blank"
                   >
-                    <p>{{ t("cardAlert.examples.color.documentation") }}</p>
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.color.documentation",
+                        })
+                      }}
+                    </p>
                   </a>
                 </section>
 
@@ -352,16 +388,20 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardAlert.examples.mode.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardAlert.examples.mode.title" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ t("cardAlert.examples.mode.description") }}
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.mode.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -464,7 +504,7 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
-import { useI18n } from "vue-i18n";
+// Eliminamos el uso de useI18n ya que se usará getTranslation
 
 // components
 import { CardAlert, CardCode } from "ionic-extra-components";
@@ -472,29 +512,34 @@ import ComponentDocs from "./ComponentDocs.vue";
 import { computed } from "vue";
 // end components
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
 // vars
-const { t } = useI18n();
+// Eliminamos t = useI18n()
 // end vars
 
 // life
 const props = computed(() => [
   {
-    name: t("cardAlert.props.border.name"),
-    description: t("cardAlert.props.border.description"),
+    name: getTranslation({ key: "cardAlert.props.border.name" }),
+    description: getTranslation({ key: "cardAlert.props.border.description" }),
     attribute: "border",
     type: "boolean",
     default: "false",
   },
   {
-    name: t("cardAlert.props.color.name"),
-    description: t("cardAlert.props.color.description"),
+    name: getTranslation({ key: "cardAlert.props.color.name" }),
+    description: getTranslation({ key: "cardAlert.props.color.description" }),
     attribute: "color",
     type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
     default: "primary",
   },
   {
-    name: t("cardAlert.props.mode.name"),
-    description: t("cardAlert.props.mode.description"),
+    name: getTranslation({ key: "cardAlert.props.mode.name" }),
+    description: getTranslation({ key: "cardAlert.props.mode.description" }),
     attribute: "mode",
     type: '"ios" ｜ "md"',
     default: "md",
@@ -504,20 +549,27 @@ const props = computed(() => [
 const anatomy = computed(() => [
   {
     attribute: "icon",
-    description: t("cardAlert.anatomy.icon.description"),
-    name: t("cardAlert.anatomy.icon.name"),
+    description: getTranslation({ key: "cardAlert.anatomy.icon.description" }),
+    name: getTranslation({ key: "cardAlert.anatomy.icon.name" }),
   },
   {
     attribute: "title",
-    description: t("cardAlert.anatomy.title.description"),
-    name: t("cardAlert.anatomy.title.name"),
+    description: getTranslation({ key: "cardAlert.anatomy.title.description" }),
+    name: getTranslation({ key: "cardAlert.anatomy.title.name" }),
   },
   {
     attribute: "content",
-    description: t("cardAlert.anatomy.content.description"),
-    name: t("cardAlert.anatomy.content.name"),
+    description: getTranslation({
+      key: "cardAlert.anatomy.content.description",
+    }),
+    name: getTranslation({ key: "cardAlert.anatomy.content.name" }),
   },
 ]);
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
 // end life
 </script>
 

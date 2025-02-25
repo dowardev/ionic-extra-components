@@ -5,8 +5,12 @@
         <ion-col>
           <p>
             <ion-text>
-              <b>{{ $t("buttonExpand.introduction.title") }}</b>
-              {{ $t("buttonExpand.introduction.description") }}
+              <b>{{
+                getTranslation({ key: "buttonExpand.introduction.title" })
+              }}</b>
+              {{
+                getTranslation({ key: "buttonExpand.introduction.description" })
+              }}
               expandirse
             </ion-text>
           </p>
@@ -20,7 +24,9 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>{{ $t("buttonExpand.examples.usage") }}</h2>
+            <h2>
+              {{ getTranslation({ key: "buttonExpand.examples.usage" }) }}
+            </h2>
           </ion-col>
         </ion-row>
 
@@ -29,9 +35,9 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  $t("buttonExpand.examples.default")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "buttonExpand.examples.default" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -82,24 +88,35 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  $t("buttonExpand.examples.color.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "buttonExpand.examples.color.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ $t("buttonExpand.examples.color.description") }}
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.color.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
-
                   <a
                     href="https://ionicframework.com/docs/theming/colors"
                     target="_blank"
                   >
-                    <p>{{ $t("buttonExpand.examples.color.documentation") }}</p>
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.color.documentation",
+                        })
+                      }}
+                    </p>
                   </a>
                 </section>
 
@@ -191,16 +208,22 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  $t("buttonExpand.examples.mode.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "buttonExpand.examples.mode.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ $t("buttonExpand.examples.mode.description") }}
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.mode.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -275,16 +298,24 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  $t("buttonExpand.examples.disabled.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({
+                      key: "buttonExpand.examples.disabled.title",
+                    })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ $t("buttonExpand.examples.disabled.description") }}
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.disabled.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -333,16 +364,22 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  $t("buttonExpand.examples.fill.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "buttonExpand.examples.fill.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ $t("buttonExpand.examples.fill.description") }}
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.fill.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -447,16 +484,15 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
-import { useI18n } from "vue-i18n";
-
-// components
 import { LoadButton, CardCode } from "ionic-extra-components";
-// import CardCode from "./PruebaComponent.vue";
 import ComponentDocs from "./ComponentDocs.vue";
-// end components
+
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
 
 // vars
-const { t } = useI18n();
 const statusButtonBasic = ref(false);
 const statusButtonColor = reactive({
   example1: false,
@@ -473,34 +509,37 @@ const statusButtonFill = reactive({
   example2: false,
   example3: false,
 });
-// end vars
 
-// life
+// computed props
 const props = computed(() => [
   {
-    name: t("buttonExpand.props.color.name"),
-    description: t("buttonExpand.props.color.description"),
+    name: getTranslation({ key: "buttonExpand.props.color.name" }),
+    description: getTranslation({
+      key: "buttonExpand.props.color.description",
+    }),
     attribute: "color",
     type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
     default: "primary",
   },
   {
-    name: t("buttonExpand.props.disabled.name"),
-    description: t("buttonExpand.props.disabled.description"),
+    name: getTranslation({ key: "buttonExpand.props.disabled.name" }),
+    description: getTranslation({
+      key: "buttonExpand.props.disabled.description",
+    }),
     attribute: "disabled",
     type: "boolean",
     default: "false",
   },
   {
-    name: t("buttonExpand.props.mode.name"),
-    description: t("buttonExpand.props.mode.description"),
+    name: getTranslation({ key: "buttonExpand.props.mode.name" }),
+    description: getTranslation({ key: "buttonExpand.props.mode.description" }),
     attribute: "mode",
     type: '"ios" ｜ "md"',
     default: "md",
   },
   {
-    name: t("buttonExpand.props.fill.name"),
-    description: t("buttonExpand.props.fill.description"),
+    name: getTranslation({ key: "buttonExpand.props.fill.name" }),
+    description: getTranslation({ key: "buttonExpand.props.fill.description" }),
     attribute: "fill",
     type: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
     default: "solid",
@@ -510,57 +549,66 @@ const props = computed(() => [
 const anatomy = computed(() => [
   {
     attribute: "icon-start",
-    description: t("buttonExpand.anatomy.iconStart.description"),
-    name: t("buttonExpand.anatomy.iconStart.name"),
+    description: getTranslation({
+      key: "buttonExpand.anatomy.iconStart.description",
+    }),
+    name: getTranslation({ key: "buttonExpand.anatomy.iconStart.name" }),
   },
   {
     attribute: "icon-end",
-    description: t("buttonExpand.anatomy.iconEnd.description"),
-    name: t("buttonExpand.anatomy.iconEnd.name"),
+    description: getTranslation({
+      key: "buttonExpand.anatomy.iconEnd.description",
+    }),
+    name: getTranslation({ key: "buttonExpand.anatomy.iconEnd.name" }),
   },
   {
     attribute: "message",
-    description: t("buttonExpand.anatomy.message.description"),
-    name: t("buttonExpand.anatomy.message.name"),
+    description: getTranslation({
+      key: "buttonExpand.anatomy.message.description",
+    }),
+    name: getTranslation({ key: "buttonExpand.anatomy.message.name" }),
   },
 ]);
-// life vars
 
 // functions
 function toggleButton(params: { name: string }) {
   const { name } = params;
-
-  if (name == "basic") statusButtonBasic.value = !statusButtonBasic.value;
+  if (name === "basic") statusButtonBasic.value = !statusButtonBasic.value;
 }
 
 function toggleButtonColor(params: { name: string }) {
   const { name } = params;
-  if (name == "example1")
+  if (name === "example1")
     statusButtonColor.example1 = !statusButtonColor.example1;
-  if (name == "example2")
+  if (name === "example2")
     statusButtonColor.example2 = !statusButtonColor.example2;
-  if (name == "example3")
+  if (name === "example3")
     statusButtonColor.example3 = !statusButtonColor.example3;
 }
 
 function toggleButtonMode(params: { name: string }) {
   const { name } = params;
-  if (name == "example1")
+  if (name === "example1")
     statusButtonMode.example1 = !statusButtonMode.example1;
-  if (name == "example2")
+  if (name === "example2")
     statusButtonMode.example2 = !statusButtonMode.example2;
-  if (name == "example3")
+  if (name === "example3")
     statusButtonMode.example3 = !statusButtonMode.example3;
 }
 
 function toggleButtonFill(params: { name: string }) {
   const { name } = params;
-  if (name == "example1")
+  if (name === "example1")
     statusButtonFill.example1 = !statusButtonFill.example1;
-  if (name == "example2")
+  if (name === "example2")
     statusButtonFill.example2 = !statusButtonFill.example2;
-  if (name == "example3")
+  if (name === "example3")
     statusButtonFill.example3 = !statusButtonFill.example3;
+}
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
 }
 </script>
 

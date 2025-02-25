@@ -16,4 +16,9 @@ export default class TranslationComponent {
     const lang = Cookies.get("lang") || window.navigator.language;
     return lang.substring(0, 2);
   }
+
+  getTranslation(params: { key: string }): string {
+    const { key: word } = params;
+    return i18n.global.t(word);
+  }
 }

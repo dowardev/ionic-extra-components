@@ -2,7 +2,7 @@
   <ion-row>
     <ion-col>
       <p>
-        <ion-text>{{ $t("intro.description") }}</ion-text>
+        <ion-text>{{ getTranslation({ key: "intro.description" }) }}</ion-text>
       </p>
     </ion-col>
   </ion-row>
@@ -12,8 +12,8 @@
     <ion-col>
       <ion-row>
         <ion-col>
-          <h2>{{ $t("intro.installation.title") }}</h2>
-          <p>{{ $t("intro.installation.description") }}</p>
+          <h2>{{ getTranslation({ key: "intro.installation.title" }) }}</h2>
+          <p>{{ getTranslation({ key: "intro.installation.description" }) }}</p>
         </ion-col>
       </ion-row>
 
@@ -54,12 +54,16 @@
                     button
                     @click="
                       copyToClipboard({
-                        text: $t('intro.installation.commands.pnpm'),
+                        text: getTranslation({
+                          key: 'intro.installation.commands.pnpm',
+                        }),
                       })
                     "
                   >
                     <ion-label>{{
-                      $t("intro.installation.commands.pnpm")
+                      getTranslation({
+                        key: "intro.installation.commands.pnpm",
+                      })
                     }}</ion-label>
                     <ion-icon :icon="copyOutline"></ion-icon>
                   </ion-item>
@@ -69,12 +73,14 @@
                     button
                     @click="
                       copyToClipboard({
-                        text: $t('intro.installation.commands.npm'),
+                        text: getTranslation({
+                          key: 'intro.installation.commands.npm',
+                        }),
                       })
                     "
                   >
                     <ion-label>{{
-                      $t("intro.installation.commands.npm")
+                      getTranslation({ key: "intro.installation.commands.npm" })
                     }}</ion-label>
                     <ion-icon :icon="copyOutline"></ion-icon>
                   </ion-item>
@@ -84,12 +90,16 @@
                     button
                     @click="
                       copyToClipboard({
-                        text: $t('intro.installation.commands.yarn'),
+                        text: getTranslation({
+                          key: 'intro.installation.commands.yarn',
+                        }),
                       })
                     "
                   >
                     <ion-label>{{
-                      $t("intro.installation.commands.yarn")
+                      getTranslation({
+                        key: "intro.installation.commands.yarn",
+                      })
                     }}</ion-label>
                     <ion-icon :icon="copyOutline"></ion-icon>
                   </ion-item>
@@ -107,30 +117,38 @@
     <ion-col>
       <ion-row>
         <ion-col
-          ><h2>{{ $t("intro.compatibility.title") }}</h2></ion-col
+          ><h2>
+            {{ getTranslation({ key: "intro.compatibility.title" }) }}
+          </h2></ion-col
         >
       </ion-row>
 
       <ion-row>
         <ion-col>
           <ion-item>
-            <ion-label>{{ $t("intro.compatibility.ionicVue") }}</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.compatibility.ionicVue" })
+            }}</ion-label>
             <ion-chip color="success">{{
-              $t("intro.compatibility.enabled")
+              getTranslation({ key: "intro.compatibility.enabled" })
             }}</ion-chip>
           </ion-item>
 
           <ion-item>
-            <ion-label>{{ $t("intro.compatibility.ionicAngular") }}</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.compatibility.ionicAngular" })
+            }}</ion-label>
             <ion-chip color="warning">{{
-              $t("intro.compatibility.comingSoon")
+              getTranslation({ key: "intro.compatibility.comingSoon" })
             }}</ion-chip>
           </ion-item>
 
           <ion-item>
-            <ion-label>{{ $t("intro.compatibility.ionicReact") }}</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.compatibility.ionicReact" })
+            }}</ion-label>
             <ion-chip color="warning">{{
-              $t("intro.compatibility.comingSoon")
+              getTranslation({ key: "intro.compatibility.comingSoon" })
             }}</ion-chip>
           </ion-item>
         </ion-col>
@@ -143,23 +161,29 @@
     <ion-col>
       <ion-row>
         <ion-col>
-          <h2>{{ $t("intro.contribute.title") }}</h2>
-          <p>{{ $t("intro.contribute.description") }}</p>
+          <h2>{{ getTranslation({ key: "intro.contribute.title" }) }}</h2>
+          <p>{{ getTranslation({ key: "intro.contribute.description" }) }}</p>
         </ion-col>
       </ion-row>
 
       <ion-row>
         <ion-col>
           <ion-item>
-            <ion-label>{{ $t("intro.contribute.share") }}</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.contribute.share" })
+            }}</ion-label>
           </ion-item>
 
           <ion-item>
-            <ion-label>{{ $t("intro.contribute.createComponents") }}</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.contribute.createComponents" })
+            }}</ion-label>
           </ion-item>
 
           <ion-item>
-            <ion-label>{{ $t("intro.contribute.sendIdeas") }}</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.contribute.sendIdeas" })
+            }}</ion-label>
           </ion-item>
         </ion-col>
       </ion-row>
@@ -185,11 +209,14 @@ import {
   toastController,
 } from "@ionic/vue";
 import { Clipboard } from "@capacitor/clipboard";
-import { useI18n } from "vue-i18n";
+
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
 
 // vars
 const instalationOptionSelected = ref<"pnpm" | "npm" | "yarn">("pnpm");
-const { t } = useI18n();
 // end vars
 
 // functions
@@ -213,5 +240,10 @@ async function showToast(message: string) {
     position: "bottom",
   });
   await toast.present();
+}
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
 }
 </script>

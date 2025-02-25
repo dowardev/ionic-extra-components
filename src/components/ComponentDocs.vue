@@ -1,12 +1,16 @@
 <template>
-  <slot name="introduction">{{ t("componentDocs.introduction") }}</slot>
-  <slot name="examples">{{ t("componentDocs.examples") }}</slot>
+  <slot name="introduction">{{
+    getTranslation({ key: "componentDocs.introduction" })
+  }}</slot>
+  <slot name="examples">{{
+    getTranslation({ key: "componentDocs.examples" })
+  }}</slot>
 
   <!-- anatomy -->
   <section v-if="props.anatomy.length">
     <ion-row>
       <ion-col>
-        <h2>{{ t("componentDocs.anatomy") }}</h2>
+        <h2>{{ getTranslation({ key: "componentDocs.anatomy" }) }}</h2>
       </ion-col>
     </ion-row>
 
@@ -23,14 +27,16 @@
             <!-- attribute -->
             <ion-list>
               <p>
-                <b>{{ t("componentDocs.attribute") }}</b>
+                <b>{{ getTranslation({ key: "componentDocs.attribute" }) }}</b>
               </p>
 
               <p>{{ item.attribute }}</p>
               <hr class="style1" />
 
               <p>
-                <b>{{ t("componentDocs.description") }}</b>
+                <b>{{
+                  getTranslation({ key: "componentDocs.description" })
+                }}</b>
               </p>
 
               <p>{{ item.description }}</p>
@@ -45,7 +51,7 @@
   <section v-if="props.props.length">
     <ion-row>
       <ion-col>
-        <h2>{{ t("componentDocs.properties") }}</h2>
+        <h2>{{ getTranslation({ key: "componentDocs.properties" }) }}</h2>
       </ion-col>
     </ion-row>
 
@@ -63,25 +69,31 @@
               <ion-card-content>
                 <ion-list>
                   <p>
-                    <b>{{ t("componentDocs.description") }}</b>
+                    <b>{{
+                      getTranslation({ key: "componentDocs.description" })
+                    }}</b>
                   </p>
                   <p>{{ table.description }}</p>
                   <hr class="style1" />
 
                   <p>
-                    <b>{{ t("componentDocs.attribute") }}</b>
+                    <b>{{
+                      getTranslation({ key: "componentDocs.attribute" })
+                    }}</b>
                   </p>
                   <p>{{ table.attribute }}</p>
                   <hr class="style1" />
 
                   <p>
-                    <b>{{ t("componentDocs.type") }}</b>
+                    <b>{{ getTranslation({ key: "componentDocs.type" }) }}</b>
                   </p>
                   <p>{{ table.type }}</p>
                   <hr class="style1" />
 
                   <p>
-                    <b>{{ t("componentDocs.default") }}</b>
+                    <b>{{
+                      getTranslation({ key: "componentDocs.default" })
+                    }}</b>
                   </p>
                   <p>{{ table.default }}</p>
                 </ion-list>
@@ -97,7 +109,12 @@
 <script setup lang="ts">
 import { IonRow, IonCol } from "@ionic/vue";
 import { withDefaults, defineProps } from "vue";
-import { useI18n } from "vue-i18n";
+// Removed useI18n since t is no longer used
+
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
 
 interface AnatomyItem {
   attribute: string;
@@ -124,7 +141,9 @@ const props = withDefaults(
   },
 );
 
-// vars
-const { t } = useI18n();
-// end vars
+// functions
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
 </script>

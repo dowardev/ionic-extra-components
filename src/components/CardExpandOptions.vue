@@ -5,8 +5,14 @@
         <ion-col>
           <p>
             <ion-text>
-              <b>{{ t("cardExpandOptions.introduction.title") }}</b>
-              {{ t("cardExpandOptions.introduction.description") }}
+              <b>{{
+                getTranslation({ key: "cardExpandOptions.introduction.title" })
+              }}</b>
+              {{
+                getTranslation({
+                  key: "cardExpandOptions.introduction.description",
+                })
+              }}
             </ion-text>
           </p>
         </ion-col>
@@ -19,7 +25,9 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>{{ t("cardExpandOptions.examples.usage") }}</h2>
+            <h2>
+              {{ getTranslation({ key: "cardExpandOptions.examples.usage" }) }}
+            </h2>
           </ion-col>
         </ion-row>
 
@@ -29,7 +37,7 @@
             <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>{{
-                  t("cardExpandOptions.examples.default")
+                  getTranslation({ key: "cardExpandOptions.examples.default" })
                 }}</ion-card-title>
               </ion-card-header>
 
@@ -37,7 +45,11 @@
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ t("cardExpandOptions.examples.defaultDescription") }}
+                      {{
+                        getTranslation({
+                          key: "cardExpandOptions.examples.defaultDescription",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -187,7 +199,9 @@
             <ion-card class="no-shadow">
               <ion-card-header>
                 <ion-card-title>{{
-                  t("cardExpandOptions.examples.border.title")
+                  getTranslation({
+                    key: "cardExpandOptions.examples.border.title",
+                  })
                 }}</ion-card-title>
               </ion-card-header>
 
@@ -195,7 +209,11 @@
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      {{ t("cardExpandOptions.examples.border.description") }}
+                      {{
+                        getTranslation({
+                          key: "cardExpandOptions.examples.border.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
 
@@ -204,7 +222,11 @@
                     target="_blank"
                   >
                     <p>
-                      {{ t("cardExpandOptions.examples.border.documentation") }}
+                      {{
+                        getTranslation({
+                          key: "cardExpandOptions.examples.border.documentation",
+                        })
+                      }}
                     </p>
                   </a>
                 </section>
@@ -379,7 +401,6 @@ import {
   IonItem,
 } from "@ionic/vue";
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
 // components
 import { CardOptionsExpand, CardCode } from "ionic-extra-components";
@@ -387,8 +408,12 @@ import ComponentDocs from "./ComponentDocs.vue";
 import { logoVue } from "ionicons/icons";
 // end components
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
 // vars
-const { t } = useI18n();
 const basicPhrase = ref("");
 const basicPhraseExpanded = ref(false);
 const basicTasksExpanded = ref(false);
@@ -408,8 +433,10 @@ const task = "" as unknown;
 // life
 const props = computed(() => [
   {
-    name: t("cardExpandOptions.props.border.name"),
-    description: t("cardExpandOptions.props.border.description"),
+    name: getTranslation({ key: "cardExpandOptions.props.border.name" }),
+    description: getTranslation({
+      key: "cardExpandOptions.props.border.description",
+    }),
     attribute: "border",
     type: "object",
     default: JSON.stringify({
@@ -419,8 +446,10 @@ const props = computed(() => [
     }),
   },
   {
-    name: t("cardExpandOptions.props.expanded.name"),
-    description: t("cardExpandOptions.props.expanded.description"),
+    name: getTranslation({ key: "cardExpandOptions.props.expanded.name" }),
+    description: getTranslation({
+      key: "cardExpandOptions.props.expanded.description",
+    }),
     attribute: "expanded",
     type: "boolean",
     default: "false",
@@ -430,18 +459,26 @@ const props = computed(() => [
 const anatomy = computed(() => [
   {
     attribute: "header",
-    description: t("cardExpandOptions.anatomy.header.description"),
-    name: t("cardExpandOptions.anatomy.header.name"),
+    description: getTranslation({
+      key: "cardExpandOptions.anatomy.header.description",
+    }),
+    name: getTranslation({ key: "cardExpandOptions.anatomy.header.name" }),
   },
   {
     attribute: "content",
-    description: t("cardExpandOptions.anatomy.content.description"),
-    name: t("cardExpandOptions.anatomy.content.name"),
+    description: getTranslation({
+      key: "cardExpandOptions.anatomy.content.description",
+    }),
+    name: getTranslation({ key: "cardExpandOptions.anatomy.content.name" }),
   },
 ]);
 // end life
 
 // functions
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
 </script>
 
 <style scoped>

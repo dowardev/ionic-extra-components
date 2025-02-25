@@ -6,8 +6,10 @@
         <ion-col>
           <p>
             <ion-text>
-              <b>{{ t("cardCode.introduction.title") }}</b>
-              {{ t("cardCode.introduction.description") }}
+              <b>{{
+                getTranslation({ key: "cardCode.introduction.title" })
+              }}</b>
+              {{ getTranslation({ key: "cardCode.introduction.description" }) }}
             </ion-text>
           </p>
         </ion-col>
@@ -19,7 +21,7 @@
         <!-- Usage -->
         <ion-row>
           <ion-col>
-            <h2>{{ t("cardCode.examples.usage") }}</h2>
+            <h2>{{ getTranslation({ key: "cardCode.examples.usage" }) }}</h2>
           </ion-col>
         </ion-row>
 
@@ -28,9 +30,9 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardCode.examples.default")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardCode.examples.default" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -79,22 +81,34 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardCode.examples.border.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardCode.examples.border.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    {{ t("cardCode.examples.border.description") }}
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.border.description",
+                      })
+                    }}
                   </ion-text>
                 </p>
                 <a
                   href="https://ionicframework.com/docs/theming/colors"
                   target="_blank"
                 >
-                  <p>{{ t("cardCode.examples.border.documentation") }}</p>
+                  <p>
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.border.documentation",
+                      })
+                    }}
+                  </p>
                 </a>
 
                 <CardCode language="html" color="primary" :border="true">
@@ -169,27 +183,49 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardCode.examples.code.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardCode.examples.code.title" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    {{ t("cardCode.examples.code.description") }}
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.code.description",
+                      })
+                    }}
                   </ion-text>
                 </p>
                 <CardAlert color="success" border :shadow="false">
                   <template #icon>
                     <ion-icon :icon="informationOutline"></ion-icon>
                   </template>
-                  <template #title>{{
-                    t("cardCode.examples.code.note.title")
-                  }}</template>
+                  <template #title>
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.code.note.title",
+                      })
+                    }}
+                  </template>
                   <template #content>
-                    <p>- {{ t("cardCode.examples.code.note.content[0]") }}</p>
-                    <p>- {{ t("cardCode.examples.code.note.content[1]") }}</p>
+                    <p>
+                      -
+                      {{
+                        getTranslation({
+                          key: "cardCode.examples.code.note.content[0]",
+                        })
+                      }}
+                    </p>
+                    <p>
+                      -
+                      {{
+                        getTranslation({
+                          key: "cardCode.examples.code.note.content[1]",
+                        })
+                      }}
+                    </p>
                   </template>
                 </CardAlert>
 
@@ -243,15 +279,21 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>{{
-                  t("cardCode.examples.shadow.title")
-                }}</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardCode.examples.shadow.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    {{ t("cardCode.examples.shadow.description") }}
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.shadow.description",
+                      })
+                    }}
                   </ion-text>
                 </p>
 
@@ -323,7 +365,8 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
-import { useI18n } from "vue-i18n";
+// Eliminamos el uso de t desde useI18n ya que ahora usamos getTranslation
+// import { useI18n } from "vue-i18n";
 
 // components
 import { CardCode, CardAlert } from "ionic-extra-components";
@@ -331,67 +374,80 @@ import ComponentDocs from "./ComponentDocs.vue";
 import { computed } from "vue";
 // end components
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
 // vars
-const { t } = useI18n();
-// end vars
+// const { t } = useI18n();
 
 // life
 const props = computed(() => [
   {
-    name: t("cardCode.props.border.name"),
-    description: t("cardCode.props.border.description"),
-    attribute: t("cardCode.props.border.attribute"),
-    type: t("cardCode.props.border.type"),
-    default: t("cardCode.props.border.default"),
+    name: getTranslation({ key: "cardCode.props.border.name" }),
+    description: getTranslation({ key: "cardCode.props.border.description" }),
+    attribute: getTranslation({ key: "cardCode.props.border.attribute" }),
+    type: getTranslation({ key: "cardCode.props.border.type" }),
+    default: getTranslation({ key: "cardCode.props.border.default" }),
   },
   {
-    name: t("cardCode.props.code.name"),
-    description: t("cardCode.props.code.description"),
-    attribute: t("cardCode.props.code.attribute"),
-    type: t("cardCode.props.code.type"),
-    default: t("cardCode.props.code.default"),
+    name: getTranslation({ key: "cardCode.props.code.name" }),
+    description: getTranslation({ key: "cardCode.props.code.description" }),
+    attribute: getTranslation({ key: "cardCode.props.code.attribute" }),
+    type: getTranslation({ key: "cardCode.props.code.type" }),
+    default: getTranslation({ key: "cardCode.props.code.default" }),
   },
   {
-    name: t("cardCode.props.color.name"),
-    description: t("cardCode.props.color.description"),
-    attribute: t("cardCode.props.color.attribute"),
-    type: t("cardCode.props.color.type"),
-    default: t("cardCode.props.color.default"),
+    name: getTranslation({ key: "cardCode.props.color.name" }),
+    description: getTranslation({ key: "cardCode.props.color.description" }),
+    attribute: getTranslation({ key: "cardCode.props.color.attribute" }),
+    type: getTranslation({ key: "cardCode.props.color.type" }),
+    default: getTranslation({ key: "cardCode.props.color.default" }),
   },
   {
-    name: t("cardCode.props.language.name"),
-    description: t("cardCode.props.language.description"),
-    attribute: t("cardCode.props.language.attribute"),
-    type: t("cardCode.props.language.type"),
-    default: t("cardCode.props.language.default"),
+    name: getTranslation({ key: "cardCode.props.language.name" }),
+    description: getTranslation({ key: "cardCode.props.language.description" }),
+    attribute: getTranslation({ key: "cardCode.props.language.attribute" }),
+    type: getTranslation({ key: "cardCode.props.language.type" }),
+    default: getTranslation({ key: "cardCode.props.language.default" }),
   },
   {
-    name: t("cardCode.props.prettierFormat.name"),
-    description: t("cardCode.props.prettierFormat.description"),
-    attribute: t("cardCode.props.prettierFormat.attribute"),
-    type: t("cardCode.props.prettierFormat.type"),
-    default: t("cardCode.props.prettierFormat.default"),
+    name: getTranslation({ key: "cardCode.props.prettierFormat.name" }),
+    description: getTranslation({
+      key: "cardCode.props.prettierFormat.description",
+    }),
+    attribute: getTranslation({
+      key: "cardCode.props.prettierFormat.attribute",
+    }),
+    type: getTranslation({ key: "cardCode.props.prettierFormat.type" }),
+    default: getTranslation({ key: "cardCode.props.prettierFormat.default" }),
   },
   {
-    name: t("cardCode.props.shadow.name"),
-    description: t("cardCode.props.shadow.description"),
-    attribute: t("cardCode.props.shadow.attribute"),
-    type: t("cardCode.props.shadow.type"),
-    default: t("cardCode.props.shadow.default"),
+    name: getTranslation({ key: "cardCode.props.shadow.name" }),
+    description: getTranslation({ key: "cardCode.props.shadow.description" }),
+    attribute: getTranslation({ key: "cardCode.props.shadow.attribute" }),
+    type: getTranslation({ key: "cardCode.props.shadow.type" }),
+    default: getTranslation({ key: "cardCode.props.shadow.default" }),
   },
 ]);
 
 const anatomy = computed(() => [
   {
-    name: t("cardCode.anatomy.icon.name"),
-    description: t("cardCode.anatomy.icon.description"),
-    attribute: t("cardCode.anatomy.icon.attribute"),
+    name: getTranslation({ key: "cardCode.anatomy.icon.name" }),
+    description: getTranslation({ key: "cardCode.anatomy.icon.description" }),
+    attribute: getTranslation({ key: "cardCode.anatomy.icon.attribute" }),
   },
   {
-    name: t("cardCode.anatomy.code.name"),
-    description: t("cardCode.anatomy.code.description"),
-    attribute: t("cardCode.anatomy.code.attribute"),
+    name: getTranslation({ key: "cardCode.anatomy.code.name" }),
+    description: getTranslation({ key: "cardCode.anatomy.code.description" }),
+    attribute: getTranslation({ key: "cardCode.anatomy.code.attribute" }),
   },
 ]);
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
 // end life
 </script>
