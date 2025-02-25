@@ -1,4 +1,28 @@
 <template>
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-buttons slot="end">
+        <ion-button
+          mode="md"
+          href="https://gitlab.com/dowardev/ionic-components-page"
+          target="blank"
+        >
+          <ion-icon :icon="logoGitlab"></ion-icon>
+        </ion-button>
+
+        <ion-button
+          mode="md"
+          @click="
+            popoverTranslate.event = $event;
+            popoverTranslate.open = true;
+          "
+        >
+          <ion-icon :icon="languageOutline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
   <ion-page>
     <ion-content :fullscreen="true">
       <div class="logo-ionic">
@@ -25,7 +49,7 @@
                   font-family: Comfortaa-Bold;
                 "
               >
-                Componentes para tus proyectos de Ionic Framework
+                {{ getTranslation({ key: "home.intro.description" }) }}
               </p>
             </ion-col>
           </ion-row>
@@ -33,15 +57,18 @@
           <ion-row>
             <ion-col>
               <p style="font-size: 1.2rem; text-align: center">
-                Agrega mas funcionalidades a tus proyectos de Ionic Framework
-                con estos nuevos componentes
+                {{
+                  getTranslation({ key: "home.intro.installation.description" })
+                }}
               </p>
             </ion-col>
           </ion-row>
 
           <ion-row style="display: flex; align-items: center">
             <ion-col style="display: flex; justify-content: center">
-              <p>Compatible con las variantes:</p>
+              <p>
+                {{ getTranslation({ key: "home.intro.compatibility.title" }) }}
+              </p>
             </ion-col>
 
             <ion-col>
@@ -85,13 +112,59 @@
                 fill="outline"
                 @click="$router.push({ name: 'ComponentsPage' })"
               >
-                Docs
+                {{ getTranslation({ key: "home.buttonExpand.docs" }) }}
                 <ion-icon :icon="chevronForwardOutline"></ion-icon>
               </ion-button>
             </ion-col>
           </ion-row>
         </ion-col>
       </ion-row>
+
+      <!-- popovers -->
+      <ion-popover
+        :is-open="popoverTranslate.open"
+        :event="popoverTranslate.event"
+        @did-dismiss="popoverTranslate.open = false"
+      >
+        <ion-content>
+          <CardOptionsExpand :expanded="cardLanguajeExpanded">
+            <template #header>
+              <ion-row
+                style="cursor: pointer"
+                class="ion-padding"
+                @click="cardLanguajeExpanded = !cardLanguajeExpanded"
+              >
+                <ion-col size="10"> Lenguaje: </ion-col>
+                <ion-col size="2"> {{ getLanguage() }}</ion-col>
+              </ion-row>
+            </template>
+
+            <template #content>
+              <ion-item
+                :disabled="getLanguage() === 'es'"
+                button
+                @click="
+                  setLanguage({ lang: 'es' });
+                  cardLanguajeExpanded = false;
+                "
+              >
+                <ion-label>Español</ion-label>
+              </ion-item>
+
+              <ion-item
+                :disabled="getLanguage() === 'en'"
+                button
+                @click="
+                  setLanguage({ lang: 'en' });
+                  cardLanguajeExpanded = false;
+                "
+              >
+                <ion-label>English</ion-label>
+              </ion-item>
+            </template>
+          </CardOptionsExpand>
+        </ion-content>
+      </ion-popover>
     </ion-content>
   </ion-page>
 </template>
@@ -105,16 +178,46 @@ import {
   IonCol,
   IonRow,
 } from "@ionic/vue";
+import { reactive, ref } from "vue";
+import { CardOptionsExpand } from "ionic-extra-components";
+
+// interface
+import { LanguajesType } from "@/utils/types";
 
 // media
 import IonicLogo from "@/assets/Ionic.png";
 import {
   chevronForwardOutline,
-  copyOutline,
+  languageOutline,
   logoAngular,
+  logoGitlab,
   logoReact,
   logoVue,
 } from "ionicons/icons";
+
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+
+// vars
+const popoverTranslate = reactive({ open: false, event: Event });
+const cardLanguajeExpanded = ref(false);
+// end vars
+
+// functions
+function setLanguage(params: { lang: LanguajesType }) {
+  const { lang } = params;
+  translationComponent.setLanguage({ lang });
+}
+
+function getLanguage() {
+  return translationComponent.getLanguage();
+}
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
 </script>
 
 <style scoped>

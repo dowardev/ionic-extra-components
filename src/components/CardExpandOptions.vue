@@ -1,12 +1,18 @@
 <template>
-  <ComponentDocs :props :anatomy>
+  <ComponentDocs :props="props" :anatomy="anatomy">
     <template #introduction>
       <ion-row>
         <ion-col>
           <p>
             <ion-text>
-              <b>Card Options Expand</b> te permite mostrar elementos gracias a
-              su capacidad de expandirse.
+              <b>{{
+                getTranslation({ key: "cardExpandOptions.introduction.title" })
+              }}</b>
+              {{
+                getTranslation({
+                  key: "cardExpandOptions.introduction.description",
+                })
+              }}
             </ion-text>
           </p>
         </ion-col>
@@ -19,7 +25,9 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>Uso</h2>
+            <h2>
+              {{ getTranslation({ key: "cardExpandOptions.examples.usage" }) }}
+            </h2>
           </ion-col>
         </ion-row>
 
@@ -28,14 +36,20 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Básico</ion-card-title>
+                <ion-card-title>{{
+                  getTranslation({ key: "cardExpandOptions.examples.default" })
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Existen muchas posibilidades, aquí están algunos ejemplos.
+                      {{
+                        getTranslation({
+                          key: "cardExpandOptions.examples.defaultDescription",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -180,21 +194,26 @@
         </ion-row>
 
         <!-- border -->
-        <!-- TODO: simplificar prop border -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Border</ion-card-title>
+                <ion-card-title>{{
+                  getTranslation({
+                    key: "cardExpandOptions.examples.border.title",
+                  })
+                }}</ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define la visibilidad del borde del componente. El borde
-                      será visible únicamente cuando se especifique un color
-                      válido.
+                      {{
+                        getTranslation({
+                          key: "cardExpandOptions.examples.border.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
 
@@ -202,7 +221,13 @@
                     href="https://ionicframework.com/docs/theming/colors"
                     target="_blank"
                   >
-                    <p>Documentación de Ionic Framework.</p>
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "cardExpandOptions.examples.border.documentation",
+                        })
+                      }}
+                    </p>
                   </a>
                 </section>
 
@@ -375,7 +400,7 @@ import {
   IonCardContent,
   IonItem,
 } from "@ionic/vue";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 
 // components
 import { CardOptionsExpand, CardCode } from "ionic-extra-components";
@@ -383,42 +408,12 @@ import ComponentDocs from "./ComponentDocs.vue";
 import { logoVue } from "ionicons/icons";
 // end components
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
 // vars
-const props = [
-  {
-    name: "Border",
-    description:
-      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
-    attribute: "border",
-    type: "object",
-    default: JSON.stringify({
-      active: false,
-      type: "solid",
-      color: "primary",
-    }),
-  },
-  {
-    name: "Expanded",
-    description: "Determina si el componente debe expandirse o colapsarse.",
-    attribute: "expanded",
-    type: "boolean",
-    default: "false",
-  },
-];
-const anatomy = [
-  {
-    attribute: "header",
-    description:
-      "Este es el elemento que estará siempre visible y funciona como trigger para expandir/colapsar el contenido",
-    name: "Header",
-  },
-  {
-    attribute: "content",
-    description:
-      "Es el contenido que será mostrado u ocultado al expandir/colapsar el componente",
-    name: "Content",
-  },
-];
 const basicPhrase = ref("");
 const basicPhraseExpanded = ref(false);
 const basicTasksExpanded = ref(false);
@@ -435,7 +430,55 @@ const phraseSelected = "";
 const task = "" as unknown;
 // end vars
 
+// life
+const props = computed(() => [
+  {
+    name: getTranslation({ key: "cardExpandOptions.props.border.name" }),
+    description: getTranslation({
+      key: "cardExpandOptions.props.border.description",
+    }),
+    attribute: "border",
+    type: "object",
+    default: JSON.stringify({
+      active: false,
+      type: "solid",
+      color: "primary",
+    }),
+  },
+  {
+    name: getTranslation({ key: "cardExpandOptions.props.expanded.name" }),
+    description: getTranslation({
+      key: "cardExpandOptions.props.expanded.description",
+    }),
+    attribute: "expanded",
+    type: "boolean",
+    default: "false",
+  },
+]);
+
+const anatomy = computed(() => [
+  {
+    attribute: "header",
+    description: getTranslation({
+      key: "cardExpandOptions.anatomy.header.description",
+    }),
+    name: getTranslation({ key: "cardExpandOptions.anatomy.header.name" }),
+  },
+  {
+    attribute: "content",
+    description: getTranslation({
+      key: "cardExpandOptions.anatomy.content.description",
+    }),
+    name: getTranslation({ key: "cardExpandOptions.anatomy.content.name" }),
+  },
+]);
+// end life
+
 // functions
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
 </script>
 
 <style scoped>

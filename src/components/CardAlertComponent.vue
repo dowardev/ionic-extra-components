@@ -1,12 +1,16 @@
 <template>
-  <ComponentDocs :anatomy :props>
+  <ComponentDocs :anatomy="anatomy" :props="props">
     <template #introduction>
       <ion-row>
         <ion-col>
           <p>
             <ion-text>
-              <b>Card alert</b> es una adaptación de una ion-card para
-              diferentes tipos de alertas.
+              <b>{{
+                getTranslation({ key: "cardAlert.introduction.title" })
+              }}</b>
+              {{
+                getTranslation({ key: "cardAlert.introduction.description" })
+              }}
             </ion-text>
           </p>
         </ion-col>
@@ -19,7 +23,7 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>Uso</h2>
+            <h2>{{ getTranslation({ key: "cardAlert.examples.usage" }) }}</h2>
           </ion-col>
         </ion-row>
 
@@ -28,7 +32,9 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Básico</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardAlert.examples.default" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -88,24 +94,40 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Borde</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardAlert.examples.border.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define la visibilidad del borde del componente. El borde
-                      será visible únicamente cuando se especifique un color
-                      válido.
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.border.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
 
                   <a
-                    href="https://ionicframework.com/docs/theming/colors"
+                    :href="
+                      getTranslation({
+                        key: 'cardAlert.examples.border.documentation',
+                      })
+                    "
                     target="_blank"
                   >
-                    <p>Documentación de Ionic Framework.</p>
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.border.documentation",
+                        })
+                      }}
+                    </p>
                   </a>
                 </section>
 
@@ -219,22 +241,40 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Color</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardAlert.examples.color.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Especifica el esquema de color del componente.
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.color.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
 
                   <a
-                    href="https://ionicframework.com/docs/theming/colors"
+                    :href="
+                      getTranslation({
+                        key: 'cardAlert.examples.color.documentation',
+                      })
+                    "
                     target="_blank"
                   >
-                    <p>Documentación de Ionic Framework.</p>
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.color.documentation",
+                        })
+                      }}
+                    </p>
                   </a>
                 </section>
 
@@ -348,19 +388,20 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Modo</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardAlert.examples.mode.title" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define el modo de diseño visual del componente. Por
-                      defecto, se adapta automáticamente según la plataforma del
-                      dispositivo (Material Design para Android o Cupertino para
-                      iOS). Esta propiedad permite sobrescribir el
-                      comportamiento predeterminado y forzar un estilo
-                      específico.
+                      {{
+                        getTranslation({
+                          key: "cardAlert.examples.mode.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -463,56 +504,73 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
+// Eliminamos el uso de useI18n ya que se usará getTranslation
 
 // components
 import { CardAlert, CardCode } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
+import { computed } from "vue";
 // end components
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
 // vars
-const props = [
+// Eliminamos t = useI18n()
+// end vars
+
+// life
+const props = computed(() => [
   {
-    name: "Borde",
-    description:
-      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
+    name: getTranslation({ key: "cardAlert.props.border.name" }),
+    description: getTranslation({ key: "cardAlert.props.border.description" }),
     attribute: "border",
     type: "boolean",
     default: "false",
   },
   {
-    name: "Color",
-    description: "Especifica el esquema de color del componente.",
+    name: getTranslation({ key: "cardAlert.props.color.name" }),
+    description: getTranslation({ key: "cardAlert.props.color.description" }),
     attribute: "color",
     type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
     default: "primary",
   },
   {
-    name: "Modo",
-    description:
-      "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
+    name: getTranslation({ key: "cardAlert.props.mode.name" }),
+    description: getTranslation({ key: "cardAlert.props.mode.description" }),
     attribute: "mode",
     type: '"ios" ｜ "md"',
     default: "md",
   },
-];
-const anatomy = [
+]);
+
+const anatomy = computed(() => [
   {
     attribute: "icon",
-    description: "Permite añadir un ícono.",
-    name: "Icono",
+    description: getTranslation({ key: "cardAlert.anatomy.icon.description" }),
+    name: getTranslation({ key: "cardAlert.anatomy.icon.name" }),
   },
   {
     attribute: "title",
-    description: "Establece el titulo de la alerta.",
-    name: "Título",
+    description: getTranslation({ key: "cardAlert.anatomy.title.description" }),
+    name: getTranslation({ key: "cardAlert.anatomy.title.name" }),
   },
   {
     attribute: "content",
-    description: "Establece el contenido de la alerta.",
-    name: "Contenido",
+    description: getTranslation({
+      key: "cardAlert.anatomy.content.description",
+    }),
+    name: getTranslation({ key: "cardAlert.anatomy.content.name" }),
   },
-];
-// end vars
+]);
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
+// end life
 </script>
 
 <style scoped>

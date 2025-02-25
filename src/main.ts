@@ -34,7 +34,26 @@ import "@ionic/vue/css/display.css";
 /* Theme variables */
 import "./theme/variables.css";
 
-const app = createApp(App).use(IonicVue).use(router);
+// i18n
+import { createI18n } from "vue-i18n";
+import es from "../i18n/es.json";
+import en from "../i18n/en.json";
+const i18n = createI18n({
+  locale: "es",
+  fallbackLocale: "en",
+  messages: {
+    en,
+    es,
+  },
+});
+export default i18n;
+
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+const languageSelected = translationComponent.getLanguage();
+translationComponent.setLanguage({ lang: languageSelected });
+
+const app = createApp(App).use(IonicVue).use(router).use(i18n);
 
 router.isReady().then(() => {
   app.mount("#app");

@@ -2,14 +2,7 @@
   <ion-row>
     <ion-col>
       <p>
-        <ion-text>
-          Estos componentes han sido creados con esmero para ampliar y mejorar
-          las funcionalidades de tus proyectos de Ionic Framework, facilitando
-          una integración sin alterar el diseño original de tus aplicaciones. Se
-          adaptan naturalmente a los estilos definidos en tu archivo
-          variables.css, brindándote una experiencia visual y técnica de
-          calidad.
-        </ion-text>
+        <ion-text>{{ getTranslation({ key: "intro.description" }) }}</ion-text>
       </p>
     </ion-col>
   </ion-row>
@@ -19,8 +12,8 @@
     <ion-col>
       <ion-row>
         <ion-col>
-          <h2>Instalación</h2>
-          <p>Usa el gestor de paquetes de tu preferencia</p>
+          <h2>{{ getTranslation({ key: "intro.installation.title" }) }}</h2>
+          <p>{{ getTranslation({ key: "intro.installation.description" }) }}</p>
         </ion-col>
       </ion-row>
 
@@ -60,19 +53,35 @@
                     v-if="instalationOptionSelected == 'pnpm'"
                     button
                     @click="
-                      copyToClipboard({ text: 'pnpm i ionic-components' })
+                      copyToClipboard({
+                        text: getTranslation({
+                          key: 'intro.installation.commands.pnpm',
+                        }),
+                      })
                     "
                   >
-                    <ion-label>pnpm i ionic-components</ion-label>
+                    <ion-label>{{
+                      getTranslation({
+                        key: "intro.installation.commands.pnpm",
+                      })
+                    }}</ion-label>
                     <ion-icon :icon="copyOutline"></ion-icon>
                   </ion-item>
 
                   <ion-item
                     v-if="instalationOptionSelected == 'npm'"
                     button
-                    @click="copyToClipboard({ text: 'npm i ionic-components' })"
+                    @click="
+                      copyToClipboard({
+                        text: getTranslation({
+                          key: 'intro.installation.commands.npm',
+                        }),
+                      })
+                    "
                   >
-                    <ion-label>npm i ionic-components</ion-label>
+                    <ion-label>{{
+                      getTranslation({ key: "intro.installation.commands.npm" })
+                    }}</ion-label>
                     <ion-icon :icon="copyOutline"></ion-icon>
                   </ion-item>
 
@@ -80,10 +89,18 @@
                     v-if="instalationOptionSelected == 'yarn'"
                     button
                     @click="
-                      copyToClipboard({ text: 'yarn add ionic-components' })
+                      copyToClipboard({
+                        text: getTranslation({
+                          key: 'intro.installation.commands.yarn',
+                        }),
+                      })
                     "
                   >
-                    <ion-label>yarn add ionic-components</ion-label>
+                    <ion-label>{{
+                      getTranslation({
+                        key: "intro.installation.commands.yarn",
+                      })
+                    }}</ion-label>
                     <ion-icon :icon="copyOutline"></ion-icon>
                   </ion-item>
                 </ion-col>
@@ -99,24 +116,40 @@
   <ion-row>
     <ion-col>
       <ion-row>
-        <ion-col><h2>Compatibilidad</h2></ion-col>
+        <ion-col
+          ><h2>
+            {{ getTranslation({ key: "intro.compatibility.title" }) }}
+          </h2></ion-col
+        >
       </ion-row>
 
       <ion-row>
         <ion-col>
           <ion-item>
-            <ion-label>Ionic/Vue</ion-label>
-            <ion-chip color="success">Habilitado</ion-chip>
+            <ion-label>{{
+              getTranslation({ key: "intro.compatibility.ionicVue" })
+            }}</ion-label>
+            <ion-chip color="success">{{
+              getTranslation({ key: "intro.compatibility.enabled" })
+            }}</ion-chip>
           </ion-item>
 
           <ion-item>
-            <ion-label>Ionic/Angular</ion-label>
-            <ion-chip color="warning">Proximamente</ion-chip>
+            <ion-label>{{
+              getTranslation({ key: "intro.compatibility.ionicAngular" })
+            }}</ion-label>
+            <ion-chip color="warning">{{
+              getTranslation({ key: "intro.compatibility.comingSoon" })
+            }}</ion-chip>
           </ion-item>
 
           <ion-item>
-            <ion-label>Ionic/React</ion-label>
-            <ion-chip color="warning">Proximamente</ion-chip>
+            <ion-label>{{
+              getTranslation({ key: "intro.compatibility.ionicReact" })
+            }}</ion-label>
+            <ion-chip color="warning">{{
+              getTranslation({ key: "intro.compatibility.comingSoon" })
+            }}</ion-chip>
           </ion-item>
         </ion-col>
       </ion-row>
@@ -128,26 +161,29 @@
     <ion-col>
       <ion-row>
         <ion-col>
-          <h2>Contribuir</h2>
-          <p>
-            Este proyecto esta dirigido a toda la comunidad de Ionic Framework
-            te invito a participar y hacer de este proyecto algo mas grande.
-          </p>
+          <h2>{{ getTranslation({ key: "intro.contribute.title" }) }}</h2>
+          <p>{{ getTranslation({ key: "intro.contribute.description" }) }}</p>
         </ion-col>
       </ion-row>
 
       <ion-row>
         <ion-col>
           <ion-item>
-            <ion-label>Comparte</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.contribute.share" })
+            }}</ion-label>
           </ion-item>
 
           <ion-item>
-            <ion-label>Crea tus componentes</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.contribute.createComponents" })
+            }}</ion-label>
           </ion-item>
 
           <ion-item>
-            <ion-label>Envíame tus ideas</ion-label>
+            <ion-label>{{
+              getTranslation({ key: "intro.contribute.sendIdeas" })
+            }}</ion-label>
           </ion-item>
         </ion-col>
       </ion-row>
@@ -174,6 +210,11 @@ import {
 } from "@ionic/vue";
 import { Clipboard } from "@capacitor/clipboard";
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
 // vars
 const instalationOptionSelected = ref<"pnpm" | "npm" | "yarn">("pnpm");
 // end vars
@@ -199,5 +240,10 @@ async function showToast(message: string) {
     position: "bottom",
   });
   await toast.present();
+}
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
 }
 </script>

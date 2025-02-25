@@ -1,12 +1,15 @@
 <template>
-  <ComponentDocs :anatomy :props>
+  <ComponentDocs :props="props" :anatomy="anatomy">
+    <!-- Introduction -->
     <template #introduction>
       <ion-row>
         <ion-col>
           <p>
             <ion-text>
-              <b>CardCode</b> permite visualizar bloques de código con resaltado
-              de sintaxis y formato optimizado mediante Prettier.
+              <b>{{
+                getTranslation({ key: "cardCode.introduction.title" })
+              }}</b>
+              {{ getTranslation({ key: "cardCode.introduction.description" }) }}
             </ion-text>
           </p>
         </ion-col>
@@ -14,21 +17,22 @@
     </template>
 
     <template #examples>
-      <!-- example -->
       <section>
-        <!-- use -->
+        <!-- Usage -->
         <ion-row>
           <ion-col>
-            <h2>Uso</h2>
+            <h2>{{ getTranslation({ key: "cardCode.examples.usage" }) }}</h2>
           </ion-col>
         </ion-row>
 
-        <!-- basic -->
+        <!-- Default -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Predeterminado</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardCode.examples.default" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -72,28 +76,39 @@
           </ion-col>
         </ion-row>
 
-        <!-- border -->
+        <!-- Border -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Borde</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardCode.examples.border.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Define la visibilidad del borde del componente. El borde
-                    será visible únicamente cuando se especifique un color
-                    válido.
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.border.description",
+                      })
+                    }}
                   </ion-text>
                 </p>
-
                 <a
                   href="https://ionicframework.com/docs/theming/colors"
                   target="_blank"
                 >
-                  <p>Documentación de Ionic Framework.</p>
+                  <p>
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.border.documentation",
+                      })
+                    }}
+                  </p>
                 </a>
 
                 <CardCode language="html" color="primary" :border="true">
@@ -163,44 +178,53 @@
           </ion-col>
         </ion-row>
 
-        <!-- Codigo -->
+        <!-- Code -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Código</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardCode.examples.code.title" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Permite establecer el contenido del código a mostrar
-                    mediante un atributo. Esta es una de las dos formas
-                    disponibles para proporcionar código al componente.
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.code.description",
+                      })
+                    }}
                   </ion-text>
                 </p>
-
-                <!-- note -->
                 <CardAlert color="success" border :shadow="false">
                   <template #icon>
                     <ion-icon :icon="informationOutline"></ion-icon>
                   </template>
-                  <template #title>Nota</template>
+                  <template #title>
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.code.note.title",
+                      })
+                    }}
+                  </template>
                   <template #content>
                     <p>
-                      - Si se decide utilizar el slot, es necesario que el
-                      contenido sea escapado adecuadamente.
-                      <a
-                        href="https://developer.mozilla.org/en-US/docs/Glossary/Escape_character"
-                        target="_blank"
-                        >Más información</a
-                      >
+                      -
+                      {{
+                        getTranslation({
+                          key: "cardCode.examples.code.note.content[0]",
+                        })
+                      }}
                     </p>
-
                     <p>
-                      - Si se decide utilizar el slot sin definir un lenguaje
-                      específico, el contenido debe ser incluido dentro de una
-                      etiqueta code.
+                      -
+                      {{
+                        getTranslation({
+                          key: "cardCode.examples.code.note.content[1]",
+                        })
+                      }}
                     </p>
                   </template>
                 </CardAlert>
@@ -250,21 +274,26 @@
           </ion-col>
         </ion-row>
 
-        <!-- shadow -->
+        <!-- Shadow -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Sombra</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "cardCode.examples.shadow.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <p>
                   <ion-text>
-                    Controla la visualización del efecto de elevación mediante
-                    una sombra alrededor del componente. Este elemento visual
-                    ayuda a establecer la jerarquía y profundidad en la
-                    interfaz.
+                    {{
+                      getTranslation({
+                        key: "cardCode.examples.shadow.description",
+                      })
+                    }}
                   </ion-text>
                 </p>
 
@@ -336,75 +365,89 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
+// Eliminamos el uso de t desde useI18n ya que ahora usamos getTranslation
+// import { useI18n } from "vue-i18n";
 
 // components
 import { CardCode, CardAlert } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
+import { computed } from "vue";
 // end components
 
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
+
 // vars
-const props = [
+// const { t } = useI18n();
+
+// life
+const props = computed(() => [
   {
-    name: "Border",
-    description:
-      "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
-    attribute: "border",
-    type: "boolean",
-    default: "false",
+    name: getTranslation({ key: "cardCode.props.border.name" }),
+    description: getTranslation({ key: "cardCode.props.border.description" }),
+    attribute: getTranslation({ key: "cardCode.props.border.attribute" }),
+    type: getTranslation({ key: "cardCode.props.border.type" }),
+    default: getTranslation({ key: "cardCode.props.border.default" }),
   },
   {
-    name: "Code",
-    description:
-      "Permite establecer el contenido del código a mostrar mediante un atributo. Esta es una de las dos formas disponibles para proporcionar código al componente.",
-    attribute: "code",
-    type: "string",
-    default: "undefined",
+    name: getTranslation({ key: "cardCode.props.code.name" }),
+    description: getTranslation({ key: "cardCode.props.code.description" }),
+    attribute: getTranslation({ key: "cardCode.props.code.attribute" }),
+    type: getTranslation({ key: "cardCode.props.code.type" }),
+    default: getTranslation({ key: "cardCode.props.code.default" }),
   },
   {
-    name: "Color",
-    description: "Especifica el esquema de color del componente.",
-    attribute: "color",
-    type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
-    default: "undefined",
+    name: getTranslation({ key: "cardCode.props.color.name" }),
+    description: getTranslation({ key: "cardCode.props.color.description" }),
+    attribute: getTranslation({ key: "cardCode.props.color.attribute" }),
+    type: getTranslation({ key: "cardCode.props.color.type" }),
+    default: getTranslation({ key: "cardCode.props.color.default" }),
   },
   {
-    name: "Language",
-    description:
-      "Define el lenguaje de programación del código para aplicar el resaltado de sintaxis correspondiente. La especificación correcta del lenguaje garantiza una visualización óptima del código.",
-    attribute: "language",
-    type: '"html" ｜ "javascript" ｜ "typescript" ｜ "php" ｜ "vue" ｜ "default"',
-    default: "default",
+    name: getTranslation({ key: "cardCode.props.language.name" }),
+    description: getTranslation({ key: "cardCode.props.language.description" }),
+    attribute: getTranslation({ key: "cardCode.props.language.attribute" }),
+    type: getTranslation({ key: "cardCode.props.language.type" }),
+    default: getTranslation({ key: "cardCode.props.language.default" }),
   },
   {
-    name: "Prettier Format",
-    description:
-      "Habilita o deshabilita el formateador automático Prettier para el código ingresado. Cuando está activo, aplica las reglas de formato estándar para mejorar la legibilidad del código.",
-    attribute: "prettierFormat",
-    type: "boolean",
-    default: "false",
+    name: getTranslation({ key: "cardCode.props.prettierFormat.name" }),
+    description: getTranslation({
+      key: "cardCode.props.prettierFormat.description",
+    }),
+    attribute: getTranslation({
+      key: "cardCode.props.prettierFormat.attribute",
+    }),
+    type: getTranslation({ key: "cardCode.props.prettierFormat.type" }),
+    default: getTranslation({ key: "cardCode.props.prettierFormat.default" }),
   },
   {
-    name: "Shadow",
-    description:
-      "Controla la visualización del efecto de elevación mediante una sombra alrededor del componente. Este elemento visual ayuda a establecer la jerarquía y profundidad en la interfaz.",
-    attribute: "shadow",
-    type: "boolean",
-    default: "true",
+    name: getTranslation({ key: "cardCode.props.shadow.name" }),
+    description: getTranslation({ key: "cardCode.props.shadow.description" }),
+    attribute: getTranslation({ key: "cardCode.props.shadow.attribute" }),
+    type: getTranslation({ key: "cardCode.props.shadow.type" }),
+    default: getTranslation({ key: "cardCode.props.shadow.default" }),
   },
-];
-const anatomy = [
+]);
+
+const anatomy = computed(() => [
   {
-    attribute: "icono",
-    description:
-      "Indica el icono a mostrar en el header del componente.Si no se suministra, se usara el icono por defecto.",
-    name: "Icon",
+    name: getTranslation({ key: "cardCode.anatomy.icon.name" }),
+    description: getTranslation({ key: "cardCode.anatomy.icon.description" }),
+    attribute: getTranslation({ key: "cardCode.anatomy.icon.attribute" }),
   },
   {
-    attribute: "code",
-    description:
-      "Este campo mostrará el código que debe renderizar el componente. Si no se proporciona, el componente permanecerá vacío. Es necesario que el contenido esté escapado.",
-    name: "Código",
+    name: getTranslation({ key: "cardCode.anatomy.code.name" }),
+    description: getTranslation({ key: "cardCode.anatomy.code.description" }),
+    attribute: getTranslation({ key: "cardCode.anatomy.code.attribute" }),
   },
-];
-// end vars
+]);
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
+}
+// end life
 </script>

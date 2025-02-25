@@ -5,7 +5,12 @@
         <ion-col>
           <p>
             <ion-text>
-              <b>Button expand</b> agrega la funcionalidad a un ion-button para
+              <b>{{
+                getTranslation({ key: "buttonExpand.introduction.title" })
+              }}</b>
+              {{
+                getTranslation({ key: "buttonExpand.introduction.description" })
+              }}
               expandirse
             </ion-text>
           </p>
@@ -19,7 +24,9 @@
         <!-- use -->
         <ion-row>
           <ion-col>
-            <h2>Uso</h2>
+            <h2>
+              {{ getTranslation({ key: "buttonExpand.examples.usage" }) }}
+            </h2>
           </ion-col>
         </ion-row>
 
@@ -28,7 +35,9 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Predeterminado</ion-card-title>
+                <ion-card-title>
+                  {{ getTranslation({ key: "buttonExpand.examples.default" }) }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
@@ -79,22 +88,35 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Color</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "buttonExpand.examples.color.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Especifica el esquema de color del componente.
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.color.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
-
                   <a
                     href="https://ionicframework.com/docs/theming/colors"
                     target="_blank"
                   >
-                    <p>Documentación de Ionic Framework.</p>
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.color.documentation",
+                        })
+                      }}
+                    </p>
                   </a>
                 </section>
 
@@ -186,19 +208,22 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Modo</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "buttonExpand.examples.mode.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define el modo de diseño visual del componente. Por
-                      defecto, se adapta automáticamente según la plataforma del
-                      dispositivo (Material Design para Android o Cupertino para
-                      iOS). Esta propiedad permite sobrescribir el
-                      comportamiento predeterminado y forzar un estilo
-                      específico.
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.mode.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -273,17 +298,24 @@
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Deshabilitar</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({
+                      key: "buttonExpand.examples.disabled.title",
+                    })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Controla el estado de activación del botón. Cuando está
-                      habilitada, el botón se renderiza en estado inactivo,
-                      impidiendo la interacción del usuario y aplicando los
-                      estilos visuales correspondientes.
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.disabled.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -327,23 +359,27 @@
           </ion-col>
         </ion-row>
 
-        <!-- Relleno -->
+        <!-- fill -->
         <ion-row>
           <ion-col>
             <ion-card class="no-shadow">
               <ion-card-header>
-                <ion-card-title>Relleno</ion-card-title>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "buttonExpand.examples.fill.title" })
+                  }}
+                </ion-card-title>
               </ion-card-header>
 
               <ion-card-content>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
-                      Define el estilo visual del botón mediante tres variantes
-                      disponibles: 'solid' (relleno sólido), 'clear'
-                      (transparente) y 'outline' (contorno). Cada variante se
-                      adapta a diferentes contextos de interfaz y niveles de
-                      énfasis visual.
+                      {{
+                        getTranslation({
+                          key: "buttonExpand.examples.fill.description",
+                        })
+                      }}
                     </ion-text>
                   </p>
                 </section>
@@ -437,7 +473,7 @@
 
 <script setup lang="ts">
 import { logoVue, refreshOutline } from "ionicons/icons";
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import {
   IonRow,
   IonCol,
@@ -448,12 +484,13 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
-
-// components
 import { LoadButton, CardCode } from "ionic-extra-components";
-// import CardCode from "./PruebaComponent.vue";
 import ComponentDocs from "./ComponentDocs.vue";
-// end components
+
+// controllers
+import TranslationComponent from "@/controllers/translationController";
+const translationComponent = new TranslationComponent();
+// end controllers
 
 // vars
 const statusButtonBasic = ref(false);
@@ -473,94 +510,105 @@ const statusButtonFill = reactive({
   example3: false,
 });
 
-const props = [
+// computed props
+const props = computed(() => [
   {
-    name: "Color",
-    description: "Especifica el esquema de color del componente.",
+    name: getTranslation({ key: "buttonExpand.props.color.name" }),
+    description: getTranslation({
+      key: "buttonExpand.props.color.description",
+    }),
     attribute: "color",
     type: '"danger" ｜ "dark" ｜ "light" ｜ "medium" ｜ "primary" ｜ "secondary" ｜ "success" ｜ "tertiary" ｜ "warning" ｜ string ｜ undefined',
     default: "primary",
   },
   {
-    name: "Disabled",
-    description:
-      "Controla el estado de activación del botón. Cuando está habilitada, el botón se renderiza en estado inactivo, impidiendo la interacción del usuario y aplicando los estilos visuales correspondientes.",
+    name: getTranslation({ key: "buttonExpand.props.disabled.name" }),
+    description: getTranslation({
+      key: "buttonExpand.props.disabled.description",
+    }),
     attribute: "disabled",
     type: "boolean",
     default: "false",
   },
   {
-    name: "Modo",
-    description:
-      "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
+    name: getTranslation({ key: "buttonExpand.props.mode.name" }),
+    description: getTranslation({ key: "buttonExpand.props.mode.description" }),
     attribute: "mode",
     type: '"ios" ｜ "md"',
     default: "md",
   },
   {
-    name: "Relleno",
-    description:
-      "Define el estilo visual del botón mediante tres variantes disponibles: 'solid' (relleno sólido), 'clear' (transparente) y 'outline' (contorno). Cada variante se adapta a diferentes contextos de interfaz y niveles de énfasis visual.",
+    name: getTranslation({ key: "buttonExpand.props.fill.name" }),
+    description: getTranslation({ key: "buttonExpand.props.fill.description" }),
     attribute: "fill",
     type: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
     default: "solid",
   },
-];
-const anatomy = [
+]);
+
+const anatomy = computed(() => [
   {
     attribute: "icon-start",
-    description: "Permite añadir un ícono al comienzo del botón.",
-    name: "Icono al inicio",
+    description: getTranslation({
+      key: "buttonExpand.anatomy.iconStart.description",
+    }),
+    name: getTranslation({ key: "buttonExpand.anatomy.iconStart.name" }),
   },
   {
     attribute: "icon-end",
-    description: "Permite añadir un ícono al final del botón.",
-    name: "Icono al final",
+    description: getTranslation({
+      key: "buttonExpand.anatomy.iconEnd.description",
+    }),
+    name: getTranslation({ key: "buttonExpand.anatomy.iconEnd.name" }),
   },
   {
     attribute: "message",
-    description:
-      "Este es el mensaje que se mostrará al hacer clic en el botón.",
-    name: "Mensaje",
+    description: getTranslation({
+      key: "buttonExpand.anatomy.message.description",
+    }),
+    name: getTranslation({ key: "buttonExpand.anatomy.message.name" }),
   },
-];
-// end vars
+]);
 
 // functions
 function toggleButton(params: { name: string }) {
   const { name } = params;
-
-  if (name == "basic") statusButtonBasic.value = !statusButtonBasic.value;
+  if (name === "basic") statusButtonBasic.value = !statusButtonBasic.value;
 }
 
 function toggleButtonColor(params: { name: string }) {
   const { name } = params;
-  if (name == "example1")
+  if (name === "example1")
     statusButtonColor.example1 = !statusButtonColor.example1;
-  if (name == "example2")
+  if (name === "example2")
     statusButtonColor.example2 = !statusButtonColor.example2;
-  if (name == "example3")
+  if (name === "example3")
     statusButtonColor.example3 = !statusButtonColor.example3;
 }
 
 function toggleButtonMode(params: { name: string }) {
   const { name } = params;
-  if (name == "example1")
+  if (name === "example1")
     statusButtonMode.example1 = !statusButtonMode.example1;
-  if (name == "example2")
+  if (name === "example2")
     statusButtonMode.example2 = !statusButtonMode.example2;
-  if (name == "example3")
+  if (name === "example3")
     statusButtonMode.example3 = !statusButtonMode.example3;
 }
 
 function toggleButtonFill(params: { name: string }) {
   const { name } = params;
-  if (name == "example1")
+  if (name === "example1")
     statusButtonFill.example1 = !statusButtonFill.example1;
-  if (name == "example2")
+  if (name === "example2")
     statusButtonFill.example2 = !statusButtonFill.example2;
-  if (name == "example3")
+  if (name === "example3")
     statusButtonFill.example3 = !statusButtonFill.example3;
+}
+
+function getTranslation(params: { key: string }) {
+  const { key } = params;
+  return translationComponent.getTranslation({ key });
 }
 </script>
 
