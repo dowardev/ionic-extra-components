@@ -52,13 +52,27 @@ import { useSlots } from "vue";
 import { copyOutline, codeOutline } from "ionicons/icons";
 import hljs from "highlight.js/lib/core";
 import xml from "highlight.js/lib/languages/xml";
+import javascript from "highlight.js/lib/languages/javascript";
+import typescript from "highlight.js/lib/languages/typescript";
+import json from "highlight.js/lib/languages/json";
+import php from "highlight.js/lib/languages/php";
 import "highlight.js/styles/github.css";
+
+// Register languages with highlight.js
 hljs.registerLanguage("vue", xml);
-import prettier from "prettier";
+hljs.registerLanguage("html", xml);
+hljs.registerLanguage("javascript", javascript);
+hljs.registerLanguage("typescript", typescript);
+hljs.registerLanguage("json", json);
+hljs.registerLanguage("php", php);
+
+// prettier plugins
+import prettier from "prettier/standalone";
 import prettierPluginHtml from "prettier/plugins/html";
 import prettierPluginTypescript from "prettier/plugins/typescript";
-import * as prettierPluginPhp from "@prettier/plugin-php/standalone";
-import prettierJavascript from "prettier/parser-babel";
+import prettierPluginBabel from "prettier/plugins/babel";
+import prettierPluginEstree from "prettier/plugins/estree";
+import prettierPluginPhp from "@prettier/plugin-php/standalone";
 
 // interface
 type SupportedLanguages =
@@ -67,6 +81,7 @@ type SupportedLanguages =
   | "typescript"
   | "php"
   | "vue"
+  | "json"
   | "default";
 type SupportedColors =
   | "primary"
@@ -157,47 +172,56 @@ watch(
     let code = typeof newCode === "string" ? newCode : "";
 
     if (props.language !== "default" && props.prettierFormat) {
-      const plugins = [];
-      if (props.language === "php") {
-        plugins.push(prettierPluginPhp);
-      }
-      if (props.language === "javascript") {
-        plugins.push(prettierJavascript);
-      }
-      if (props.language === "typescript") {
-        plugins.push(prettierPluginTypescript);
-      }
-      if (props.language === "vue") {
-        plugins.push(prettierPluginHtml);
-        plugins.push(prettierPluginTypescript);
-      }
+      try {
+        const plugins = [];
 
-      code = await prettier.format(code, {
-        parser: props.language,
-        plugins,
-        arrowParens: "always",
-        bracketSameLine: false,
-        objectWrap: "preserve",
-        bracketSpacing: true,
-        semi: true,
-        experimentalOperatorPosition: "end",
-        experimentalTernaries: false,
-        singleQuote: false,
-        jsxSingleQuote: false,
-        quoteProps: "as-needed",
-        trailingComma: "all",
-        singleAttributePerLine: false,
-        htmlWhitespaceSensitivity: "css",
-        vueIndentScriptAndStyle: false,
-        proseWrap: "preserve",
-        insertPragma: false,
-        printWidth: 80,
-        requirePragma: false,
-        tabWidth: 2,
-        useTabs: false,
-        embeddedLanguageFormatting: "off",
-      });
+        if (props.language === "php") {
+          plugins.push(prettierPluginPhp);
+        }
+
+        if (props.language === "javascript" || props.language === "json") {
+          plugins.push(prettierPluginBabel);
+          plugins.push(prettierPluginEstree);
+        }
+
+        if (props.language === "typescript") {
+          plugins.push(prettierPluginTypescript);
+          plugins.push(prettierPluginEstree);
+        }
+
+        if (props.language === "vue" || props.language === "html") {
+          plugins.push(prettierPluginHtml);
+          plugins.push(prettierPluginTypescript);
+          plugins.push(prettierPluginEstree);
+        }
+
+        code = await prettier.format(code, {
+          parser: props.language === "json" ? "json" : props.language,
+          plugins,
+          arrowParens: "always",
+          bracketSameLine: false,
+          bracketSpacing: true,
+          semi: true,
+          singleQuote: false,
+          jsxSingleQuote: false,
+          quoteProps: "as-needed",
+          trailingComma: "all",
+          singleAttributePerLine: false,
+          htmlWhitespaceSensitivity: "css",
+          vueIndentScriptAndStyle: false,
+          proseWrap: "preserve",
+          insertPragma: false,
+          printWidth: 80,
+          requirePragma: false,
+          tabWidth: 2,
+          useTabs: false,
+          embeddedLanguageFormatting: "off",
+        });
+      } catch (error) {
+        console.error("Prettier formatting error:", error);
+      }
     }
+
     formattedCode.value = code;
 
     if (codeBlock.value) {

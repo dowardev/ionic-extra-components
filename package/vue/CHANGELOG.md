@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 - 2025-02-27
+
+### Added
+
+- Added support for json
+
 ## 0.10.5 - 2025-02-22
 
 ### Fixed

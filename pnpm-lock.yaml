@@ -39,8 +39,8 @@ importers:
         specifier: ^11.11.1
         version: 11.11.1
       ionic-extra-components:
-        specifier: ^0.10.5
-        version: 0.10.5(@ionic/vue@8.4.3)(ionicons@7.4.0)(vue@3.5.13(typescript@5.7.3))
+        specifier: ^0.11.0
+        version: 0.11.0(@ionic/vue@8.4.3)(ionicons@7.4.0)(vue@3.5.13(typescript@5.7.3))
       ionicons:
         specifier: ^7.4.0
         version: 7.4.0
@@ -2707,8 +2707,8 @@ packages:
     resolution: {integrity: sha512-zg3dNIZrnjWzP9unNDbVBEJvjuc3QuVe16xz46Rt+IZXqGYpwiuA/MURblaL4X+HY7FOD2zbI8Lx3uVbOLDfqw==}
     engines: {node: '>=18'}
 
-  ionic-extra-components@0.10.5:
-    resolution: {integrity: sha512-T8W3G3DfVaPBoPFcYbFwMFCMGTrPRNCz0wj3gpG3Tky0NU6k083JYlKwjuRD6yyrB0zQ1Gg/1FQrmzsBPNB64Q==}
+  ionic-extra-components@0.11.0:
+    resolution: {integrity: sha512-208glhg1H99qbT71Uj4coB7HI5pdzbtq+QgnofMhBRNxt3MhW5QENSOK4Lz5w66uHLZtb5Qi5F1KBae3MAk8/g==}
     peerDependencies:
       '@ionic/vue': ^8.4.3
       ionicons: ^7.0.0
@@ -7162,7 +7162,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  ionic-extra-components@0.10.5(@ionic/vue@8.4.3)(ionicons@7.4.0)(vue@3.5.13(typescript@5.7.3)):
+  ionic-extra-components@0.11.0(@ionic/vue@8.4.3)(ionicons@7.4.0)(vue@3.5.13(typescript@5.7.3)):
     dependencies:
       '@ionic/vue': 8.4.3
       '@prettier/plugin-php': 0.22.4(prettier@3.5.2)
