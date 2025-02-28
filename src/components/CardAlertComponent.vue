@@ -38,17 +38,19 @@
               </ion-card-header>
 
               <ion-card-content>
-                <CardAlert
-                  :icon="closeOutline"
-                  title="Hola"
-                  sub-title="Mundo"
-                  content="
+                <CardAlert>
+                  <template #icon>
+                    <ion-icon :icon="closeOutline"></ion-icon>
+                  </template>
+
+                  <template #title>Hola </template>
+                  <template #sub-title>Mundo</template>
+                  <template #content>
                     Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                     Aliquid quod autem, consequatur inventore quidem minus non
                     culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
                     consectetur illo reiciendis incidunt totam.
-                  "
-                >
+                  </template>
                 </CardAlert>
 
                 <!-- code -->

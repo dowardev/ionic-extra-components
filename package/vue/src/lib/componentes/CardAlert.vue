@@ -52,7 +52,8 @@
           <div>
             <slot v-if="$slots.content" name="content"></slot>
             <p v-else-if="props.content">
-              <ion-text>{{ props.content }}</ion-text>
+              <!-- eslint-disable-next-line vue/no-v-html, vue/no-v-text-v-html-on-component -->
+              <ion-text v-html="props.content"></ion-text>
             </p>
           </div>
         </ion-card-content>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.3 - 2025-02-28
+
+### Added
+
+- Added ability to render html code in CardAlert content
+
 ## 0.12.2 - 2025-02-28
 
 ### Fixed
