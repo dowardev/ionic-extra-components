@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 - 2025-02-28
+
+- Added title, subtitle, icon and content props to CardAlert
+
 ## 0.12.0 - 2025-02-28
 
 - Added support for css in CardCode

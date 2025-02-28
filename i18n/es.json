@@ -138,12 +138,28 @@
         "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
         "default": "primary"
       },
+      "content": {
+        "name": "Contenido",
+        "description": "Permite establecer el contenido principal que se visualizará dentro del componente de alerta."
+      },
+      "icon": {
+        "name": "Icono",
+        "description": "Especifica el identificador del icono que se mostrará en la alerta, siguiendo la nomenclatura estándar de Ionic."
+      },
       "mode": {
         "name": "Modo",
         "description": "Define el modo de diseño visual del componente. Por defecto, se adapta automáticamente según la plataforma del dispositivo (Material Design para Android o Cupertino para iOS). Esta propiedad permite sobrescribir el comportamiento predeterminado y forzar un estilo específico.",
         "attribute": "mode",
         "type": "\"ios\" ｜ \"md\"",
         "default": "md"
+      },
+      "title": {
+        "name": "Título",
+        "description": "Define el texto principal que se mostrará como encabezado de la alerta, otorgando contexto al mensaje."
+      },
+      "subtitle": {
+        "name": "Subtítulo",
+        "description": "Establece un texto secundario que complementa al título, permitiendo brindar información adicional."
       }
     },
     "anatomy": {

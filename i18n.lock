@@ -82,11 +82,19 @@ checksums:
     cardAlert/props/color/attribute: 643aaea98e6f4a58ddc44b729f768241
     cardAlert/props/color/type: 202deeff6cb7da764dbea44a78d1a1d3
     cardAlert/props/color/default: b93124a9453d1748fa594072d77ab38f
+    cardAlert/props/content/name: dc23a5b58d84aaf302cf3946aea5dec5
+    cardAlert/props/content/description: 8dc83418d95adaf8af99dabb04a3aa45
+    cardAlert/props/icon/name: e40efeba0416c1348864b068b161751b
+    cardAlert/props/icon/description: 42245fb0d0f2a1d24b60c83a8783c85b
     cardAlert/props/mode/name: b82d5a933e4762da3552eedaf0a25a93
     cardAlert/props/mode/description: 347e64ee59c85646aca804018a9f35b5
     cardAlert/props/mode/attribute: aa430c3381cceb783692fe698a6e5c8a
     cardAlert/props/mode/type: d719a4b67e048a9c9b2d8622d977db16
     cardAlert/props/mode/default: c1e3c2e90be74e091eb7332373a0c659
+    cardAlert/props/title/name: 5aed8d1bd2202f9ba01edbb26e3d2dba
+    cardAlert/props/title/description: 65af0d63d3505a16c81384a83799dcb8
+    cardAlert/props/subtitle/name: b6076162fc5e25492bf9fb03899bcb16
+    cardAlert/props/subtitle/description: 4bd145d5a7b0ffb1472c6dfe4d72ff6d
     cardAlert/anatomy/icon/attribute: dcc46bb63841871c0f3f1c652d3db02c
     cardAlert/anatomy/icon/description: 0f7dfa26f3137694d9015ecb0e40f533
     cardAlert/anatomy/icon/name: e40efeba0416c1348864b068b161751b

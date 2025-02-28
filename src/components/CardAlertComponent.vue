@@ -38,19 +38,17 @@
               </ion-card-header>
 
               <ion-card-content>
-                <CardAlert>
-                  <template #icon>
-                    <ion-icon :icon="closeOutline"></ion-icon>
-                  </template>
-
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
+                <CardAlert
+                  :icon="closeOutline"
+                  title="Hola"
+                  sub-title="Mundo"
+                  content="
                     Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                     Aliquid quod autem, consequatur inventore quidem minus non
                     culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
                     consectetur illo reiciendis incidunt totam.
-                  </template>
+                  "
+                >
                 </CardAlert>
 
                 <!-- code -->
@@ -507,7 +505,8 @@ import {
 // Eliminamos el uso de useI18n ya que se usará getTranslation
 
 // components
-import { CardAlert, CardCode } from "ionic-extra-components";
+import { CardCode } from "ionic-extra-components";
+import CardAlert from "./PruebaComponent.vue";
 import ComponentDocs from "./ComponentDocs.vue";
 import { computed } from "vue";
 // end components
@@ -538,11 +537,41 @@ const props = computed(() => [
     default: "primary",
   },
   {
+    name: getTranslation({ key: "cardAlert.props.content.name" }),
+    description: getTranslation({ key: "cardAlert.props.content.description" }),
+    attribute: "content",
+    type: "string",
+    default: "",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.icon.name" }),
+    description: getTranslation({ key: "cardAlert.props.icon.description" }),
+    attribute: "icon",
+    type: "string",
+    default: "",
+  },
+  {
     name: getTranslation({ key: "cardAlert.props.mode.name" }),
     description: getTranslation({ key: "cardAlert.props.mode.description" }),
     attribute: "mode",
     type: '"ios" ｜ "md"',
     default: "md",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.title.name" }),
+    description: getTranslation({ key: "cardAlert.props.title.description" }),
+    attribute: "title",
+    type: "string",
+    default: "",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.subtitle.name" }),
+    description: getTranslation({
+      key: "cardAlert.props.subtitle.description",
+    }),
+    attribute: "subtitle", // Note: Fixed attribute name from "title" to "subtitle"
+    type: "string",
+    default: "",
   },
 ]);
 

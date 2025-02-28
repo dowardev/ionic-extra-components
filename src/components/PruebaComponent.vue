@@ -1,291 +1,144 @@
 <template>
   <ion-card
-    :class="['custom-border', { 'no-shadow': props.shadow == false }]"
-    :style="{ '--hex-border': borderColor }"
-    class="ion-padding"
+    :style="{ border: '1px solid ' + borderCardColor }"
+    :color="props.background ? props.color : ''"
   >
-    <ion-row>
-      <ion-col size="11">
-        <ion-row>
-          <ion-col size="1" style="display: flex">
-            <div style="font-size: 22px">
-              <div v-if="$slots.icon">
-                <slot name="icon"></slot>
-              </div>
-
-              <div v-else>
-                <ion-icon :color="hexColor" :icon="codeOutline"></ion-icon>
-              </div>
+    <ion-row class="ion-padding-start">
+      <ion-col>
+        <div style="display: flex">
+          <div style="display: flex; align-items: center">
+            <div
+              v-if="$slots.icon || props.icon"
+              style="
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                width: 52px;
+                height: 50px;
+                align-items: center;
+              "
+              :style="{
+                'background-color': !props.background ? colorF : 'white',
+                border: !props.background ? '1px solid' + colorF : '',
+                color: props.background ? colorF : 'white',
+              }"
+              class="ion-padding"
+            >
+              <slot v-if="$slots.icon" name="icon"></slot>
+              <ion-icon v-else-if="props.icon" :icon="props.icon"></ion-icon>
             </div>
-          </ion-col>
+          </div>
 
-          <ion-col size="11">
-            <ion-card-title>
-              <div v-if="language == 'default'">Desconocido</div>
+          <div>
+            <ion-card-header>
+              <ion-card-title>
+                <slot v-if="$slots.title" name="title"></slot>
+                <span v-else-if="props.title">{{ props.title }}</span>
+              </ion-card-title>
 
-              <div v-else>
-                {{ language.charAt(0).toUpperCase() + language.slice(1) }}
-              </div>
-            </ion-card-title>
-          </ion-col>
-        </ion-row>
-      </ion-col>
-
-      <ion-col size="1" class="ion-align-items-center" style="display: flex">
-        <ion-button size="small" fill="clear" @click="copyContent()">
-          <ion-icon slot="icon-only" :icon="copyOutline"></ion-icon>
-        </ion-button>
+              <ion-card-subtitle v-if="$slots['sub-title'] || props.subTitle">
+                <slot v-if="$slots['sub-title']" name="sub-title"></slot>
+                <span v-else-if="props.subTitle">{{ props.subTitle }}</span>
+              </ion-card-subtitle>
+            </ion-card-header>
+          </div>
+        </div>
       </ion-col>
     </ion-row>
 
-    <ion-row>
-      <ion-col size="12">
-        <pre><code ref="codeBlock" :class="languageClass">{{ formattedCode }}</code></pre>
+    <ion-row v-if="$slots.content || props.content">
+      <ion-col size="11">
+        <ion-card-content>
+          <div>
+            <slot v-if="$slots.content" name="content"></slot>
+            <p v-else-if="props.content">
+              <ion-text>{{ props.content }}</ion-text>
+            </p>
+          </div>
+        </ion-card-content>
       </ion-col>
     </ion-row>
   </ion-card>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, nextTick, VNode } from "vue";
-import { useSlots } from "vue";
-import { copyOutline, codeOutline } from "ionicons/icons";
-import hljs from "highlight.js/lib/core";
-import xml from "highlight.js/lib/languages/xml";
-import javascript from "highlight.js/lib/languages/javascript";
-import typescript from "highlight.js/lib/languages/typescript";
-import json from "highlight.js/lib/languages/json";
-import php from "highlight.js/lib/languages/php";
-import css from "highlight.js/lib/languages/css";
-import "highlight.js/styles/github.css";
+import { onMounted, ref, watch } from "vue";
+import {
+  IonCard,
+  IonCardContent,
+  IonCardTitle,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCol,
+  IonRow,
+  IonIcon,
+  IonText,
+} from "@ionic/vue";
 
-// Register languages with highlight.js
-hljs.registerLanguage("vue", xml);
-hljs.registerLanguage("html", xml);
-hljs.registerLanguage("javascript", javascript);
-hljs.registerLanguage("typescript", typescript);
-hljs.registerLanguage("json", json);
-hljs.registerLanguage("php", php);
-hljs.registerLanguage("css", css);
-
-// prettier plugins
-import prettier from "prettier/standalone";
-import prettierPluginHtml from "prettier/plugins/html";
-import prettierPluginTypescript from "prettier/plugins/typescript";
-import prettierPluginBabel from "prettier/plugins/babel";
-import prettierPluginEstree from "prettier/plugins/estree";
-import prettierPluginPhp from "@prettier/plugin-php/standalone";
-import prettierPluginPostcss from "prettier/plugins/postcss";
-
-// interface
-type SupportedLanguages =
-  | "html"
-  | "javascript"
-  | "typescript"
-  | "php"
-  | "vue"
-  | "json"
-  | "css"
-  | "default";
-type SupportedColors =
-  | "primary"
-  | "secondary"
-  | "tertiary"
-  | "success"
-  | "warning"
-  | "danger"
-  | "light"
-  | "medium"
-  | "dark"
-  | string;
-
-// components props
-const props = withDefaults(
-  defineProps<{
-    color?: SupportedColors;
-    border?: boolean;
-    language?: SupportedLanguages;
-    shadow?: boolean;
-    prettierFormat?: boolean;
-    code?: string;
-  }>(),
-  {
-    language: "default",
-    color: "",
-    border: false,
-    shadow: true,
-    prettier: false,
-    code: "",
+const props = defineProps({
+  color: {
+    type: String,
+    default: "primary",
   },
-);
-// end components props
+  border: {
+    type: Boolean,
+    default: false,
+  },
+  background: {
+    type: Boolean,
+    default: false,
+  },
+  icon: {
+    type: String,
+    default: "",
+  },
+  title: {
+    type: String,
+    default: "",
+  },
+  subTitle: {
+    type: String,
+    default: "",
+  },
+  content: {
+    type: String,
+    default: "",
+  },
+});
 
 // vars
-const codeBlock = ref<HTMLElement | null>(null);
-const hexColor = ref("#1B1F2326");
-const borderColor = computed(() =>
-  props.border ? hexColor.value : "transparent",
-);
-const slots = useSlots() as { code?: () => VNode[] };
-const formattedCode = ref("");
+const colorF = ref("");
+const colorShade = ref("");
+const borderCardColor = ref("transparent");
 // end vars
 
 // life
-const languageClass = computed(() =>
-  props.language !== "default" ? `language-${props.language}` : "",
-);
-
-const rawCode = computed(() => {
-  if (props.code) {
-    return props.code;
-  }
-  const slot = slots.code;
-  if (!slot) return "";
-
-  let text = "";
-  const nodes = slot();
-  nodes.forEach((node) => {
-    if (typeof node.children === "string") {
-      text += node.children;
-    } else if (Array.isArray(node.children)) {
-      node.children.forEach((child) => {
-        if (typeof child === "string") {
-          text += child;
-        }
-      });
-    }
-  });
-  return text;
+onMounted(() => {
+  updateColors(props.color, props.border);
 });
 
 watch(
-  () => props.color,
+  () => props,
   (newValue) => {
-    if (props.color)
-      hexColor.value = getComputedStyle(document.documentElement)
-        .getPropertyValue(`--ion-color-${newValue}`)
-        .trim();
-    else hexColor.value = "#1B1F2326";
+    updateColors(newValue.color, newValue.border);
   },
-  { immediate: true },
-);
-
-watch(
-  () => [rawCode.value, props.prettierFormat, props.language],
-  async ([newCode]) => {
-    let code = typeof newCode === "string" ? newCode : "";
-
-    if (props.language !== "default" && props.prettierFormat) {
-      try {
-        const plugins = [];
-
-        if (props.language === "php") {
-          plugins.push(prettierPluginPhp);
-        }
-
-        if (props.language === "javascript" || props.language === "json") {
-          plugins.push(prettierPluginBabel);
-          plugins.push(prettierPluginEstree);
-        }
-
-        if (props.language === "typescript") {
-          plugins.push(prettierPluginTypescript);
-          plugins.push(prettierPluginEstree);
-        }
-
-        if (props.language === "vue" || props.language === "html") {
-          plugins.push(prettierPluginHtml);
-          plugins.push(prettierPluginTypescript);
-          plugins.push(prettierPluginEstree);
-        }
-
-        if (props.language === "css") {
-          plugins.push(prettierPluginPostcss);
-        }
-
-        code = await prettier.format(code, {
-          parser: props.language === "json" ? "json" : props.language,
-          plugins,
-          arrowParens: "always",
-          bracketSameLine: false,
-          bracketSpacing: true,
-          semi: true,
-          singleQuote: false,
-          jsxSingleQuote: false,
-          quoteProps: "as-needed",
-          trailingComma: "all",
-          singleAttributePerLine: false,
-          htmlWhitespaceSensitivity: "css",
-          vueIndentScriptAndStyle: false,
-          proseWrap: "preserve",
-          insertPragma: false,
-          printWidth: 80,
-          requirePragma: false,
-          tabWidth: 2,
-          useTabs: false,
-          embeddedLanguageFormatting: "off",
-        });
-      } catch (error) {
-        console.error("Prettier formatting error:", error);
-      }
-    }
-
-    formattedCode.value = code;
-
-    if (codeBlock.value) {
-      codeBlock.value.removeAttribute("data-highlighted");
-      await nextTick();
-      if (props.language !== "default") {
-        hljs.highlightElement(codeBlock.value);
-      }
-    }
-  },
-  { immediate: true },
+  { deep: true },
 );
 // end life
 
 // functions
-function copyContent() {
-  if (codeBlock.value) {
-    const content = codeBlock.value.textContent || "";
-    navigator.clipboard
-      .writeText(content)
-      .then(() => console.log("Content copied!"))
-      .catch((err) => console.error("Failed to copy content: ", err));
+function updateColors(colorName: string, useBorder: boolean) {
+  colorF.value = getComputedStyle(document.documentElement).getPropertyValue(
+    `--ion-color-${colorName}`,
+  );
+  colorShade.value = getComputedStyle(
+    document.documentElement,
+  ).getPropertyValue(`--ion-color-${colorName}-shade`);
+
+  if (useBorder) {
+    borderCardColor.value = colorShade.value;
+  } else {
+    borderCardColor.value = "transparent";
   }
 }
 </script>
-
-<style scoped>
-.no-shadow {
-  box-shadow: none !important;
-}
-
-pre {
-  box-shadow: none !important;
-  white-space: pre !important;
-  word-wrap: break-word !important;
-  background: transparent !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-code {
-  font-family: "Fira Code", monospace;
-  color: var(--ion-color-dark);
-  background: transparent !important;
-  display: block;
-  white-space: pre !important;
-  padding: 1em !important;
-}
-
-.shadow {
-  box-shadow:
-    rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
-}
-
-.custom-border {
-  border: 1px solid var(--hex-border);
-}
-</style>

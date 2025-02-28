@@ -138,12 +138,28 @@
         "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
         "default": "primary"
       },
+      "content": {
+        "name": "Content",
+        "description": "Allows setting the main content that will be displayed within the alert component."
+      },
+      "icon": {
+        "name": "Icon",
+        "description": "Specifies the identifier of the icon that will be displayed in the alert, following Ionic's standard nomenclature."
+      },
       "mode": {
         "name": "Mode",
         "description": "Defines the visual design mode of the component. By default, it automatically adapts to the device platform (Material Design for Android or Cupertino for iOS). This property allows overriding the default behavior and forcing a specific style.",
         "attribute": "mode",
         "type": "\"ios\" ｜ \"md\"",
         "default": "md"
+      },
+      "title": {
+        "name": "Title",
+        "description": "Defines the main text that will be displayed as the alert header, providing context to the message."
+      },
+      "subtitle": {
+        "name": "Subtitle",
+        "description": "Sets a secondary text that complements the title, allowing to provide additional information."
       }
     },
     "anatomy": {

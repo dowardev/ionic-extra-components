@@ -1,5 +1,11 @@
 # changelog
 
+## 0.6.2 - 2025-02-28
+
+### Added
+
+- Added title, subtitle, icon and content props to CardAlert
+
 ## 0.6.1 - 2025-02-24
 
 ### Added
