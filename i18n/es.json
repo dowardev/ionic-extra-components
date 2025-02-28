@@ -263,7 +263,7 @@
         "name": "Language",
         "description": "Define el lenguaje de programación del código para aplicar el resaltado de sintaxis correspondiente. La especificación correcta del lenguaje garantiza una visualización óptima del código.",
         "attribute": "language",
-        "type": "\"html\" ｜ \"javascript\" ｜ \"typescript\" ｜ \"php\" ｜ \"vue\" ｜ \"json\" ｜ \"default\"",
+        "type": "\"css\" ｜ \"default\" ｜ \"html\" ｜ \"javascript\" ｜ \"json\" ｜ \"php\" ｜ \"typescript\" ｜ \"vue\"",
         "default": "default"
       },
       "prettierFormat": {

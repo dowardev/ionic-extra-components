@@ -56,6 +56,7 @@ import javascript from "highlight.js/lib/languages/javascript";
 import typescript from "highlight.js/lib/languages/typescript";
 import json from "highlight.js/lib/languages/json";
 import php from "highlight.js/lib/languages/php";
+import css from "highlight.js/lib/languages/css";
 import "highlight.js/styles/github.css";
 
 // Register languages with highlight.js
@@ -65,6 +66,7 @@ hljs.registerLanguage("javascript", javascript);
 hljs.registerLanguage("typescript", typescript);
 hljs.registerLanguage("json", json);
 hljs.registerLanguage("php", php);
+hljs.registerLanguage("css", css);
 
 // prettier plugins
 import prettier from "prettier/standalone";
@@ -73,6 +75,7 @@ import prettierPluginTypescript from "prettier/plugins/typescript";
 import prettierPluginBabel from "prettier/plugins/babel";
 import prettierPluginEstree from "prettier/plugins/estree";
 import prettierPluginPhp from "@prettier/plugin-php/standalone";
+import prettierPluginPostcss from "prettier/plugins/postcss";
 
 // interface
 type SupportedLanguages =
@@ -82,6 +85,7 @@ type SupportedLanguages =
   | "php"
   | "vue"
   | "json"
+  | "css"
   | "default";
 type SupportedColors =
   | "primary"
@@ -193,6 +197,10 @@ watch(
           plugins.push(prettierPluginHtml);
           plugins.push(prettierPluginTypescript);
           plugins.push(prettierPluginEstree);
+        }
+
+        if (props.language === "css") {
+          plugins.push(prettierPluginPostcss);
         }
 
         code = await prettier.format(code, {

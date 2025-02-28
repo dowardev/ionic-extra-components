@@ -152,7 +152,7 @@ checksums:
     cardCode/props/language/name: 277fd1a41cc237a437cd1d5e4a80463b
     cardCode/props/language/description: 9b0e7c15a91e10e7869bedbce463ed47
     cardCode/props/language/attribute: f0106a9b4354555a31e54c05c9b1e1f6
-    cardCode/props/language/type: c96b40a4a4909b9ce4f8a4965fb46ba2
+    cardCode/props/language/type: 21012f4c47bf962bdafca486653e4094
     cardCode/props/language/default: 682c9e17a287c3e28a157562f467bb14
     cardCode/props/prettierFormat/name: 2f85196845fec451fdf11301a8ac34a5
     cardCode/props/prettierFormat/description: 7d3570100578285c13d9bebc71ded339

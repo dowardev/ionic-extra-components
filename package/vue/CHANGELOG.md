@@ -1,10 +1,14 @@
 # Changelog
 
+## 0.12.0 - 2025-02-28
+
+- Added support for css in CardCode
+
 ## 0.11.0 - 2025-02-27
 
 ### Added
 
-- Added support for json
+- Added support for json in CardCode
 
 ## 0.10.5 - 2025-02-22
 

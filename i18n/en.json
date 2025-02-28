@@ -263,7 +263,7 @@
         "name": "Language",
         "description": "Defines the programming language of the code to apply the corresponding syntax highlighting. Correct language specification ensures optimal code visualization.",
         "attribute": "language",
-        "type": "\"html\" ｜ \"javascript\" ｜ \"typescript\" ｜ \"php\" ｜ \"vue\" ｜ \"json\" ｜ \"default\"",
+        "type": "\"css\" ｜ \"default\" ｜ \"html\" ｜ \"javascript\" ｜ \"json\" ｜ \"php\" ｜ \"typescript\" ｜ \"vue\"",
         "default": "default"
       },
       "prettierFormat": {
