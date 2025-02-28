@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.2 - 2025-02-28
+
+### Fixed
+
+- Minor errors
+
 ## 0.12.1 - 2025-02-28
 
 - Added title, subtitle, icon and content props to CardAlert

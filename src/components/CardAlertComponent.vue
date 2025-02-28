@@ -505,8 +505,8 @@ import {
 // Eliminamos el uso de useI18n ya que se usará getTranslation
 
 // components
-import { CardCode } from "ionic-extra-components";
-import CardAlert from "./PruebaComponent.vue";
+import { CardAlert, CardCode } from "ionic-extra-components";
+// import CardAlert from "./PruebaComponent.vue";
 import ComponentDocs from "./ComponentDocs.vue";
 import { computed } from "vue";
 // end components

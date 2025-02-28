@@ -8,7 +8,7 @@
         <div style="display: flex">
           <div style="display: flex; align-items: center">
             <div
-              v-if="$slots.icon"
+              v-if="$slots.icon || props.icon"
               style="
                 border-radius: 50%;
                 display: flex;
@@ -24,18 +24,21 @@
               }"
               class="ion-padding"
             >
-              <slot name="icon"></slot>
+              <slot v-if="$slots.icon" name="icon"></slot>
+              <ion-icon v-else-if="props.icon" :icon="props.icon"></ion-icon>
             </div>
           </div>
 
           <div>
             <ion-card-header>
               <ion-card-title>
-                <slot name="title"></slot>
+                <slot v-if="$slots.title" name="title"></slot>
+                <span v-else-if="props.title">{{ props.title }}</span>
               </ion-card-title>
 
-              <ion-card-subtitle v-if="$slots['sub-title']">
-                <slot name="sub-title"></slot>
+              <ion-card-subtitle v-if="$slots['sub-title'] || props.subTitle">
+                <slot v-if="$slots['sub-title']" name="sub-title"></slot>
+                <span v-else-if="props.subTitle">{{ props.subTitle }}</span>
               </ion-card-subtitle>
             </ion-card-header>
           </div>
@@ -43,11 +46,14 @@
       </ion-col>
     </ion-row>
 
-    <ion-row v-if="$slots.content">
+    <ion-row v-if="$slots.content || props.content">
       <ion-col size="11">
         <ion-card-content>
           <div>
-            <slot name="content"></slot>
+            <slot v-if="$slots.content" name="content"></slot>
+            <p v-else-if="props.content">
+              <ion-text>{{ props.content }}</ion-text>
+            </p>
           </div>
         </ion-card-content>
       </ion-col>
@@ -63,6 +69,10 @@ import {
   IonCardTitle,
   IonCardHeader,
   IonCardSubtitle,
+  IonCol,
+  IonRow,
+  IonIcon,
+  IonText,
 } from "@ionic/vue";
 
 const props = defineProps({
@@ -77,6 +87,22 @@ const props = defineProps({
   background: {
     type: Boolean,
     default: false,
+  },
+  icon: {
+    type: String,
+    default: "",
+  },
+  title: {
+    type: String,
+    default: "",
+  },
+  subTitle: {
+    type: String,
+    default: "",
+  },
+  content: {
+    type: String,
+    default: "",
   },
 });
 
