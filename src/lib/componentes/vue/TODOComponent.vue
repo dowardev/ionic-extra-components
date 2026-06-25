@@ -58,10 +58,7 @@
           button
           @mouseover="elementSelected = elementIndex"
           @mouseleave="elementSelected = -1"
-          @click="
-            element.checked = !element.checked;
-            emit('change', [elements]);
-          "
+          @click="element.checked = !element.checked"
         >
           <ion-checkbox
             slot="start"
@@ -132,7 +129,14 @@
 <script setup lang="ts">
 import { isPlatform, IonCheckbox } from "@ionic/vue";
 import { closeOutline, createOutline, saveOutline } from "ionicons/icons";
-import { ref, watch, defineEmits } from "vue";
+import { watch } from "vue";
+import { useElementList } from "../../composables/useElementList";
+
+interface TodoItem {
+  checked: boolean;
+  value: string;
+  originalIndex: number;
+}
 
 // component props
 const props = withDefaults(
@@ -156,7 +160,6 @@ const props = withDefaults(
         | "tertiary"
         | "success"
         | "warning"
-        | "danger"
         | "light"
         | "medium"
         | "dark";
@@ -182,71 +185,64 @@ const props = withDefaults(
   },
 );
 const emit = defineEmits(["change"]);
-defineExpose({ getElements });
 // end component props
 
-// vars
-const elements = ref<
-  { checked: boolean; value: string; originalIndex: number }[]
->(
-  props.elements?.map((element, index) => ({
-    ...element,
-    originalIndex: index,
-  })) || [],
-);
-const inputValue = ref<string>("");
-const elementSelected = ref<number>(-1);
-const elementEditIndex = ref<number>(-1);
-const elementEditValue = ref<string>("");
-// end vars
+let nextOriginalIndex = 0;
 
-// life
+const mappedElements = props.elements?.map((el, i) => {
+  const item: TodoItem = { ...el, originalIndex: i };
+  return item;
+});
+nextOriginalIndex = mappedElements && mappedElements.length > 0
+  ? Math.max(...mappedElements.map((e) => e.originalIndex)) + 1
+  : 0;
+
+const {
+  elements,
+  inputValue,
+  elementSelected,
+  elementEditIndex,
+  elementEditValue,
+  insertElement,
+  deleteElement,
+  getElements,
+} = useElementList<TodoItem>({
+  elements: mappedElements,
+  emit,
+  createItem: (value: string) => {
+    const item: TodoItem = {
+      checked: false,
+      value,
+      originalIndex: nextOriginalIndex,
+    };
+    nextOriginalIndex++;
+    return item;
+  },
+  onBeforeEmit: reorderElements,
+});
+
+defineExpose({ getElements });
+
 watch(
   () => props.elements,
   (newElements) => {
-    elements.value =
-      newElements?.map((element, index) => ({
-        ...element,
-        originalIndex: index,
-      })) || [];
-    reorderElements(); 
+    const mapped =
+      newElements?.map((el, i) => {
+        const item: TodoItem = { ...el, originalIndex: i };
+        return item;
+      }) || [];
+    nextOriginalIndex =
+      mapped.length > 0
+        ? Math.max(...mapped.map((e) => e.originalIndex)) + 1
+        : 0;
+    elements.value = mapped;
   },
   { immediate: true },
 );
-watch(
-  elements,
-  (newElements) => {
-    reorderElements();
-    emit("change", [newElements]);
-  },
-  { deep: true },
-);
-// end life
-
-// functions
-function insertElement(value: string) {
-  elements.value.push({
-    checked: false,
-    value,
-    originalIndex: elements.value.length,
-  });
-  inputValue.value = "";
-  emit("change", [elements.value]);
-}
-
-function deleteElement(elementIndex: number) {
-  elements.value.splice(elementIndex, 1);
-  emit("change", [elements.value]);
-}
 
 function updateElement(params: { elementIndex: number; value: string }) {
   const { elementIndex, value } = params;
   elements.value[elementIndex].value = value;
-  emit("change", [elements.value]);
-}
-
-function getElements() {
-  return [elements.value];
 }
 
 function reorderElements() {

@@ -119,7 +119,8 @@
 <script setup lang="ts">
 import { isPlatform } from "@ionic/vue";
 import { closeOutline, createOutline, saveOutline } from "ionicons/icons";
-import { ref, watch, defineEmits } from "vue";
+import { watch } from "vue";
+import { useElementList } from "../../composables/useElementList";
 
 // component props
 const props = withDefaults(
@@ -143,7 +144,6 @@ const props = withDefaults(
         | "tertiary"
         | "success"
         | "warning"
-        | "danger"
         | "light"
         | "medium"
         | "dark";
@@ -169,46 +169,37 @@ const props = withDefaults(
   },
 );
 const emit = defineEmits(["change"]);
-defineExpose({ getElements });
 // end component props
 
-// life
+const {
+  elements,
+  inputValue,
+  elementSelected,
+  elementEditIndex,
+  elementEditValue,
+  insertElement,
+  deleteElement,
+  getElements,
+} = useElementList<string>({
+  elements: props.elements,
+  emit,
+  createItem: (value: string) => value,
+});
+
+defineExpose({ getElements });
+
 watch(
   () => props.elements,
   (newElements) => {
-    elements.value = newElements || [];
+    if (newElements) {
+      elements.value = [...newElements];
+    }
   },
 );
-// end life
-
-// vars
-const elements = ref<string[]>(props.elements || []);
-const inputValue = ref<string>("");
-const elementSelected = ref<number>(-1);
-const elementEditIndex = ref<number>(-1);
-const elementEditValue = ref<string>("");
-// end vars
-
-// functions
-function insertElement(value: string) {
-  elements.value.push(value);
-  inputValue.value = "";
-  emit("change", [elements.value]);
-}
-
-function deleteElement(elementIndex: number) {
-  elements.value.splice(elementIndex, 1);
-  emit("change", [elements.value]);
-}
 
 function updateElement(params: { elementIndex: number; value: string }) {
   const { elementIndex, value } = params;
   elements.value[elementIndex] = value;
-  emit("change", [elements.value]);
-}
-
-function getElements() {
-  return [elements.value];
 }
 
 // end functions

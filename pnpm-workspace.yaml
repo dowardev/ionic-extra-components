@@ -2,6 +2,7 @@ allowBuilds:
   core-js: true
   cypress: true
   esbuild: true
+confirmModulesPurge: false
 minimumReleaseAgeExclude:
   - '@ionic/core@8.8.12'
   - '@ionic/vue-router@8.8.12'
