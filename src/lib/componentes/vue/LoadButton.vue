@@ -44,7 +44,7 @@ const props = withDefaults(
   defineProps<{
     status?: boolean;
     color?: "primary" | "danger";
-    mode?: "md" | "ios" | "";
+    mode?: "md" | "ios";
     disabled?: boolean;
     fill?: "clear" | "outline" | "solid" | "default";
     shadow?: boolean;
@@ -52,7 +52,6 @@ const props = withDefaults(
   {
     status: false,
     color: "primary",
-    mode: "",
     disabled: false,
     fill: "solid",
     shadow: true,
