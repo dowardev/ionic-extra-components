@@ -1,22 +1,28 @@
 <template>
   <ion-row>
-    <ion-col size="10">
-      <ion-input
-        fill="solid"
-        :mode="props.input.mode"
-        :placeholder="props.input.placeholder"
-        :value="inputValue"
-        @keyup.enter="insertElement($event.target.value)"
-        @ion-input="inputValue = $event.target.value"
-      >
-      </ion-input>
+    <ion-col size="12" size-md="10">
+      <ion-item>
+        <ion-label position="floating">{{ props.input.label || 'Nuevo elemento' }}</ion-label>
+        <ion-input
+          fill="solid"
+          :mode="props.input.mode"
+          :placeholder="props.input.placeholder"
+          :value="inputValue"
+          autocomplete="off"
+          spellcheck="false"
+          @keyup.enter="insertElement($event.target.value)"
+          @ion-input="inputValue = $event.target.value"
+        >
+        </ion-input>
+      </ion-item>
     </ion-col>
 
-    <ion-col size="2" style="display: flex; align-items: center">
+    <ion-col size="12" size-md="2" style="display: flex; align-items: center">
       <ion-button
         :disabled="inputValue == ''"
         :fill="props.button.fill"
         :color="props.button.color"
+        :aria-label="'Agregar ' + (props.button.text || 'elemento')"
         @click="insertElement(inputValue)"
       >
         <span v-if="props.button.icon?.position == 'start'">
@@ -24,11 +30,12 @@
             <ion-icon
               :slot="props.button.text != '' ? 'icon-only' : ''"
               :icon="props.button.icon.path"
+              aria-hidden="true"
             ></ion-icon>
           </div>
 
           <div v-if="props.button.icon.type == 'image'">
-            <img :src="props.button.icon.path" alt="" />
+            <img :src="props.button.icon.path" alt="" aria-hidden="true" />
           </div>
         </span>
 
@@ -39,11 +46,12 @@
             <ion-icon
               :slot="props.button.text != '' ? 'icon-only' : ''"
               :icon="props.button.icon.path"
+              aria-hidden="true"
             ></ion-icon>
           </div>
 
           <div v-if="props.button.icon.type == 'image'">
-            <img :src="props.button.icon.path" alt="" />
+            <img :src="props.button.icon.path" alt="" aria-hidden="true" />
           </div>
         </span>
       </ion-button>
@@ -52,34 +60,37 @@
 
   <ion-row>
     <ion-col>
-      <div v-for="(element, elementIndex) in elements" :key="elementIndex">
+      <div v-for="(element, elementIndex) in elements" :key="itemKeys[elementIndex]">
         <ion-item
           v-if="elementEditIndex != elementIndex"
-          @mouseover="elementSelected = elementIndex"
-          @mouseleave="elementSelected = -1"
+          button
+          @click="toggleActions(elementIndex)"
+          @keydown.enter="toggleActions(elementIndex)"
+          @keydown.space.prevent="toggleActions(elementIndex)"
         >
           <ion-label>{{ element }}</ion-label>
 
-          <div>
+          <div v-if="showActions[elementIndex]" class="item-actions">
             <ion-button
-              v-if="elementSelected == elementIndex"
               slot="end"
               fill="clear"
-              @click="
+              aria-label="Editar elemento"
+              @click.stop="
                 elementEditIndex = elementIndex;
                 elementEditValue = element;
               "
             >
-              <ion-icon :icon="createOutline"></ion-icon>
+              <ion-icon :icon="createOutline" aria-hidden="true"></ion-icon>
             </ion-button>
 
             <ion-button
-              v-if="elementSelected == elementIndex"
               slot="end"
               fill="clear"
-              @click="deleteElement(elementIndex)"
+              color="danger"
+              aria-label="Eliminar elemento"
+              @click.stop="deleteElement(elementIndex)"
             >
-              <ion-icon color="danger" :icon="closeOutline"></ion-icon>
+              <ion-icon color="danger" :icon="closeOutline" aria-hidden="true"></ion-icon>
             </ion-button>
           </div>
         </ion-item>
@@ -98,16 +109,17 @@
               slot="end"
               fill="clear"
               :disabled="elementEditValue == ''"
+              aria-label="Guardar edición"
               @click="
                 updateElement({ elementIndex, value: elementEditValue });
                 elementEditIndex = -1;
               "
             >
-              <ion-icon :icon="saveOutline"></ion-icon>
+              <ion-icon :icon="saveOutline" aria-hidden="true"></ion-icon>
             </ion-button>
 
-            <ion-button slot="end" fill="clear" @click="elementEditIndex = -1">
-              <ion-icon :icon="closeOutline"></ion-icon>
+            <ion-button slot="end" fill="clear" aria-label="Cancelar edición" @click="elementEditIndex = -1">
+              <ion-icon :icon="closeOutline" aria-hidden="true"></ion-icon>
             </ion-button>
           </ion-item>
         </div>
@@ -119,13 +131,14 @@
 <script setup lang="ts">
 import { isPlatform } from "@ionic/vue";
 import { closeOutline, createOutline, saveOutline } from "ionicons/icons";
-import { watch } from "vue";
+import { ref, watch } from "vue";
 import { useElementList } from "../../composables/useElementList";
 
 // component props
 const props = withDefaults(
   defineProps<{
     input?: {
+      label?: string;
       placeholder?: string;
       mode?: "ios" | "md";
     };
@@ -152,6 +165,7 @@ const props = withDefaults(
   }>(),
   {
     input: () => ({
+      label: "",
       placeholder: "Inserte texto",
       mode: isPlatform("ios") ? "ios" : "md",
     }),
@@ -171,12 +185,19 @@ const props = withDefaults(
 const emit = defineEmits(["change"]);
 // end component props
 
+const showActions = ref<Record<number, boolean>>({});
+
+function toggleActions(index: number) {
+  showActions.value[index] = !showActions.value[index];
+}
+// end component props
+
 const {
   elements,
   inputValue,
-  elementSelected,
   elementEditIndex,
   elementEditValue,
+  itemKeys,
   insertElement,
   deleteElement,
   getElements,
@@ -204,3 +225,10 @@ function updateElement(params: { elementIndex: number; value: string }) {
 
 // end functions
 </script>
+
+<style scoped>
+.item-actions {
+  display: flex;
+  gap: 4px;
+}
+</style>

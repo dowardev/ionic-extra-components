@@ -1,5 +1,5 @@
 <template>
-  <div style="height: 100%; background: white">
+  <div style="height: 100%; background: var(--ion-background-color, #ffffff)">
     <ion-row>
       <ion-col size="6">
         <CustomComponent

@@ -41,7 +41,9 @@ const props = withDefaults(
     }),
   },
 );
-const emit = defineEmits(["expanded-change"]);
+const emit = defineEmits<{
+  'expanded-change': [expanded: boolean]
+}>();
 // end component props
 
 // vars
@@ -84,7 +86,6 @@ onMounted(() => {
 watch(
   () => props.expanded,
   (newVal) => {
-    console.log(newVal);
     if (newVal !== isExpanded.value) {
       toggleExpand();
     }
@@ -106,9 +107,20 @@ watch(
 // end life
 
 // functions
+function getReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 async function toggleExpand() {
+  if (getReducedMotion()) {
+    isExpanded.value = !isExpanded.value;
+    emit("expanded-change", isExpanded.value);
+    return;
+  }
+
   if (isExpanded.value) {
     if (cardRef.value) {
+      await nextTick();
       const height = cardRef.value.offsetHeight;
       contractAnimation.keyframes([
         { offset: 0, height: `${height}px` },
@@ -176,5 +188,12 @@ async function toggleExpand() {
 
 ion-card {
   border: 2px solid transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-animated {
+    animation: none;
+    border: 2px solid var(--ion-color-current);
+  }
 }
 </style>

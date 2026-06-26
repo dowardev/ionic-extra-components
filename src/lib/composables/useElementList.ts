@@ -13,10 +13,17 @@ export type UseElementListReturn<T> = {
   elementSelected: Ref<number>;
   elementEditIndex: Ref<number>;
   elementEditValue: Ref<string>;
+  itemKeys: Ref<number[]>;
   insertElement: (value: string) => void;
   deleteElement: (index: number) => void;
   getElements: () => T[];
 };
+
+let globalKeyCounter = 0;
+
+function generateKeys(length: number): number[] {
+  return Array.from({ length }, () => globalKeyCounter++);
+}
 
 export function useElementList<T>({
   elements: initialElements,
@@ -27,6 +34,7 @@ export function useElementList<T>({
   const elements = ref<T[]>(
     initialElements ? [...initialElements] : [],
   ) as Ref<T[]>;
+  const itemKeys = ref<number[]>(generateKeys(elements.value.length));
   const inputValue = ref("");
   const elementSelected = ref(-1);
   const elementEditIndex = ref(-1);
@@ -44,11 +52,13 @@ export function useElementList<T>({
   function insertElement(value: string) {
     const newItem = createItem(value, elements.value.length);
     elements.value = [...elements.value, newItem];
+    itemKeys.value = [...itemKeys.value, globalKeyCounter++];
     inputValue.value = "";
   }
 
   function deleteElement(index: number) {
     elements.value = elements.value.filter((_, i) => i !== index);
+    itemKeys.value = itemKeys.value.filter((_, i) => i !== index);
   }
 
   function getElements(): T[] {
@@ -61,6 +71,7 @@ export function useElementList<T>({
     elementSelected,
     elementEditIndex,
     elementEditValue,
+    itemKeys,
     insertElement,
     deleteElement,
     getElements,

@@ -9,6 +9,7 @@
           <div style="display: flex; align-items: center">
             <div
               v-if="$slots.icon"
+              aria-hidden="true"
               style="
                 border-radius: 50%;
                 display: flex;
@@ -18,9 +19,9 @@
                 align-items: center;
               "
               :style="{
-                'background-color': !props.background ? colorF : 'white',
-                border: !props.background ? '1px solid' + colorF : '',
-                color: props.background ? colorF : 'white',
+                'background-color': !props.background ? 'var(--ion-color-' + props.color + ')' : 'white',
+                border: !props.background ? '1px solid var(--ion-color-' + props.color + ')' : '',
+                color: props.background ? 'var(--ion-color-' + props.color + ')' : 'white',
               }"
               class="ion-padding"
             >
@@ -56,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from "vue";
+import { computed } from "vue";
 import {
   IonCard,
   IonCardContent,
@@ -80,39 +81,8 @@ const props = defineProps({
   },
 });
 
-// vars
-const colorF = ref("");
-const colorShade = ref("");
-const borderCardColor = ref("transparent");
-// end vars
-
-// life
-onMounted(() => {
-  updateColors(props.color, props.border);
+const borderCardColor = computed(() => {
+  if (!props.border) return "transparent";
+  return `var(--ion-color-${props.color}-shade)`;
 });
-
-watch(
-  () => props,
-  (newValue) => {
-    updateColors(newValue.color, newValue.border);
-  },
-  { deep: true },
-);
-// end life
-
-// functions
-function updateColors(colorName: string, useBorder: boolean) {
-  colorF.value = getComputedStyle(document.documentElement).getPropertyValue(
-    `--ion-color-${colorName}`,
-  );
-  colorShade.value = getComputedStyle(
-    document.documentElement,
-  ).getPropertyValue(`--ion-color-${colorName}-shade`);
-
-  if (useBorder) {
-    borderCardColor.value = colorShade.value;
-  } else {
-    borderCardColor.value = "transparent";
-  }
-}
 </script>

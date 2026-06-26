@@ -9,7 +9,6 @@
     :fill="config.fill"
     :color="config.color"
     :ripple-effect="false"
-    style="--ripple-color: transparent"
   >
     <div
       v-if="$slots['icon-start']"
@@ -118,12 +117,12 @@ function updateConfig(params: {
 <style scoped>
 .btn-refresh-normal {
   width: 50px;
-  transition: all 0.4s ease;
+  transition: width 0.4s ease, opacity 0.3s ease;
 }
 
 .btn-refresh-expanded {
   width: 150px;
-  transition: all 0.4s ease;
+  transition: width 0.4s ease, opacity 0.3s ease;
 }
 
 .fade-refresh-enter-active,
@@ -136,5 +135,16 @@ function updateConfig(params: {
 }
 .no-shadow {
   --box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-refresh-normal,
+  .btn-refresh-expanded {
+    transition: none;
+  }
+  .fade-refresh-enter-active,
+  .fade-refresh-leave-active {
+    transition: none;
+  }
 }
 </style>
