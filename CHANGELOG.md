@@ -1,24 +1,68 @@
 # Changelog
 
+<!-- markdownlint-disable MD024 -->
+
+## 0.9.6 - 2026-06-26
+
+### Fixed
+
+- Remove zoom restriction in viewport meta (WCAG 1.4.4)
+- Replace hover-only interactions with click/tap toggle
+- Fixed checkbox double-event handling in TODOComponent
+
+### Added
+
+- Add aria-label to all icon-only buttons
+- Add prefers-reduced-motion support for animations
+- Create design tokens with dark mode support
+- Add aria-hidden='true' to decorative icons
+
+## 0.9.5 - 2026-06-25
+
+### Changed
+
+- Extracted shared element list logic into `useElementList` composable
+
+### Fixed
+
+- Fix originalIndex collision bug (use monotonic counter)
+- Remove duplicate 'danger' in color union types from ListComponent
+- Remove array wrapper from emit('change', ...) in TODOComponent
+- Fix getElements() return value (no extra array wrapper)
+
+## 0.9.4 - 2026-06-25
+
+### Changed
+
+- Update peer dependencies: @ionic/vue to ^8.8.12, ionicons to ^8.0.0
+- Add vue-router ^5.0.0 as peer dependency
+
+### Fixed
+
+- Fix LoadButton mode prop type (removed invalid empty string)
+
 ## 0.9.3 - 2025-02-16
 
 ### Removed
 
-- The automatic expand toggle has been removed from the header of the expand card options
-
-- The option to invoke the toggleExpand function from outside has been removed.
+- The automatic expand toggle has been removed from the header of
+  the expand card options
+- The option to invoke the toggleExpand function from outside has
+  been removed.
 
 ## 0.9.2 - 2025-02-16
 
 ### Fixed
 
-- Fixed issue with border prop when creating multiple instances of card options expanded component
+- Fixed issue with border prop when creating multiple instances of
+  card options expanded component
 
 ## 0.9.1 - 2025-02-16
 
 ### Added
 
-- Added border solid and border animation to the card options expanded component.
+- Added border solid and border animation to the card options
+  expanded component.
 
 ## 0.9.0 - 2025-02-14
 
