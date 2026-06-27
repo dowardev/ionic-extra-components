@@ -7,7 +7,7 @@
     "type": "git",
     "url": "https://gitlab.com/dowardev/ionic-extra-components"
   },
-  "version": "0.9.3",
+  "version": "0.10.0",
   "license": "GPL-3.0",
   "type": "module",
   "scripts": {
@@ -26,6 +26,7 @@
     "dist"
   ],
   "devDependencies": {
+    "@types/prismjs": "^1.26.6",
     "@vitejs/plugin-legacy": "^5.0.0",
     "@vitejs/plugin-vue": "^4.0.0",
     "@vue/eslint-config-typescript": "^14.3.0",
@@ -51,5 +52,8 @@
     "ionicons": "^8.0.0",
     "vue": "^3.3.0",
     "vue-router": "^5.0.0"
+  },
+  "dependencies": {
+    "prismjs": "^1.30.0"
   }
 }
