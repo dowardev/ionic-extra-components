@@ -2,6 +2,19 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [Unreleased]
+
+## 0.10.0 - 2026-06-27
+
+### Added
+
+- CardCode component with syntax highlighting via Prism.js, copy-to-clipboard, line numbers, and light/dark theme support
+
+### Fixed
+
+- Memory leak: clear copy feedback timeout on component unmount
+- Unit tests for CardCode component
+
 ## 0.9.6 - 2026-06-26
 
 ### Fixed
