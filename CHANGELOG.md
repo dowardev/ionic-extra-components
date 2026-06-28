@@ -2,13 +2,41 @@
 
 <!-- markdownlint-disable MD024 -->
 
-## [Unreleased]
+## 0.10.1 - 2026-06-28
+
+### Added
+
+- AGENTS.md with Vue-specific guidelines, framework support table,
+  and code conventions
+- guides/TemplateComponent.vue and guides/TemplateComposable.ts
+  templates for library development
+- .superpowers/brainstorm/ directory for brainstorming history
+
+### Changed
+
+- AGENTS.md updated to clarify multi-framework support
+  (Vue, Angular, React)
 
 ## 0.10.0 - 2026-06-27
 
 ### Added
 
-- CardCode component with syntax highlighting via Prism.js, copy-to-clipboard, line numbers, and light/dark theme support
+- CardCode component with syntax highlighting via Prism.js,
+  copy-to-clipboard, line numbers, and light/dark theme support
+- ListComponent `mode` prop (`"list"` | `"todo"`) to merge
+  list and todo behaviors into a single component
+- ListComponent input `fill` prop support for ion-input styling
+
+### Changed
+
+- TODOComponent merged into ListComponent; use `mode="todo"`
+  instead
+- ListComponent input label changed from `position="floating"` to
+  `label-placement="floating"` for consistency
+
+### Removed
+
+- TODOComponent.vue removed (replaced by ListComponent with `mode="todo"`)
 
 ### Fixed
 
