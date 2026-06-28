@@ -1,5 +1,5 @@
 <template>
-  <div style="height: 100%; background: var(--ion-background-color, #ffffff)">
+  <ion-content>
     <ion-row>
       <ion-col size="12" size-md="8" size-lg="6">
         <CardCode
@@ -24,11 +24,38 @@
         />
       </ion-col>
     </ion-row>
-  </div>
+
+    <ion-row>
+      <ion-col size="12" size-md="8" size-lg="6">
+        <ListComponent
+          :input="{ label: 'Nuevo elemento', placeholder: 'Escribe algo...' }"
+          :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+          :elements="['Item 1', 'Item 2', 'Item 3']"
+        />
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" size-md="8" size-lg="6">
+        <ListComponent
+          mode="todo"
+          :input="{ label: 'Nueva tarea', placeholder: '¿Qué necesitas hacer?' }"
+          :button="{ text: 'Agregar', fill: 'solid', color: 'success' }"
+          :elements="[
+            { checked: false, value: 'Tarea 1' },
+            { checked: true, value: 'Tarea completada' },
+            { checked: false, value: 'Tarea 3' },
+          ]"
+        />
+      </ion-col>
+    </ion-row>
+  </ion-content>
 </template>
 
 <script setup lang="ts">
+import { IonContent } from "@ionic/vue";
 import CardCode from "../lib/componentes/vue/CardCode.vue";
+import ListComponent from "../lib/componentes/vue/ListComponent.vue";
 
 const codeSnippet = `interface Usuario {
   id: number;
