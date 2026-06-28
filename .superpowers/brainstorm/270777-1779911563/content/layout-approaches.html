@@ -1,0 +1,35 @@
+<h2>Estructura general del portafolio</h2>
+<p class="subtitle">Actualmente tienes una sola página con scroll (Hero → Proyectos → Categorías → Experiencia → Colaboración). ¿Qué enfoque prefieres?</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>A) Mejorar la single-page actual</h3>
+      <p>Mantener el scroll infinito pero pulir: mejor espaciado, transiciones suaves entre secciones, navegación sticky más elegante, secciones con más personalidad.</p>
+      <div style="margin-top:12px; display:flex; gap:8px;flex-wrap:wrap">
+        <span style="background:var(--bg-secondary);padding:4px 12px;border-radius:20px;font-size:13px">✅ Mínimo cambio</span>
+        <span style="background:var(--bg-secondary);padding:4px 12px;border-radius:20px;font-size:13px">🎯 Ideal para portafolio</span>
+      </div>
+    </div>
+  </div>
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>B) Secciones con páginas separadas</h3>
+      <p>Cada sección (Proyectos, Experiencia, etc.) en su propia ruta/ruta con transiciones de página. Menos sobrecarga visual, más enfoque en cada sección.</p>
+      <div style="margin-top:12px; display:flex; gap:8px;flex-wrap:wrap">
+        <span style="background:var(--bg-secondary);padding:4px 12px;border-radius:20px;font-size:13px">⚠️ Más navegación</span>
+        <span style="background:var(--bg-secondary);padding:4px 12px;border-radius:20px;font-size:13px">📄 Más contenido por sección</span>
+      </div>
+    </div>
+  </div>
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>C) Híbrido: Hero fijo + scroll narrativo</h3>
+      <p>Hero de pantalla completa como presentación, luego scroll con storytelling visual: cada sección "entra" con un micro-animación narrativa. Como Apple o Stripe.</p>
+      <div style="margin-top:12px; display:flex; gap:8px;flex-wrap:wrap">
+        <span style="background:var(--bg-secondary);padding:4px 12px;border-radius:20px;font-size:13px">🔥 Alto impacto</span>
+        <span style="background:var(--bg-secondary);padding:4px 12px;border-radius:20px;font-size:13px">⚡ Más animaciones</span>
+      </div>
+    </div>
+  </div>
+</div>

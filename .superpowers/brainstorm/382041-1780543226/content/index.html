@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockups - Menú</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #f0f2f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 2rem;
+  color: #111;
+}
+.main-title {
+  font-family: 'Courier New', monospace;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+.subtitle {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.card {
+  background: #f8f9fb;
+  border-radius: 12px;
+  padding: 1.25rem;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.card-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: #999;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+.card.current .card-label {
+  color: #c62828;
+  font-weight: bold;
+}
+.conflict-note {
+  font-size: 0.55rem;
+  color: #c62828;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+.section-title { margin-bottom: 4px; }
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  margin-top: 4px;
+  border-radius: 4px;
+}
+.menu-item.active { font-weight: 700; }
+.indicator {
+  width: 3px;
+  height: 1.2rem;
+  background: #111;
+  flex-shrink: 0;
+}
+.item-label { margin-left: 0.6rem; font-size: 0.75rem; letter-spacing: 0.1em; }
+.item-arrow { margin-left: auto; font-size: 0.65rem; color: #888; }
+</style>
+</head>
+<body>
+
+<h1 class="main-title">Conflicto visual: indicador de sección vs item activo</h1>
+<p class="subtitle">El borde izquierdo del título de sección (USUARIO/ADMIN) se confunde con la barra indicadora del item activo del menú. Ambas usan una línea negra vertical a la izquierda.</p>
+
+<div class="options-grid">
+
+  <!-- Current (confusing) -->
+  <div class="card current">
+    <div class="card-label">🔴 ACTUAL — SE CONFUNDEN</div>
+    <div class="section-title" style="border-left:3px solid #111;padding-left:0.75rem;font-size:0.6rem;letter-spacing:0.15em;color:#999;text-transform:uppercase;">USUARIO</div>
+    <div class="menu-item active" style="background:#f0f0f0;">
+      <div style="width:3px;height:1.2rem;background:#111;"></div>
+      <span class="item-label">PANEL</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div class="menu-item">
+      <div style="width:3px;height:0;"></div>
+      <span class="item-label">ALGO MÁS</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div class="conflict-note">↑ ambos: barra izquierda negra</div>
+  </div>
+
+  <!-- Option 1: horizontal line above section -->
+  <div class="card">
+    <div class="card-label">OPCIÓN 1 — LÍNEA HORIZONTAL</div>
+    <div style="border-top:1px solid #d4d4d4;padding-top:0.5rem;margin-bottom:0.3rem;"></div>
+    <div style="font-size:0.55rem;letter-spacing:0.2em;color:#999;text-transform:uppercase;padding:0 0.75rem;">— USUARIO</div>
+    <div class="menu-item active" style="background:#f0f0f0;">
+      <div class="indicator"></div>
+      <span class="item-label">PANEL</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div class="menu-item">
+      <div style="width:3px;height:0;"></div>
+      <span class="item-label">ALGO MÁS</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div style="color:#999;font-size:0.55rem;text-align:center;margin-top:0.5rem;">sección: línea arriba · activo: barra izq</div>
+  </div>
+
+  <!-- Option 2: dashed lines both sides -->
+  <div class="card">
+    <div class="card-label">OPCIÓN 2 — LÍNEAS DASHED</div>
+    <div style="display:flex;align-items:center;gap:0.5rem;padding:0 0.75rem;">
+      <span style="flex:1;border-top:1px dashed #bbb;"></span>
+      <span style="font-size:0.55rem;letter-spacing:0.2em;color:#999;text-transform:uppercase;white-space:nowrap;">USUARIO</span>
+      <span style="flex:1;border-top:1px dashed #bbb;"></span>
+    </div>
+    <div class="menu-item active" style="background:#f0f0f0;">
+      <div class="indicator"></div>
+      <span class="item-label">PANEL</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div class="menu-item">
+      <div style="width:3px;height:0;"></div>
+      <span class="item-label">ALGO MÁS</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div style="color:#999;font-size:0.55rem;text-align:center;margin-top:0.5rem;">sección: dashed ambos lados · activo: barra</div>
+  </div>
+
+  <!-- Option 3: active = black bg, section = left border -->
+  <div class="card">
+    <div class="card-label">OPCIÓN 3 — ACTIVO FONDO NEGRO</div>
+    <div style="border-left:3px solid #111;padding-left:0.75rem;font-size:0.55rem;letter-spacing:0.15em;color:#999;text-transform:uppercase;">USUARIO</div>
+    <div style="display:flex;align-items:center;padding:0.6rem 0.75rem;margin-top:4px;background:#111;border-radius:4px;">
+      <span style="font-size:0.75rem;letter-spacing:0.1em;font-weight:700;color:#fff;">PANEL</span>
+      <span style="margin-left:auto;font-size:0.65rem;color:#666;">›</span>
+    </div>
+    <div class="menu-item">
+      <div style="width:3px;height:0;"></div>
+      <span class="item-label">ALGO MÁS</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div style="color:#999;font-size:0.55rem;text-align:center;margin-top:0.5rem;">sección: borde izquierdo · activo: bg negro</div>
+  </div>
+
+  <!-- Option 4: bullet for section, bar for active -->
+  <div class="card">
+    <div class="card-label">OPCIÓN 4 — BULLET + BARRA</div>
+    <div style="display:flex;align-items:center;gap:0.6rem;padding:0 0.75rem;">
+      <span style="font-size:0.5rem;color:#111;">●</span>
+      <span style="font-size:0.55rem;letter-spacing:0.2em;color:#999;text-transform:uppercase;">USUARIO</span>
+    </div>
+    <div class="menu-item active" style="background:#f0f0f0;">
+      <div class="indicator"></div>
+      <span class="item-label">PANEL</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div class="menu-item">
+      <div style="width:3px;height:0;"></div>
+      <span class="item-label">ALGO MÁS</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div style="color:#999;font-size:0.55rem;text-align:center;margin-top:0.5rem;">sección: bullet · activo: barra izquierda</div>
+  </div>
+
+  <!-- Option 5: section plain text only -->
+  <div class="card">
+    <div class="card-label">OPCIÓN 5 — TEXTO SOLO (SIN INDICADOR)</div>
+    <div style="padding:0 0.75rem;">
+      <span style="font-size:0.5rem;letter-spacing:0.2em;color:#bbb;text-transform:uppercase;">USUARIO</span>
+    </div>
+    <div class="menu-item active" style="background:#f0f0f0;">
+      <div class="indicator"></div>
+      <span class="item-label">PANEL</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div class="menu-item">
+      <div style="width:3px;height:0;"></div>
+      <span class="item-label">ALGO MÁS</span>
+      <span class="item-arrow">›</span>
+    </div>
+    <div style="color:#999;font-size:0.55rem;text-align:center;margin-top:0.5rem;">sección: solo label gris claro · sin indicador</div>
+  </div>
+
+</div>
+
+<div style="text-align:center;margin-top:2rem;">
+  <p style="font-size:0.85rem;color:#666;">¿Cuál te gusta más? O dime cuál mezclar/ajustar.</p>
+</div>
+
+</body>
+</html>

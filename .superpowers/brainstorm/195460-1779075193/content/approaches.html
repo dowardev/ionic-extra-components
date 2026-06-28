@@ -1,0 +1,40 @@
+<h2>Enfoques para rediseñar la página de Permisos</h2>
+<p class="subtitle">3 propuestas con diferentes niveles de cambio</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Evolución del diseño actual</h3>
+      <p>Mantener las 4 pestañas pero mejorar cada una: agrupar permisos por módulo, reemplazar alerts con modales, agregar descripciones legibles, buscador de usuarios SSO. Cambio mínimo en estructura, máximo en UX.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Menor esfuerzo de implementación</li><li>Estructura familiar para usuarios actuales</li><li>Riesgo bajo</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>4 pestañas puede seguir siendo confuso</li><li>No resuelve la desconexión conceptual entre tabs</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Reorganización por entidad</h3>
+      <p>Reemplazar las 4 pestañas por 2 secciones: <strong>"Módulos y Permisos"</strong> (ver permisos agrupados, crear/editar con modal) y <strong>"Asignaciones"</strong> (roles y usuarios en una sola vista con selector tipo). Unifica la gestión en menos clicks.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Menos pestañas = menos confusión</li><li>Roles y usuarios juntos conceptualmente</li><li>Flujo más directo</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Mayor esfuerzo de implementación</li><li>Pestaña "Asignaciones" podría ser compleja</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Rediseño completo tipo matriz</h3>
+      <p>Vista principal: <strong>matriz módulo×acción</strong> donde cada celda muestra qué roles tienen ese permiso (checkmarks con colores). Click en celda = editar. Roles y usuarios como paneles laterales. Modal para crear permisos.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Vista panorámica — ves todo de un vistazo</li><li>Asignar permisos a roles es directo (click en celda)</li><li>Muy profesional e intuitivo</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Más complejo de implementar</li><li>En mobile la matriz puede ser difícil de usar</li><li>Override por usuario requiere vista alternativa</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

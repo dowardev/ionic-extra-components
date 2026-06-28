@@ -1,0 +1,4 @@
+{"type":"click","text":"A\n    \n      Bento + Circuitos (como se muestra)\n      Grid asimétrico con líneas tipo PCB y nodos luminosos. Original y técnico.","choice":"bento-circuit","id":null,"timestamp":1780014503223}
+{"type":"click","text":"B\n    \n      Bento + Glow (sin líneas)\n      Mismo grid sin líneas de circuito. Bordes neón más fuertes en cada caja. Más limpio.","choice":"bento-glow","id":null,"timestamp":1780014503768}
+{"type":"click","text":"C\n    \n      Bento + Circuitos animados\n      Igual que A pero líneas de circuito pulsan (animación \"data flowing\"). Más impactante.","choice":"bento-circuit-animated","id":null,"timestamp":1780014504131}
+{"type":"click","text":"C\n    \n      Bento + Circuitos animados\n      Igual que A pero líneas de circuito pulsan (animación \"data flowing\"). Más impactante.","choice":"bento-circuit-animated","id":null,"timestamp":1780014505048}
