@@ -2,6 +2,13 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## 0.10.2 - 2026-06-29
+
+### Added
+
+- CardCode: `color`, `border`, `shadow`, `prettier-format` props
+- CardCode: `#icon` slot for header icon
+
 ## 0.10.1 - 2026-06-28
 
 ### Added
