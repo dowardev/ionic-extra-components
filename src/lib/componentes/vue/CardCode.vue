@@ -1,10 +1,19 @@
 <template>
-  <ion-card class="card-code">
-    <ion-card-header v-if="showCopyButton || $slots.title" class="card-code-header">
+  <ion-card
+    class="card-code"
+    :class="{ 'no-shadow': !shadow, 'custom-border': border }"
+    :style="border && color ? { '--border-color': `var(--ion-color-${color})` } : {}"
+  >
+    <ion-card-header
+      v-if="showCopyButton || $slots.title || $slots.icon"
+      class="card-code-header"
+    >
+      <div v-if="$slots.icon" class="card-code-icon">
+        <slot name="icon" />
+      </div>
       <ion-card-title v-if="$slots.title">
         <slot name="title" />
       </ion-card-title>
-
       <ion-button
         fill="clear"
         size="small"
@@ -49,12 +58,20 @@ const props = withDefaults(
     language?: string;
     lineNumbers?: boolean;
     showCopyButton?: boolean;
+    color?: string;
+    border?: boolean;
+    shadow?: boolean;
+    prettierFormat?: boolean;
   }>(),
   {
     code: "",
     language: "javascript",
     lineNumbers: false,
     showCopyButton: true,
+    color: "",
+    border: false,
+    shadow: true,
+    prettierFormat: false,
   },
 );
 
@@ -133,6 +150,11 @@ onUnmounted(() => {
   overflow: hidden;
 }
 
+.card-code-icon {
+  display: flex;
+  align-items: center;
+}
+
 .card-code-header {
   display: flex;
   justify-content: space-between;
@@ -185,6 +207,10 @@ onUnmounted(() => {
   text-align: center;
   color: var(--ion-color-step-500);
   font-style: italic;
+}
+
+.custom-border {
+  border: 1px solid var(--border-color, var(--ion-color-step-200, #e0e0e0));
 }
 
 .copy-feedback {

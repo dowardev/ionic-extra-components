@@ -1,19 +1,43 @@
-## Componentes para Ionic Framework
+# ionic-extra-components
 
-Estos componentes han sido creados con esmero para ampliar y mejorar las funcionalidades de tus proyectos de Ionic Framework, facilitando una integración sin alterar el diseño original de tus aplicaciones. Se adaptan naturalmente a los estilos definidos en tu archivo `variables.css`, brindándote una experiencia visual y técnica de calidad.
+[![npm version](https://img.shields.io/npm/v/ionic-extra-components?style=flat-square)](https://www.npmjs.com/package/ionic-extra-components)
+[![license](https://img.shields.io/npm/l/ionic-extra-components?style=flat-square)](LICENSE)
+[![Ionic Vue](https://img.shields.io/badge/Ionic%2FVue-%5E8.8.12-blue?style=flat-square)](https://ionicframework.com/docs/vue)
 
-### Instalación
+> Production-ready components that seamlessly extend Ionic Framework without
+> compromising your app's design.
 
-Usa el gestor de paquetes de tu preferencia:
+## Features
+
+| Component | Description |
+| --------- | ----------- |
+| **CardAlert** | Alert cards with customizable colors and modes |
+| **CardOptionsExpand** | Expandable card with smooth animations |
+| **CardCode** | Syntax-highlighted code blocks with copy-to-clipboard |
+| **LoadButton** | Expandable button with loading states |
+| **ListComponent** | Interactive list with list and todo modes |
+
+## Install
 
 ```sh
-pnpm install ionic-extra-components
+pnpm add ionic-extra-components
 npm install ionic-extra-components
-yarn install ionic-extra-components
+yarn add ionic-extra-components
 ```
 
-### Compatibilidad
+## Documentation
 
-- **Ionic/Vue**: Habilitado
-- **Ionic/Angular**: Próximamente
-- **Ionic/React**: Próximamente
+Live examples and full documentation available at:
+**[ionic-components.dowar.xyz](https://ionic-components.dowar.xyz)**
+
+## Framework Support
+
+| Framework | Support |
+| --------- | ------- |
+| **Ionic/Vue** | ✅ Enabled |
+| **Ionic/Angular** | 🚧 Coming soon |
+| **Ionic/React** | 🚧 Coming soon |
+
+## License
+
+[GPL-3.0](LICENSE)

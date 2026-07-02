@@ -42,7 +42,7 @@ import { IonButton } from "@ionic/vue";
 const props = withDefaults(
   defineProps<{
     status?: boolean;
-    color?: "primary" | "danger";
+color?: "danger" | "dark" | "light" | "medium" | "primary" | "secondary" | "success" | "tertiary" | "warning" | string;
     mode?: "md" | "ios";
     disabled?: boolean;
     fill?: "clear" | "outline" | "solid" | "default";
@@ -101,7 +101,7 @@ watch(
 function updateConfig(params: {
   status?: boolean;
   fill?: "clear" | "outline" | "solid" | "default";
-  color?: "primary" | "danger";
+  color?: "danger" | "dark" | "light" | "medium" | "primary" | "secondary" | "success" | "tertiary" | "warning" | string;
   designMode?: "md" | "ios";
   disabled?: boolean;
 }) {

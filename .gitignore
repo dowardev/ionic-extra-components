@@ -32,3 +32,15 @@ npm-debug.log*
 /www
 
 *.tgz
+
+# Planning docs (superpowers workflow)
+CORRECTION_PLAN.md
+findings.md
+progress.md
+task_plan.md
+
+# Playwright CLI
+.playwright-cli/
+
+# Superpowers plans
+docs/superpowers/
