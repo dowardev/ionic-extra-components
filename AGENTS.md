@@ -1,18 +1,27 @@
-# AGENTS.md - ionic-extra-components (Vue)
+# AGENTS.md - ionic-extra-components (Monorepo)
 
-> This guide covers the **Vue** implementation of the library.
+> Monorepo containing Ionic Framework extra components for Vue, React, and Angular.
 
 ## Project Structure
 
-Library package (npm) for Ionic Framework extra components.
-
-- `src/lib/` — Library source code
-  - `componentes/vue/` — Ionic Vue components
-  - `composables/` — Vue composables
-  - `index.ts` — Library entry point (exports)
-- `src/views/` — Demo pages for development
-- `src/router/` — Vue Router (dev app)
-- `src/theme/` — CSS variables
+```
+ionic-extra-components/
+├── packages/
+│   ├── vue/                ← @ionic-extra/vue (Ionic Vue components)
+│   │   ├── src/
+│   │   │   ├── componentes/vue/   ← Vue components
+│   │   │   ├── composables/       ← Vue composables
+│   │   │   └── index.ts           ← entry point
+│   │   ├── package.json
+│   │   └── vite.config.ts
+│   ├── react/              ← @ionic-extra/react (placeholder)
+│   └── angular/            ← @ionic-extra/angular (placeholder)
+├── apps/
+│   └── vue-demo/           ← Vue demo app (dev server)
+├── package.json            ← root: workspace orchestration
+├── pnpm-workspace.yaml
+└── README.md
+```
 
 ## Framework Support
 
@@ -22,46 +31,51 @@ Library package (npm) for Ionic Framework extra components.
 | **Angular**| 🚧 Próximamente |
 | **React**  | 🚧 Próximamente |
 
-This AGENTS.md is specific to the **Vue** implementation. Angular and React implementations will have their own guidelines.
-
 ## Developer Commands
 
 ```bash
-# Dev server (demo app)
-pnpm run dev
+# Dev server (Vue demo app)
+pnpm dev
 
-# Build library
-pnpm run build              # vue-tsc + vite build
+# Build all packages
+pnpm build
 
-# Preview build
-pnpm run preview
+# Build specific package
+pnpm build:vue
 
-# Lint
-pnpm run lint
+# Preview
+pnpm preview
 
-# Unit tests
-pnpm run test:unit
+# Lint all
+pnpm lint
 
-# E2E tests (Cypress)
-pnpm run test:e2e
+# Unit tests (all packages)
+pnpm test:unit
+
+# E2E tests
+pnpm test:e2e
+
+# Filter to specific package
+pnpm --filter @ionic-extra/vue <command>
+pnpm --filter vue-demo <command>
 ```
 
-## Architecture
+## Vue Library Architecture
 
-### Library (`src/lib/`)
+### Library (`packages/vue/`)
 
-- **Ionic 8** + **Vue 3** with Composition API (this guide covers Vue only)
-- Components in `src/lib/componentes/vue/`
-- Composables in `src/lib/composables/`
-- Entry point `src/lib/index.ts` re-exports all public components
+- **Ionic 8** + **Vue 3** with Composition API
+- Components in `packages/vue/src/componentes/vue/`
+- Composables in `packages/vue/src/composables/`
+- Entry point `packages/vue/src/index.ts` re-exports all public components
 - Built as UMD + ES modules via Vite library mode
-- Published to npm as `ionic-extra-components`
+- Published to npm as `@ionic-extra/vue`
 
 ## Commit Policy
 
 NEVER create git commits unless the user explicitly requests it. This overrides any skill or workflow that suggests committing as a final step.
 
-## Code Conventions
+## Vue Code Conventions
 
 ### TypeScript: Named Parameters Pattern
 

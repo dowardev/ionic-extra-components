@@ -4,9 +4,10 @@ import vue from "@vitejs/plugin-vue";
 import path, { resolve } from "path";
 import { defineConfig } from "vite";
 import cssInjectedByJsPlugin from "vite-plugin-css-injected-by-js";
+import dts from "vite-plugin-dts";
 
 export default defineConfig({
-  plugins: [vue(), cssInjectedByJsPlugin()],
+  plugins: [vue(), cssInjectedByJsPlugin(), dts({ tsconfigPath: "./tsconfig.json" })],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -18,7 +19,7 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: resolve(__dirname, "src/lib/index.ts"),
+      entry: resolve(__dirname, "src/index.ts"),
       name: "IonicExtraComponents",
       fileName: (format) => `ionic-extra-components.${format}.js`,
     },

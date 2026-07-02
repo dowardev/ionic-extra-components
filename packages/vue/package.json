@@ -1,0 +1,43 @@
+{
+  "name": "@ionic-extra/vue",
+  "description": "Ionic Framework extra components for Vue",
+  "author": "dowardev",
+  "version": "0.14.0",
+  "license": "GPL-3.0",
+  "type": "module",
+  "scripts": {
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "test:unit": "vitest",
+    "lint": "eslint ."
+  },
+  "main": "./dist/ionic-extra-components.umd.js",
+  "module": "./dist/ionic-extra-components.es.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.0.0",
+    "typescript": "^5.7.3",
+    "vite": "~5.2.0",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
+    "vite-plugin-dts": "^4.5.0",
+    "vue-tsc": "^2.1.10",
+    "vitest": "^0.34.6",
+    "jsdom": "^22.1.0"
+  },
+  "peerDependencies": {
+    "@ionic/vue": "^8.8.12",
+    "@ionic/vue-router": "^8.8.12",
+    "ionicons": "^8.0.0",
+    "vue": "^3.3.0",
+    "vue-router": "^5.0.0"
+  },
+  "dependencies": {
+    "prismjs": "^1.30.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

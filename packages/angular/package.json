@@ -1,0 +1,23 @@
+{
+  "name": "@ionic-extra/angular",
+  "description": "Ionic Framework extra components for Angular (coming soon)",
+  "author": "dowardev",
+  "version": "0.0.0",
+  "license": "GPL-3.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

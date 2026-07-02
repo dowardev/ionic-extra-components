@@ -54,8 +54,7 @@
 
 <script setup lang="ts">
 import { IonContent } from "@ionic/vue";
-import CardCode from "../lib/componentes/vue/CardCode.vue";
-import ListComponent from "../lib/componentes/vue/ListComponent.vue";
+import { CardCode, ListComponent } from "@ionic-extra/vue";
 
 const codeSnippet = `interface Usuario {
   id: number;
