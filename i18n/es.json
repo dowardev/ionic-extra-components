@@ -5,9 +5,9 @@
       "title": "Instalación",
       "description": "Usa el gestor de paquetes de tu preferencia",
       "commands": {
-        "pnpm": "pnpm i ionic-components",
-        "npm": "npm i ionic-components",
-        "yarn": "yarn add ionic-components"
+        "pnpm": "pnpm i ionic-extra-components",
+        "npm": "npm i ionic-extra-components",
+        "yarn": "yarn add ionic-extra-components"
       }
     },
     "compatibility": {
@@ -182,8 +182,8 @@
   },
   "cardExpandOptions": {
     "introduction": {
-      "title": "Card alert",
-      "description": "es una adaptación de una ion-card para diferentes tipos de alertas."
+      "title": "Card Options Expand",
+      "description": "permite crear tarjetas con opciones desplegables."
     },
     "examples": {
       "usage": "Uso",
@@ -251,6 +251,26 @@
       "shadow": {
         "title": "Sombra",
         "description": "Controla la visualización del efecto de elevación mediante una sombra alrededor del componente. Este elemento visual ayuda a establecer la jerarquía y profundidad en la interfaz."
+      },
+      "codePassMethods": {
+        "title": "Cómo pasar código",
+        "description": "La prop code acepta cualquier string. El método que elijas depende del tamaño y reusabilidad del código.",
+        "inline": {
+          "title": "Inline (backtick)",
+          "description": "Ideal para snippets de una línea como ejemplos rápidos o código corto."
+        },
+        "const": {
+          "title": "Constante en script setup",
+          "description": "Recomendado para snippets de 2 a 20 líneas. El código vive en la sección script del componente, manteniendo el template limpio."
+        },
+        "raw": {
+          "title": "Import ?raw",
+          "description": "La mejor opción para snippets largos (+20 líneas), archivos completos o código reutilizable entre páginas. El código se importa como string desde un archivo externo usando el sufijo ?raw."
+        },
+        "computed": {
+          "title": "Computed / reactive",
+          "description": "Cuando el código se genera dinámicamente según el estado del componente (props, refs, etc.)."
+        }
       }
     },
     "props": {
@@ -310,6 +330,91 @@
       }
     }
   },
+  "listComponent": {
+    "introduction": {
+        "title": "Lista / Tareas",
+        "description": "permite crear listas interactivas. Incluye modo lista simple (default) y modo tareas con checkboxes usando la prop mode='todo'."
+      },
+    "examples": {
+      "usage": "Uso",
+      "list": {
+        "default": "Lista simple",
+        "description": "Lista simple donde se pueden agregar, editar y eliminar elementos de texto."
+      },
+      "button": {
+        "color": {
+          "title": "Color del botón",
+          "description": "Especifica el esquema de color del botón mediante la propiedad color."
+        },
+        "fill": {
+          "title": "Relleno del botón",
+          "description": "Define el estilo visual del botón: solid (relleno), outline (contorno) o clear (transparente)."
+        },
+        "icon": {
+          "title": "Icono del botón",
+          "description": "Permite agregar un icono al botón. Ejemplo con texto y solo icono."
+        }
+      },
+      "input": {
+        "fill": {
+          "title": "Relleno del input",
+          "description": "Define el estilo visual del campo de texto: solid (relleno) u outline (contorno)."
+        },
+        "label": {
+          "title": "Etiqueta del input",
+          "description": "Permite agregar una etiqueta flotante al campo de texto mediante la propiedad label."
+        },
+        "mode": {
+          "title": "Modo del input",
+          "description": "Define el modo de diseño del input: md (Material Design) o ios (Cupertino)."
+        }
+      },
+      "todo": {
+        "default": "Tareas",
+        "description": "Lista de tareas con checkboxes para marcar elementos como completados."
+      }
+    },
+    "props": {
+      "input": {
+        "name": "Input",
+        "description": "Configuración del campo de entrada: placeholder y mode.",
+        "attribute": "input",
+        "type": "object",
+        "default": "{ placeholder: \"Inserte texto\" }"
+      },
+      "button": {
+        "name": "Botón",
+        "description": "Configuración del botón para agregar elementos: text, icon, fill, color.",
+        "attribute": "button",
+        "type": "object",
+        "default": "{ text: \"Agregar\", fill: \"solid\", color: \"primary\" }"
+      },
+      "elements": {
+        "name": "Elementos",
+        "description": "Arreglo de elementos de texto.",
+        "attribute": "elements",
+        "type": "string[]",
+        "default": "[]"
+      }
+    },
+    "anatomy": {
+      "input": {
+        "attribute": "input",
+        "description": "Campo de entrada para agregar nuevos elementos.",
+        "name": "Campo de texto"
+      },
+      "button": {
+        "attribute": "button",
+        "description": "Botón para agregar el elemento escrito.",
+        "name": "Botón agregar"
+      },
+      "list": {
+        "attribute": "list",
+        "description": "Lista de elementos con opciones de editar y eliminar.",
+        "name": "Lista de elementos"
+      }
+    }
+  },
   "componentDocs": {
     "introduction": "Introducción",
     "examples": "Ejemplos",
@@ -352,6 +457,7 @@
     "cardAlert": "Card Alert",
     "cardExpandOptions": "Card Expand Options",
     "cardCode": "Card code",
+    "listComponent": "Lista / Tareas",
     "introduction": "Introducción"
   }
 }

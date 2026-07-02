@@ -60,28 +60,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetDefault"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt;
-                    &lt;CardAlert&gt; &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;closeOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { closeOutline } from
-                    &quot;ionicons/icons&quot;; import { CardAlert } from
-                    &quot;ionic-extra-components&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -183,52 +165,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetBorder"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardAlert
-                    :border=&quot;true&quot; color=&quot;primary&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;informationOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;CardAlert
-                    :border=&quot;true&quot; color=&quot;success&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;checkmarkOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;CardAlert
-                    :border=&quot;true&quot; color=&quot;danger&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;alertOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { alertOutline,
-                    checkmarkOutline, informationOutline, } from
-                    &quot;ionicons/icons&quot;; import { CardAlert } from
-                    &quot;ionic-extra-components&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -330,52 +270,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetBackground"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardAlert
-                    :background=&quot;true&quot; color=&quot;primary&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;informationOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;CardAlert
-                    :background=&quot;true&quot; color=&quot;success&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;checkmarkOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;CardAlert
-                    :background=&quot;true&quot; color=&quot;danger&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;alertOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { alertOutline,
-                    checkmarkOutline, informationOutline, } from
-                    &quot;ionicons/icons&quot;; import { CardAlert } from
-                    &quot;ionic-extra-components&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -443,38 +341,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetMode"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt;
-                    &lt;CardAlert&gt; &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;alertOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;CardAlert
-                    mode=&quot;ios&quot;&gt; &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;alertOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #title&gt;Hola
-                    &lt;/template&gt; &lt;template
-                    #sub-title&gt;Mundo&lt;/template&gt; &lt;template
-                    #content&gt; Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid quod autem, consequatur inventore
-                    quidem minus non culpa nulla fugit quaerat ab, at qui,
-                    nesciunt ducimus consectetur illo reiciendis incidunt totam.
-                    &lt;/template&gt; &lt;/CardAlert&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { alertOutline } from
-                    &quot;ionicons/icons&quot;; import { CardAlert } from
-                    &quot;ionic-extra-components&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -508,6 +378,10 @@ import {
 
 // components
 import { CardAlert, CardCode } from "ionic-extra-components";
+import snippetDefault from "./snippets/card-alert-default.vue?raw"
+import snippetBorder from "./snippets/card-alert-border.vue?raw"
+import snippetBackground from "./snippets/card-alert-background.vue?raw"
+import snippetMode from "./snippets/card-alert-mode.vue?raw"
 // import CardAlert from "./PruebaComponent.vue";
 import ComponentDocs from "./ComponentDocs.vue";
 import { computed } from "vue";

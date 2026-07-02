@@ -5,9 +5,9 @@
       "title": "Installation",
       "description": "Use your preferred package manager",
       "commands": {
-        "pnpm": "pnpm i ionic-components",
-        "npm": "npm i ionic-components",
-        "yarn": "yarn add ionic-components"
+        "pnpm": "pnpm i ionic-extra-components",
+        "npm": "npm i ionic-extra-components",
+        "yarn": "yarn add ionic-extra-components"
       }
     },
     "compatibility": {
@@ -251,6 +251,26 @@
       "shadow": {
         "title": "Shadow",
         "description": "Controls the display of the elevation effect through a shadow around the component. This visual element helps establish hierarchy and depth in the interface."
+      },
+      "codePassMethods": {
+        "title": "How to pass code",
+        "description": "The code prop accepts any string. The method you choose depends on the size and reusability of the code.",
+        "inline": {
+          "title": "Inline (backtick)",
+          "description": "Best for one-line snippets, quick examples, or short code."
+        },
+        "const": {
+          "title": "Constant in script setup",
+          "description": "Recommended for snippets of 2 to 20 lines. The code lives in the script section, keeping the template clean."
+        },
+        "raw": {
+          "title": "Import ?raw",
+          "description": "Best for long snippets (+20 lines), complete files, or reusable code across pages. The code is imported as a string from an external file using the ?raw suffix."
+        },
+        "computed": {
+          "title": "Computed / reactive",
+          "description": "When the code is dynamically generated based on component state (props, refs, etc.)."
+        }
       }
     },
     "props": {
@@ -310,6 +330,91 @@
       }
     }
   },
+  "listComponent": {
+    "introduction": {
+        "title": "List / Todo",
+        "description": "allows creating interactive lists. Includes simple list mode (default) and todo mode with checkboxes using the mode='todo' prop."
+      },
+    "examples": {
+      "usage": "Usage",
+      "list": {
+        "default": "Simple list",
+        "description": "Simple list where you can add, edit and delete text items."
+      },
+      "button": {
+        "color": {
+          "title": "Button color",
+          "description": "Specifies the button color scheme using the color property."
+        },
+        "fill": {
+          "title": "Button fill",
+          "description": "Defines the button visual style: solid (filled), outline (contour), or clear (transparent)."
+        },
+        "icon": {
+          "title": "Button icon",
+          "description": "Allows adding an icon to the button. Example with text and icon-only."
+        }
+      },
+      "input": {
+        "fill": {
+          "title": "Input fill",
+          "description": "Defines the input visual style: solid (filled) or outline (bordered)."
+        },
+        "label": {
+          "title": "Input label",
+          "description": "Allows adding a floating label to the input using the label property."
+        },
+        "mode": {
+          "title": "Input mode",
+          "description": "Defines the input design mode: md (Material Design) or ios (Cupertino)."
+        }
+      },
+      "todo": {
+        "default": "Todo",
+        "description": "Task list with checkboxes to mark items as completed."
+      }
+    },
+    "props": {
+      "input": {
+        "name": "Input",
+        "description": "Input field configuration: placeholder and mode.",
+        "attribute": "input",
+        "type": "object",
+        "default": "{ placeholder: \"Insert text\" }"
+      },
+      "button": {
+        "name": "Button",
+        "description": "Button configuration for adding items: text, icon, fill, color.",
+        "attribute": "button",
+        "type": "object",
+        "default": "{ text: \"Add\", fill: \"solid\", color: \"primary\" }"
+      },
+      "elements": {
+        "name": "Elements",
+        "description": "Array of text elements.",
+        "attribute": "elements",
+        "type": "string[]",
+        "default": "[]"
+      }
+    },
+    "anatomy": {
+      "input": {
+        "attribute": "input",
+        "description": "Input field to add new elements.",
+        "name": "Input field"
+      },
+      "button": {
+        "attribute": "button",
+        "description": "Button to add the written element.",
+        "name": "Add button"
+      },
+      "list": {
+        "attribute": "list",
+        "description": "List of elements with edit and delete options.",
+        "name": "Element list"
+      }
+    }
+  },
   "componentDocs": {
     "introduction": "Introduction",
     "examples": "Examples",
@@ -352,6 +457,7 @@
     "cardAlert": "Card Alert",
     "cardExpandOptions": "Card Expand Options",
     "cardCode": "Code Card",
+    "listComponent": "List / Todo",
     "introduction": "Introduction"
   }
 }

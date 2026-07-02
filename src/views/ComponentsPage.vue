@@ -80,6 +80,11 @@
                   <div v-if="$route.name === 'CardCode'">
                     <CardCode />
                   </div>
+
+                  <!-- list component -->
+                  <div v-if="$route.name === 'ListComponent'">
+                    <ListComponent />
+                  </div>
                 </ion-col>
               </ion-row>
             </ion-col>
@@ -167,6 +172,7 @@ import IntroComponent from "@/components/IntroComponent.vue";
 import CardAlertComponent from "@/components/CardAlertComponent.vue";
 import CardExpandOptions from "@/components/CardExpandOptions.vue";
 import CardCode from "@/components/CardCode.vue";
+import ListComponent from "@/components/ListComponent.vue";
 
 // controllers
 import TranslationComponent from "@/controllers/translationController";
@@ -192,6 +198,7 @@ const routeTitles = computed(() => ({
   CardAlertComponent: "Card Alert",
   CardExpandOptions: "Card Expand Options",
   CardCode: "Card Code",
+  ListComponent: "List / Todo",
 }));
 
 const pageTitle = computed(() => {

@@ -59,23 +59,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetDefault"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;LoadButton
-                    :status=&quot;status&quot; @click=&quot;status =
-                    !status&quot;&gt; &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { refreshOutline } from
-                    &quot;ionicons/icons&quot;; import { ref } from
-                    &quot;vue&quot;; const status = ref(false); &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -163,39 +150,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetColor"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;LoadButton
-                    :status=&quot;statusButton1&quot; color=&quot;primary&quot;
-                    @click=&quot;statusButton1 = !statusButton1&quot; &gt;
-                    &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;LoadButton
-                    :status=&quot;statusButton2&quot; color=&quot;success&quot;
-                    @click=&quot;statusButton2 = !statusButton2&quot; &gt;
-                    &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;LoadButton
-                    :status=&quot;statusButton3&quot; color=&quot;danger&quot;
-                    @click=&quot;statusButton3 = !statusButton3&quot; &gt;
-                    &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { refreshOutline } from
-                    &quot;ionicons/icons&quot;; import { LoadButton } from
-                    &quot;ionic-extra-components&quot;; import { ref } from
-                    &quot;vue&quot;; const statusButton1 = ref(false); const
-                    statusButton2 = ref(false); const statusButton3 =
-                    ref(false); &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -259,33 +217,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetMode"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;LoadButton
-                    :status=&quot;statusButton1&quot; mode=&quot;md&quot;
-                    color=&quot;primary&quot; @click=&quot;statusButton1 =
-                    !statusButton1&quot; &gt; &lt;template #icon-start&gt;
-                    &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;LoadButton
-                    :status=&quot;statusButton2&quot; mode=&quot;ios&quot;
-                    @click=&quot;statusButton2 = !statusButton2&quot; &gt;
-                    &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { refreshOutline } from
-                    &quot;ionicons/icons&quot;; import { LoadButton } from
-                    &quot;ionic-extra-components&quot;; import { ref } from
-                    &quot;vue&quot;; const statusButton1 = ref(false); const
-                    statusButton2 = ref(false); &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -335,23 +270,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetDisabled"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;LoadButton
-                    :disabled=&quot;true&quot;&gt; &lt;template #icon-start&gt;
-                    &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { refreshOutline } from
-                    &quot;ionicons/icons&quot;; import { LoadButton } from
-                    &quot;ionic-extra-components&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -398,8 +320,8 @@
 
                 <LoadButton
                   :fill="'clear'"
-                  :status="statusButtonFill.example1"
-                  @click="toggleButtonFill({ name: 'example1' })"
+                  :status="statusButtonFill.example2"
+                  @click="toggleButtonFill({ name: 'example2' })"
                 >
                   <template #icon-start>
                     <ion-icon :icon="refreshOutline"></ion-icon>
@@ -410,8 +332,8 @@
 
                 <LoadButton
                   :fill="'outline'"
-                  :status="statusButtonFill.example2"
-                  @click="toggleButtonFill({ name: 'example2' })"
+                  :status="statusButtonFill.example3"
+                  @click="toggleButtonFill({ name: 'example3' })"
                 >
                   <template #icon-start>
                     <ion-icon :icon="refreshOutline"></ion-icon>
@@ -427,39 +349,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetFill"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;LoadButton
-                    :status=&quot;statusButton1&quot; fill=&quot;solid&quot;
-                    @click=&quot;statusButton1 = !statusButton1&quot; &gt;
-                    &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;LoadButton
-                    :status=&quot;statusButton2&quot; fill=&quot;clear&quot;
-                    @click=&quot;statusButton2 = !statusButton2&quot; &gt;
-                    &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;LoadButton
-                    :status=&quot;statusButton3&quot; fill=&quot;outline&quot;
-                    @click=&quot;statusButton3 = !statusButton3&quot; &gt;
-                    &lt;template #icon-start&gt; &lt;ion-icon
-                    :icon=&quot;refreshOutline&quot;&gt;&lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #message&gt;Hola
-                    mundo&lt;/template&gt; &lt;/LoadButton&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { refreshOutline } from
-                    &quot;ionicons/icons&quot;; import { LoadButton } from
-                    &quot;ionic-extra-components&quot;; import { ref } from
-                    &quot;vue&quot;; const statusButton1 = ref(false); const
-                    statusButton2 = ref(false); const statusButton3 =
-                    ref(false); &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -486,6 +379,11 @@ import {
 } from "@ionic/vue";
 import { LoadButton, CardCode } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
+import snippetDefault from "./snippets/button-expand-default.vue?raw"
+import snippetColor from "./snippets/button-expand-color.vue?raw"
+import snippetMode from "./snippets/button-expand-mode.vue?raw"
+import snippetDisabled from "./snippets/button-expand-disabled.vue?raw"
+import snippetFill from "./snippets/button-expand-fill.vue?raw"
 
 // controllers
 import TranslationComponent from "@/controllers/translationController";

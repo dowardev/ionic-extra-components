@@ -95,6 +95,21 @@
           <ion-label>Card code</ion-label>
         </ion-item>
       </div>
+
+      <!-- List / Todo -->
+      <div
+        :class="{
+          'menu-option-selected': $route.name == 'ListComponent',
+        }"
+      >
+        <ion-item
+          button
+          lines="none"
+          @click="$router.push({ name: 'ListComponent' })"
+        >
+          <ion-label>List / Todo</ion-label>
+        </ion-item>
+      </div>
     </ion-col>
   </ion-row>
 </template>

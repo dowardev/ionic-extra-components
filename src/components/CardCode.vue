@@ -36,12 +36,10 @@
               </ion-card-header>
 
               <ion-card-content>
-                <CardCode language="html">
+                <CardCode language="html" :code='`<b>Hola mundo</b>`'>
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
                 <!-- code -->
@@ -51,24 +49,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetDefault">
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
-                    language=&quot;html&quot; color=&quot;primary&quot;
-                    :border=&quot;true&quot; :shadow=&quot;false&quot;
-                    :prettier-format=&quot;true&quot; &gt; &lt;template
-                    #icon&gt; &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;template #code&gt;
-                    Hola mundo &lt;/template&gt; &lt;/CardCode&gt; &lt;/div&gt;
-                    &lt;/ion-page&gt; &lt;/template&gt; &lt;script setup
-                    lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { CardCode } from
-                    &quot;ionic-extra-components&quot;; import { logoHtml5 }
-                    from &quot;ionicons/icons&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -111,28 +95,22 @@
                   </p>
                 </a>
 
-                <CardCode language="html" color="primary" :border="true">
+                <CardCode language="html" color="primary" :border="true" :code='`<b>Hola mundo</b>`'>
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
-                <CardCode language="html" color="success" :border="true">
+                <CardCode language="html" color="success" :border="true" :code='`<b>Hola mundo</b>`'>
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
-                <CardCode language="html" color="danger" :border="true">
+                <CardCode language="html" color="danger" :border="true" :code='`<b>Hola mundo</b>`'>
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
                 <!-- code -->
@@ -142,35 +120,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetBorder">
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
-                    language=&quot;html&quot; color=&quot;primary&quot;
-                    border=&quot;true&quot;&gt; &lt;template #icon&gt;
-                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;template #code&gt;
-                    &lt;b&gt;Hola mundo&lt;/b&gt; &lt;/template&gt;
-                    &lt;/CardCode&gt; &lt;CardCode language=&quot;html&quot;
-                    color=&quot;success&quot; border=&quot;true&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;logoHtml5&quot;&gt; &lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #code&gt; &lt;b&gt;Hola
-                    mundo&lt;/b&gt; &lt;/template&gt; &lt;/CardCode&gt;
-                    &lt;CardCode language=&quot;html&quot;
-                    color=&quot;danger&quot; border=&quot;true&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;logoHtml5&quot;&gt; &lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #code&gt; &lt;b&gt;Hola
-                    mundo&lt;/b&gt; &lt;/template&gt; &lt;/CardCode&gt;
-                    &lt;/div&gt; &lt;/ion-page&gt; &lt;/template&gt; &lt;script
-                    setup lang=&quot;ts&quot;&gt; import { IonPage } from
-                    &quot;@ionic/vue&quot;; import { CardCode } from
-                    &quot;ionic-extra-components&quot;; import { logoHtml5 }
-                    from &quot;ionicons/icons&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -235,10 +188,7 @@
                   </template>
                 </CardCode>
 
-                <CardCode>
-                  <template #code>
-                    <code>&lt;b&gt;Hola mundo&lt;/b&gt;</code>
-                  </template>
+                <CardCode :code='`<b>Hola mundo</b>`'>
                 </CardCode>
 
                 <!-- code -->
@@ -248,25 +198,10 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                                    :code="snippetCodeProp">
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
-                    language=&quot;html&quot; code=&quot;&lt;b&gt;Hola
-                    mundo&lt;/b&gt;&quot;&gt; &lt;template #icon&gt;
-                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;/CardCode&gt;
-                    &lt;CardCode&gt; &lt;template #code&gt;
-                    &lt;code&gt;&amp;lt;b&amp;gt;Hola
-                    mundo&amp;lt;/b&amp;gt;&lt;/code&gt; &lt;/template&gt;
-                    &lt;/CardCode&gt; &lt;/div&gt; &lt;/ion-page&gt;
-                    &lt;/template&gt; &lt;script setup lang=&quot;ts&quot;&gt;
-                    import { IonPage } from &quot;@ionic/vue&quot;; import {
-                    CardCode } from &quot;ionic-extra-components&quot;; import {
-                    logoHtml5 } from &quot;ionicons/icons&quot;; &lt;/script&gt;
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -297,20 +232,16 @@
                   </ion-text>
                 </p>
 
-                <CardCode language="html" :shadow="true">
+                <CardCode language="html" :shadow="true" :code='`<b>Hola mundo</b>`'>
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
-                <CardCode language="html" :shadow="false">
+                <CardCode language="html" :shadow="false" :code='`<b>Hola mundo</b>`'>
                   <template #icon>
                     <ion-icon :icon="logoHtml5"> </ion-icon>
                   </template>
-
-                  <template #code> &lt;b&gt;Hola mundo&lt;/b&gt; </template>
                 </CardCode>
 
                 <!-- code -->
@@ -320,28 +251,105 @@
                   :border="true"
                   :shadow="false"
                   :prettier-format="true"
+                  :code="snippetShadow">
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
+                </CardCode>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
 
-                  <template #code>
-                    &lt;template&gt; &lt;ion-page&gt; &lt;div&gt; &lt;CardCode
-                    language=&quot;html&quot; :shadow=&quot;true&quot;&gt;
-                    &lt;template #icon&gt; &lt;ion-icon
-                    :icon=&quot;logoHtml5&quot;&gt; &lt;/ion-icon&gt;
-                    &lt;/template&gt; &lt;template #code&gt; &lt;b&gt;Hola
-                    mundo&lt;/b&gt; &lt;/template&gt; &lt;/CardCode&gt;
-                    &lt;CardCode language=&quot;html&quot;
-                    :shadow=&quot;false&quot;&gt; &lt;template #icon&gt;
-                    &lt;ion-icon :icon=&quot;logoHtml5&quot;&gt;
-                    &lt;/ion-icon&gt; &lt;/template&gt; &lt;template #code&gt;
-                    &lt;b&gt;Hola mundo&lt;/b&gt; &lt;/template&gt;
-                    &lt;/CardCode&gt; &lt;/div&gt; &lt;/ion-page&gt;
-                    &lt;/template&gt; &lt;script setup lang=&quot;ts&quot;&gt;
-                    import { IonPage } from &quot;@ionic/vue&quot;; import {
-                    CardCode } from &quot;ionic-extra-components&quot;; import {
-                    logoHtml5 } from &quot;ionicons/icons&quot;; &lt;/script&gt;
+        <!-- How to pass code -->
+        <ion-row>
+          <ion-col>
+            <ion-card class="no-shadow">
+              <ion-card-header>
+                <ion-card-title>
+                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.title" }) }}
+                </ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      {{ getTranslation({ key: "cardCode.examples.codePassMethods.description" }) }}
+                    </ion-text>
+                  </p>
+                </section>
+
+                <!-- Inline -->
+                <ion-card-header>
+                  <ion-card-title>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.title" }) }}
+                  </ion-card-title>
+                </ion-card-header>
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.description" }) }}
+                  </ion-text>
+                </p>
+
+                <CardCode language="html" :code="codeInlineExample">
+                  <template #icon>
+                    <ion-icon :icon="logoHtml5"></ion-icon>
+                  </template>
+                </CardCode>
+
+                <!-- Const -->
+                <ion-card-header>
+                  <ion-card-title>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.title" }) }}
+                  </ion-card-title>
+                </ion-card-header>
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.description" }) }}
+                  </ion-text>
+                </p>
+
+                <CardCode language="vue" :code="codeConstExample">
+                  <template #icon>
+                    <ion-icon :icon="logoVue"></ion-icon>
+                  </template>
+                </CardCode>
+
+                <!-- ?raw import -->
+                <ion-card-header>
+                  <ion-card-title>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.title" }) }}
+                  </ion-card-title>
+                </ion-card-header>
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.description" }) }}
+                  </ion-text>
+                </p>
+
+                <CardCode language="vue" :code="codeRawExample">
+                  <template #icon>
+                    <ion-icon :icon="logoVue"></ion-icon>
+                  </template>
+                </CardCode>
+
+                <!-- Computed -->
+                <ion-card-header>
+                  <ion-card-title>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.title" }) }}
+                  </ion-card-title>
+                </ion-card-header>
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.description" }) }}
+                  </ion-text>
+                </p>
+
+                <CardCode language="vue" :code="codeComputedExample">
+                  <template #icon>
+                    <ion-icon :icon="logoVue"></ion-icon>
                   </template>
                 </CardCode>
               </ion-card-content>
@@ -372,6 +380,10 @@ import {
 import { CardCode, CardAlert } from "ionic-extra-components";
 import ComponentDocs from "./ComponentDocs.vue";
 import { computed } from "vue";
+import snippetDefault from "./snippets/card-code-default.vue?raw";
+import snippetBorder from "./snippets/card-code-border.vue?raw";
+import snippetCodeProp from "./snippets/card-code-code-prop.vue?raw";
+import snippetShadow from "./snippets/card-code-shadow.vue?raw";
 // end components
 
 // controllers
@@ -381,6 +393,35 @@ const translationComponent = new TranslationComponent();
 
 // vars
 // const { t } = useI18n();
+const codeInlineExample = '<CardCode :code="`Hola mundo`" language="text" />'
+const codeConstExample = `<script setup lang="ts">
+const saludo = "Hola mundo"
+<\/script>
+
+<template>
+  <CardCode :code="saludo" language="text" />
+</template>`
+const codeRawExample = `<script setup lang="ts">
+import snippet from "./snippets/mi-snippet.vue?raw"
+<\/script>
+
+<template>
+  <CardCode :code="snippet" language="vue" />
+</template>`
+const codeComputedExample = `<script setup lang="ts">
+import { ref, computed } from "vue"
+
+const count = ref(0)
+
+const code = computed(() => {
+  return '<div>' + count.value + '</div>'
+})
+<\/script>
+
+<template>
+  <CardCode :code="code" language="html" />
+</template>`
+// end vars
 
 // life
 const props = computed(() => [
