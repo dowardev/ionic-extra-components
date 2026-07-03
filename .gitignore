@@ -48,5 +48,6 @@ task_plan.md
 # Playwright CLI
 .playwright-cli/
 
-# Superpowers plans
+# Superpowers runtime artifacts
+.superpowers/
 docs/superpowers/
