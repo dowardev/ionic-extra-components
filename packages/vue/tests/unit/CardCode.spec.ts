@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, test, vi, beforeEach } from "vitest";
-import CardCode from "@/lib/componentes/vue/CardCode.vue";
+import CardCode from "@/componentes/vue/CardCode.vue";
 
 vi.mock("prismjs", () => ({
   default: {
