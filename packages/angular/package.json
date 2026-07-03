@@ -1,8 +1,9 @@
 {
+  "private": true,
   "name": "@ionic-extra/angular",
+  "version": "0.0.0",
   "description": "Ionic Framework extra components for Angular (coming soon)",
   "author": "dowardev",
-  "version": "0.0.0",
   "license": "GPL-3.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -16,8 +17,5 @@
   },
   "devDependencies": {
     "typescript": "^5.7.3"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }
