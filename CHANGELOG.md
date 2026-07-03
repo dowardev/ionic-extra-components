@@ -2,6 +2,26 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [Unreleased]
+
+### Added
+
+- Migrado a pnpm monorepo: `packages/{vue,react,angular}` y `apps/vue-demo`
+- Placeholders `@ionic-extra/react` y `@ionic-extra/angular` reservados en scope npm
+- `vite-plugin-dts` para generar archivos `.d.ts` en el build de la librería
+- Scripts raíz orquestan via `pnpm --filter` / `pnpm -r`
+
+### Changed
+
+- Paquete Vue renombrado: `ionic-extra-components` → `@ionic-extra/vue`
+- `README.md`, `AGENTS.md` y `cypress.config.ts` actualizados a la nueva estructura
+- `packages/react` y `packages/angular` marcados como `private: true`
+
+### Removed
+
+- `.superpowers/brainstorm/` eliminado del tracking (artefactos de runtime de otro proyecto)
+- `packages/vue/tests/unit/example.spec.ts` eliminado (testeaba la demo app, no la librería)
+
 ## 0.10.2 - 2026-06-29
 
 ### Added
