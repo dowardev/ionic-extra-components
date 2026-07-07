@@ -182,7 +182,7 @@ const codeFromSlot = computed(() => {
 
 const sourceCode = computed(() => props.code ?? codeFromSlot.value)
 
-const displayCode = computed(() => formattedCode.value || sourceCode.value)
+const displayCode = computed(() => wrapLines(formattedCode.value || sourceCode.value))
 
 const languageTitle = computed(() => {
   const titleSlot = slots.title
@@ -203,6 +203,14 @@ onMounted(async () => {
 })
 
 // 10. Functions
+function wrapLines(code: string): string {
+  if (!showLineNumbers.value) return code
+  return code
+    .split('\n')
+    .map(line => `<span class="line">${line || '&nbsp;'}</span>`)
+    .join('\n')
+}
+
 function toggleLineNumbers(): void {
   showLineNumbers.value = !showLineNumbers.value
 }
@@ -221,7 +229,8 @@ function extractTextFromVNodes(vnodes: VNode[]): string {
   return text
 }
 
-async function loadLanguage(lang: string): Promise<boolean> {
+async function loadLanguage(lang: string): Promise<any> {
+  if (lang === 'default' || !lang) return null
   const languageMap: Record<string, () => Promise<any>> = {
     javascript: () => import('highlight.js/lib/languages/javascript'),
     typescript: () => import('highlight.js/lib/languages/typescript'),
@@ -234,12 +243,11 @@ async function loadLanguage(lang: string): Promise<boolean> {
     shell: () => import('highlight.js/lib/languages/bash'),
   }
   const loader = languageMap[lang]
-  if (!loader) return false
+  if (!loader) return null
   try {
-    await loader()
-    return true
+    return await loader()
   } catch {
-    return false
+    return null
   }
 }
 
@@ -276,7 +284,7 @@ async function formatWithPrettier(code: string, lang: string): Promise<string> {
       html: 'html',
       xml: 'html',
       css: 'css',
-      json: 'json',
+      json: 'babel',
       php: 'php',
       bash: 'markdown',
       shell: 'markdown',
@@ -300,12 +308,16 @@ async function highlightCode(code: string, lang: string): Promise<string> {
   try {
     const hljsModule = await import('highlight.js')
     const hljs = (hljsModule as any).default || hljsModule
-    const langLoaded = await loadLanguage(lang)
-    if (langLoaded) {
-      const result = hljs.highlight(code, { language: lang })
-      return result.value
+    if (lang !== 'default') {
+      const langModule = await loadLanguage(lang)
+      if (langModule) {
+        hljs.registerLanguage(lang, langModule.default || langModule)
+        const result = hljs.highlight(code, { language: lang })
+        return result.value
+      }
     }
-    return code
+    const result = hljs.highlightAuto(code)
+    return result.value
   } catch {
     return code
   }
@@ -388,12 +400,9 @@ function copyCode(): void {
   counter-reset: line;
 }
 
-.line-numbers code {
-  counter-increment: line;
-}
-
-.line-numbers code::before {
+.line-numbers .line::before {
   content: counter(line);
+  counter-increment: line;
   display: inline-block;
   width: 24px;
   padding-right: 8px;
