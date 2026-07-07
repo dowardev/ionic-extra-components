@@ -53,4 +53,9 @@ task_plan.md
 docs/superpowers/
 
 # Page repo entries
+www/
+*.tar.gz
+capacitor/
+android/
+ios/
 i18n.cache
