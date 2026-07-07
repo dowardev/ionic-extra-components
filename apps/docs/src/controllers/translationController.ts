@@ -14,7 +14,7 @@ export default class TranslationComponent {
 
   getLanguage(): LanguajesType {
     const lang = Cookies.get("lang") || window.navigator.language;
-    return lang.substring(0, 2);
+    return lang.substring(0, 2) as LanguajesType;
   }
 
   getTranslation(params: { key: string }): string {

@@ -48,7 +48,7 @@
 
 <script setup lang="ts">
 import { IonPage, IonRow, IonCol, IonItem, IonLabel, IonCheckbox } from "@ionic/vue"
-import { CardOptionsExpand } from "ionic-extra-components"
+import { CardOptionsExpand } from "@ionic-extra/vue"
 import { ref } from "vue"
 
 const phraseCardExpanded = ref(false)

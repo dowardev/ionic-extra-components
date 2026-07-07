@@ -19,6 +19,6 @@
 
 <script setup lang="ts">
 import { IonPage, IonIcon } from "@ionic/vue"
-import { CardCode } from "ionic-extra-components"
+import { CardCode } from "@ionic-extra/vue"
 import { logoHtml5 } from "ionicons/icons"
 </script>

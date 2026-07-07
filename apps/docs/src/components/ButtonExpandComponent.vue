@@ -377,7 +377,7 @@ import {
   IonCardContent,
   IonIcon,
 } from "@ionic/vue";
-import { LoadButton, CardCode } from "ionic-extra-components";
+import { LoadButton, CardCode } from "@ionic-extra/vue";
 import ComponentDocs from "./ComponentDocs.vue";
 import snippetDefault from "./snippets/button-expand-default.vue?raw"
 import snippetColor from "./snippets/button-expand-color.vue?raw"

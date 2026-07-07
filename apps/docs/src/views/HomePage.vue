@@ -179,7 +179,7 @@ import {
   IonRow,
 } from "@ionic/vue";
 import { reactive, ref } from "vue";
-import { CardOptionsExpand } from "ionic-extra-components";
+import { CardOptionsExpand } from "@ionic-extra/vue";
 
 // interface
 import { LanguajesType } from "@/utils/types";

@@ -78,7 +78,7 @@
 
                   <!-- card code -->
                   <div v-if="$route.name === 'CardCode'">
-                    <CardCode />
+                    <CardCodeDocPage />
                   </div>
 
                   <!-- list component -->
@@ -160,7 +160,7 @@ import {
 import { useRoute, useRouter } from "vue-router";
 import { computed, onMounted, reactive, ref } from "vue";
 import { languageOutline, logoGitlab } from "ionicons/icons";
-import { CardOptionsExpand } from "ionic-extra-components";
+import { CardOptionsExpand } from "@ionic-extra/vue";
 
 // interface
 import { LanguajesType } from "@/utils/types";
@@ -171,7 +171,7 @@ import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
 import IntroComponent from "@/components/IntroComponent.vue";
 import CardAlertComponent from "@/components/CardAlertComponent.vue";
 import CardExpandOptions from "@/components/CardExpandOptions.vue";
-import CardCode from "@/components/CardCode.vue";
+import CardCodeDocPage from "@/components/CardCodeDocPage.vue";
 import ListComponent from "@/components/ListComponent.vue";
 
 // controllers

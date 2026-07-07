@@ -17,6 +17,6 @@
 
 <script setup lang="ts">
 import { IonPage } from "@ionic/vue"
-import { ListComponent } from "ionic-extra-components"
+import { ListComponent } from "@ionic-extra/vue"
 import { addOutline } from "ionicons/icons"
 </script>

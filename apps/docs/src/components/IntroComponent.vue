@@ -23,7 +23,7 @@
             <ion-card-content>
               <ion-segment
                 :value="instalationOptionSelected"
-                @ion-change="instalationOptionSelected = $event.detail.value"
+                @ion-change="instalationOptionSelected = $event.detail.value as 'pnpm' | 'npm' | 'yarn'"
               >
                 <ion-segment-button
                   value="pnpm"

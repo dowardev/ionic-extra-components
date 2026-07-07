@@ -65,24 +65,18 @@ importers:
       '@capacitor/status-bar':
         specifier: 7.0.0
         version: 7.0.0(@capacitor/core@7.0.1)
+      '@ionic-extra/vue':
+        specifier: workspace:*
+        version: link:../../packages/vue
       '@ionic/vue':
-        specifier: ^8.4.3
+        specifier: ^8.8.12
         version: 8.8.12(@stencil/core@4.43.5)(vue-router@4.6.4(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
       '@ionic/vue-router':
-        specifier: ^8.4.3
+        specifier: ^8.8.12
         version: 8.8.12(@stencil/core@4.43.5)(vue-router@4.6.4(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
-      '@prettier/plugin-php':
-        specifier: ^0.22.4
-        version: 0.22.4(prettier@3.9.4)
-      highlight.js:
-        specifier: ^11.11.1
-        version: 11.11.1
-      ionic-extra-components:
-        specifier: ^0.12.3
-        version: 0.12.3(@ionic/vue@8.8.12(@stencil/core@4.43.5)(vue-router@4.6.4(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3)))(ionicons@7.4.0)(vue@3.5.13(typescript@5.7.3))
       ionicons:
-        specifier: ^7.4.0
-        version: 7.4.0
+        specifier: ^8.0.0
+        version: 8.0.13
       js-cookie:
         specifier: ^3.0.5
         version: 3.0.5
@@ -160,40 +154,6 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(typescript@5.7.3)
 
-  apps/vue-demo:
-    dependencies:
-      '@ionic-extra/vue':
-        specifier: workspace:*
-        version: link:../../packages/vue
-      '@ionic/vue':
-        specifier: ^8.8.12
-        version: 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
-      '@ionic/vue-router':
-        specifier: ^8.8.12
-        version: 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
-      ionicons:
-        specifier: ^8.0.0
-        version: 8.0.13
-      vue:
-        specifier: ^3.3.0
-        version: 3.5.13(typescript@5.7.3)
-      vue-router:
-        specifier: ^5.0.0
-        version: 5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3))
-    devDependencies:
-      '@vitejs/plugin-vue':
-        specifier: ^4.0.0
-        version: 4.6.2(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3))
-      typescript:
-        specifier: ^5.7.3
-        version: 5.7.3
-      vite:
-        specifier: ~5.2.0
-        version: 5.2.14(@types/node@22.13.1)
-      vue-tsc:
-        specifier: ^2.1.10
-        version: 2.2.0(typescript@5.7.3)
-
   packages/angular:
     devDependencies:
       typescript:
@@ -210,10 +170,10 @@ importers:
     dependencies:
       '@ionic/vue':
         specifier: ^8.8.12
-        version: 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
+        version: 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
       '@ionic/vue-router':
         specifier: ^8.8.12
-        version: 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
+        version: 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
       '@prettier/plugin-php':
         specifier: ^0.22.4
         version: 0.22.4(prettier@3.9.4)
@@ -231,7 +191,7 @@ importers:
         version: 3.5.13(typescript@5.7.3)
       vue-router:
         specifier: ^5.0.0
-        version: 5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3))
+        version: 5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3))
     devDependencies:
       '@types/highlight.js':
         specifier: ^10.1.0
@@ -3410,16 +3370,6 @@ packages:
     resolution: {integrity: sha512-zg3dNIZrnjWzP9unNDbVBEJvjuc3QuVe16xz46Rt+IZXqGYpwiuA/MURblaL4X+HY7FOD2zbI8Lx3uVbOLDfqw==}
     engines: {node: '>=18'}
 
-  ionic-extra-components@0.12.3:
-    resolution: {integrity: sha512-8qsrIJcoejwtbbUfW/wvd92cuTvNMrUq3L+T1YS/wbHvc3TaSMIJD+ef5k0xB+aqv6CT9jx4OKqnytru1Bybhw==}
-    peerDependencies:
-      '@ionic/vue': ^8.4.3
-      ionicons: ^7.0.0
-      vue: ^3.3.0
-
-  ionicons@7.4.0:
-    resolution: {integrity: sha512-ZK94MMqgzMCPPMhmk8Ouu6goyVHFIlw/ACP6oe3FrikcI0N7CX0xcwVaEbUc0G/v3W0shI93vo+9ve/KpvcNhQ==}
-
   ionicons@8.0.13:
     resolution: {integrity: sha512-2QQVyG2P4wszne79jemMjWYLp0DBbDhr4/yFroPCxvPP1wtMxgdIV3l5n+XZ5E9mgoXU79w7yTWpm2XzJsISxQ==}
 
@@ -6561,9 +6511,9 @@ snapshots:
       - vue
       - vue-router
 
-  '@ionic/vue-router@8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))':
+  '@ionic/vue-router@8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))':
     dependencies:
-      '@ionic/vue': 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
+      '@ionic/vue': 8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
     transitivePeerDependencies:
       - '@stencil/core'
       - vue
@@ -6579,10 +6529,10 @@ snapshots:
       - vue
       - vue-router
 
-  '@ionic/vue@8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))':
+  '@ionic/vue@8.8.12(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))':
     dependencies:
       '@ionic/core': 8.8.12
-      '@stencil/vue-output-target': 0.10.7(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
+      '@stencil/vue-output-target': 0.10.7(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
       ionicons: 8.0.13
     transitivePeerDependencies:
       - '@stencil/core'
@@ -6914,12 +6864,12 @@ snapshots:
       '@stencil/core': 4.43.5
       vue-router: 4.6.4(vue@3.5.13(typescript@5.7.3))
 
-  '@stencil/vue-output-target@0.10.7(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))':
+  '@stencil/vue-output-target@0.10.7(@stencil/core@4.43.5)(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))':
     dependencies:
       vue: 3.5.13(typescript@5.7.3)
     optionalDependencies:
       '@stencil/core': 4.43.5
-      vue-router: 5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3))
+      vue-router: 5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3))
 
   '@szmarczak/http-timer@4.0.6':
     dependencies:
@@ -7180,11 +7130,6 @@ snapshots:
   '@vitejs/plugin-vue@4.6.2(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3))':
     dependencies:
       vite: 5.2.14(@types/node@22.13.1)(terser@5.48.0)
-      vue: 3.5.13(typescript@5.7.3)
-
-  '@vitejs/plugin-vue@4.6.2(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3))':
-    dependencies:
-      vite: 5.2.14(@types/node@22.13.1)
       vue: 3.5.13(typescript@5.7.3)
 
   '@vitejs/plugin-vue@5.2.4(vite@6.1.6(@types/node@22.13.1)(terser@5.48.0)(yaml@2.9.0))(vue@3.5.13(typescript@5.7.3))':
@@ -8920,19 +8865,6 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  ionic-extra-components@0.12.3(@ionic/vue@8.8.12(@stencil/core@4.43.5)(vue-router@4.6.4(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3)))(ionicons@7.4.0)(vue@3.5.13(typescript@5.7.3)):
-    dependencies:
-      '@ionic/vue': 8.8.12(@stencil/core@4.43.5)(vue-router@4.6.4(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
-      '@prettier/plugin-php': 0.22.4(prettier@3.9.4)
-      highlight.js: 11.11.1
-      ionicons: 7.4.0
-      prettier: 3.9.4
-      vue: 3.5.13(typescript@5.7.3)
-
-  ionicons@7.4.0:
-    dependencies:
-      '@stencil/core': 4.43.5
-
   ionicons@8.0.13:
     dependencies:
       '@stencil/core': 4.43.5
@@ -10353,15 +10285,15 @@ snapshots:
       pathe: 2.0.3
       picomatch: 4.0.4
 
-  unplugin@3.2.0(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)):
+  unplugin@3.2.0(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       picomatch: 4.0.4
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
-      esbuild: 0.20.2
+      esbuild: 0.24.2
       rollup: 4.34.4
-      vite: 5.2.14(@types/node@22.13.1)
+      vite: 5.2.14(@types/node@22.13.1)(terser@5.48.0)
 
   untildify@4.0.0: {}
 
@@ -10470,15 +10402,6 @@ snapshots:
       - '@types/node'
       - rollup
       - supports-color
-
-  vite@5.2.14(@types/node@22.13.1):
-    dependencies:
-      esbuild: 0.20.2
-      postcss: 8.5.1
-      rollup: 4.34.4
-    optionalDependencies:
-      '@types/node': 22.13.1
-      fsevents: 2.3.3
 
   vite@5.2.14(@types/node@22.13.1)(terser@5.48.0):
     dependencies:
@@ -10652,7 +10575,7 @@ snapshots:
       '@vue/devtools-api': 6.6.4
       vue: 3.5.13(typescript@5.7.3)
 
-  vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))(vue@3.5.13(typescript@5.7.3)):
+  vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3)):
     dependencies:
       '@babel/generator': 8.0.0
       '@vue-macros/common': 3.1.2(vue@3.5.13(typescript@5.7.3))
@@ -10668,13 +10591,13 @@ snapshots:
       picomatch: 4.0.4
       scule: 1.3.0
       tinyglobby: 0.2.17
-      unplugin: 3.2.0(esbuild@0.20.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1))
+      unplugin: 3.2.0(esbuild@0.24.2)(rollup@4.34.4)(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))
       unplugin-utils: 0.3.1
       vue: 3.5.13(typescript@5.7.3)
       yaml: 2.9.0
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.38
-      vite: 5.2.14(@types/node@22.13.1)
+      vite: 5.2.14(@types/node@22.13.1)(terser@5.48.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rspack/core'

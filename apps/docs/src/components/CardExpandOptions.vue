@@ -290,7 +290,7 @@ import { IonRow, IonCol, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardC
 import { computed, ref } from "vue";
 
 // components
-import { CardOptionsExpand, CardCode } from "ionic-extra-components";
+import { CardOptionsExpand, CardCode } from "@ionic-extra/vue";
 import ComponentDocs from "./ComponentDocs.vue";
 import { logoVue } from "ionicons/icons";
 import snippetBasic from "./snippets/card-expand-border-basic.vue?raw"

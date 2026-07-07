@@ -18,5 +18,5 @@
 <script setup lang="ts">
 import { IonPage } from "@ionic/vue"
 import { closeOutline } from "ionicons/icons"
-import { CardAlert } from "ionic-extra-components"
+import { CardAlert } from "@ionic-extra/vue"
 </script>
