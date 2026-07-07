@@ -5,45 +5,39 @@ stages:
   - package
   - deploy
 
-variables:
-  SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
-
-.default_before_script:
-  before_script:
-    - apt-get update && apt-get install -y openssh-client
-    - npm install -g @ionic/cli
-    - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - eval $(ssh-agent -s)
-    - ssh-add ~/.ssh/id_rsa
-    - ssh-keyscan -p 65002 195.179.236.189 >> ~/.ssh/known_hosts
+.default_before_script: &before_master
   rules:
-    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  before_script:
+    - apt-get update -qq && apt-get install -yqq openssh-client
+    - npm install -g pnpm@latest
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -p 65002 195.179.236.189 >> ~/.ssh/known_hosts
 
-build_job:
+build:
+  <<: *before_master
   stage: build
   script:
-    - npm install -g @ionic/cli
-    - npm install
-    - ionic build --prod
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm --filter @ionic-extra/vue build
+    - pnpm --filter docs build
   artifacts:
     paths:
-      - dist/
+      - apps/docs/dist
 
-package_job:
+package:
+  <<: *before_master
   stage: package
   script:
-    - tar czvf dist.tar.gz -C dist .
-    - ls
-  artifacts: 
+    - cd apps/docs && tar czvf ../../dist.tar.gz -C dist .
+  artifacts:
     paths:
       - dist.tar.gz
-  extends: .default_before_script
 
-deploy_job:
+deploy:
+  <<: *before_master
   stage: deploy
   script:
     - scp -P 65002 dist.tar.gz u902881280@195.179.236.189:/home/u902881280/public_html/subdomains/ionic-components
-    - ssh -p 65002 u902881280@195.179.236.189 "cd /home/u902881280/public_html/subdomains/ionic-components/ && tar xzvf dist.tar.gz"
-  extends: .default_before_script
+    - ssh -p 65002 u902881280@195.179.236.189 'cd /home/u902881280/public_html/subdomains/ionic-components && tar xzvf dist.tar.gz'
