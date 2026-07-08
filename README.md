@@ -4,136 +4,106 @@
 [![license](https://img.shields.io/npm/l/ionic-extra-components?style=flat-square)](LICENSE)
 [![Ionic Vue](https://img.shields.io/badge/Ionic%2FVue-%5E8.8.12-blue?style=flat-square)](https://ionicframework.com/docs/vue)
 
-> Componentes extra para Ionic Framework, empaquetados como librería
-> multi-framework y servidos junto con su sitio de documentación oficial.
+> Wrappers, use cases and extra utilities for Ionic Framework.
+> Compatible with **Vue (active)**, with plans for Angular and React.
 
-## Estado de los frameworks
+---
 
-| Framework | Estado |
-|-----------|--------|
-| Vue 3 | ✅ Habilitado |
-| Angular | 🚧 Próximamente |
-| React | 🚧 Próximamente |
+## 📦 Installation as a library
 
-El módulo Vue se publica en npm como **`@ionic-extra/vue`**.
+### Framework status
 
-## Stack técnico
+| Framework | Package | Status |
+|---|---|---|
+| Vue 3 | `@ionic-extra/vue` | ✅ Active |
+| Angular | `@ionic-extra/angular` | 🚧 Coming soon |
+| React | `@ionic-extra/react` | 🚧 Coming soon |
 
-- **pnpm workspaces** (>= 9)
-- **Node LTS** + npm 10 (para el pipeline de CI)
-- **TypeScript** 5.7
-- **Vue** 3.5 / **Ionic Vue** 8.8.12 / **vue-router** 5
-- **Vite** 6 para la app de docs, Vite 5 para la librería
+### Vue (active)
 
-## Componentes
+```bash
+pnpm add @ionic-extra/vue
+# or
+npm install @ionic-extra/vue
+```
 
-| Componente | Descripción |
-| ---------- | ----------- |
-| **CardAlert** | Tarjetas de alerta con colores y modos personalizables |
-| **CardCode** | Bloques de código con resaltado de sintaxis (highlight.js), formato con Prettier, lightbox, números de línea y copia al portapapeles |
-| **CardOptionsExpand** | Tarjeta expandible con animaciones suaves |
-| **ListComponent** | Lista interactiva con modo lista y modo todo |
-| **LoadButton** | Botón expandible con estados de carga |
+```vue
+<script setup lang="ts">
+import { CardAlert } from '@ionic-extra/vue'
+</script>
 
-## Estructura del repositorio
+<template>
+  <CardAlert color="primary" title="Hello!" message="Ready to use component." />
+</template>
+```
+
+Full documentation, examples and component props at
+**[ionic-components.dowar.xyz](https://ionic-components.dowar.xyz/)**.
+
+---
+
+## 🧩 Available components (Vue)
+
+| Component | Description | Docs |
+|---|---|---|
+| `LoadButton` | Button with loading state and animation | [docs](https://ionic-components.dowar.xyz/components/button-expand) |
+| `CardAlert` | Card with info message and dynamic color | [docs](https://ionic-components.dowar.xyz/components/card-alert) |
+| `CardOptionsExpand` | Expandable accordion for long content | [docs](https://ionic-components.dowar.xyz/components/card-expand-options) |
+| `CardCode` | Code block with syntax highlighting | [docs](https://ionic-components.dowar.xyz/components/card-code) |
+| `ListComponent` | Generic list with editable items | [docs](https://ionic-components.dowar.xyz/components/list) |
+
+---
+
+## 🛠 For contributors
+
+### Monorepo structure
 
 ```
 ionic-extra-components/
 ├── packages/
-│   ├── vue/          → @ionic-extra/vue       (librería publicable)
-│   ├── react/        → @ionic-extra/react     (placeholder)
-│   └── angular/      → @ionic-extra/angular   (placeholder)
+│   ├── vue/          → @ionic-extra/vue         (active)
+│   ├── react/        → @ionic-extra/react       (coming soon)
+│   └── angular/      → @ionic-extra/angular     (coming soon)
 ├── apps/
-│   └── docs/         → sitio público en ionic-components.dowar.xyz
-├── docs/superpowers/ → especificaciones y planes de desarrollo
-└── guides/           → plantillas para nuevos componentes
+│   └── docs/         → public site (ionic-components.dowar.xyz)
+├── guides/           → templates for components and composables
+├── DEPLOY.md         → deployment guide
+└── AGENTS.md         → code conventions (for AI)
 ```
 
-## Inicio rápido
+### Tech stack
+
+| Tool | Version |
+|---|---|
+| pnpm workspaces | >= 9 |
+| Node | LTS |
+| Vue | 3.5 |
+| Ionic Vue | 8.8.12 |
+| Vite | 6 (docs) / 5 (library) |
+| TypeScript | 5.7 |
+
+### Main commands
 
 ```bash
-git clone git@gitlab.com:dowardev/ionic-extra-components.git
-cd ionic-extra-components
-pnpm install
-```
-
-### Ver la web de documentación en local
-
-```bash
+# Dev server (docs)
 pnpm dev
-# → http://localhost:5173
-```
 
-### Build de producción (paquete + web)
-
-```bash
+# Build packages + docs
 pnpm build
-```
 
-### Tests unitarios
-
-```bash
+# Unit tests
 pnpm test:unit
+
+# Lint
+pnpm lint
 ```
 
-## Cómo usar `@ionic-extra/vue` en tu proyecto
+### Publishing changes
 
-```bash
-pnpm add @ionic-extra/vue
-```
+See [DEPLOY.md](DEPLOY.md) for the full automated deployment and npm publishing process.
 
-Ejemplo con CardAlert:
+---
 
-```vue
-<template>
-  <CardAlert color="primary" border>
-    <template #icon>
-      <ion-icon :icon="alertOutline" />
-    </template>
-    <template #title>Hola</template>
-    <template #content>Mundo</template>
-  </CardAlert>
-</template>
-
-<script setup lang="ts">
-import { CardAlert } from '@ionic-extra/vue'
-import { alertOutline } from 'ionicons/icons'
-</script>
-```
-
-Componentes disponibles: `CardAlert`, `CardCode`, `CardOptionsExpand`,
-`ListComponent`, `LoadButton`.
-
-## Sitio de documentación
-
-El sitio público vive en [`apps/docs/`](apps/docs/) y se sirve en
-**[ionic-components.dowar.xyz](https://ionic-components.dowar.xyz/)**.
-
-Está construido con el mismo stack que la librería (Ionic + Vue 3) y consume
-`@ionic-extra/vue` directamente desde el workspace (`workspace:*`),
-garantizando que la documentación siempre coincide con el código publicado.
-
-Para instrucciones de despliegue, ver [`DEPLOY.md`](DEPLOY.md).
-
-## Cómo contribuir
-
-1. Crea una rama desde `master`.
-2. Sigue las convenciones de [`AGENTS.md`](AGENTS.md):
-   - TypeScript con parámetros nombrados
-   - Componentes Vue sin `<ion-page>`/`<ion-header>`/`<ion-content>`
-   - Layout con utilidades de Ionic
-3. Antes de abrir un PR:
-   ```bash
-   pnpm build
-   pnpm test:unit
-   pnpm lint
-   ```
-4. Nunca commitees secretos ni llaves.
-
-## Convenciones de código
-
-Ver [`AGENTS.md`](AGENTS.md) para las reglas completas.
-
-## Licencia
+## 📄 License
 
 [GPL-3.0](LICENSE)

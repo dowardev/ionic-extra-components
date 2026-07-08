@@ -1,132 +1,203 @@
-# Despliegue (Deploy)
+# Deploy
 
-Esta guía cubre el proceso de publicación de la página de documentación
-(`apps/docs/`) y la publicación de la librería npm (`@ionic-extra/vue`).
+> How to publish the documentation site and the npm packages in this monorepo.
 
-## 1. Visión general
+---
 
-El sitio público se sirve desde un hosting compartido en
-`195.179.236.189:65002`, raíz:
-`/home/u902881280/public_html/subdomains/ionic-components/`.
+## 🟢 Executive summary
 
-El pipeline está definido en [`.gitlab-ci.yml`](.gitlab-ci.yml) con tres
-etapas:
+- **Website** → every `push` to `master` triggers an automated GitLab pipeline
+  that builds, packages and uploads files to the server.
+- **npm packages** → published **manually** from your local terminal
+  (independent from the website deploy).
 
-1. **build** — instala dependencias, compila `@ionic-extra/vue` y
-   `apps/docs`, deja `apps/docs/dist/` como artefacto.
-2. **package** — crea `dist.tar.gz` a partir del `dist/` anterior.
-3. **deploy** — sube `dist.tar.gz` por SCP al servidor y lo extrae en la
-   carpeta de destino vía SSH.
-
-## 2. Pre-requisitos
-
-### Variables en GitLab CI (Settings → CI/CD → Variables)
-
-- `SSH_PRIVATE_KEY`: llave SSH privada con acceso al servidor destino.
-
-### Local (para deployments manuales)
-
-- acceso SSH al servidor con la llave configurada
-- `tar`, `scp` y `pnpm` instalados
-
-## 3. Despliegue automático
-
-Push a la rama `master` dispara el pipeline:
-
-```bash
-git push origin master
+```
+Push to master
+     │
+     ▼
+  ┌──────┐   ┌─────────┐   ┌────────┐
+  │ build │ → │ package │ → │ deploy │ → Server
+  └──────┘   └─────────┘   └────────┘
+                                    ↘ User visits ionic-components.dowar.xyz
 ```
 
-El pipeline corre en orden: build → package → deploy. Puedes seguirlo en
-GitLab → CI/CD → Pipelines.
+---
 
-### Si falla
+## 🔵 Prerequisites
 
-- **build**: revisar `pnpm install` y los logs de `vue-tsc`.
-- **package**: el artefacto `dist/` no se generó; revisar el job anterior.
-- **deploy**: problema de SSH. Revisar que `SSH_PRIVATE_KEY` siga válida.
+### Human
 
-## 4. Despliegue manual
+| Requirement | Where to configure |
+|---|---|
+| Server private SSH key | GitLab → Settings → CI/CD → Variables (`SSH_PRIVATE_KEY`) |
+| npm account with publish access on `@ionic-extra` | [npmjs.com](https://npmjs.com) |
+
+### Local tools
+
+- Node LTS
+- pnpm >= 9
+- `tar`, `scp`, `ssh` installed
+
+### Quick glossary
+
+| Term | Meaning |
+|---|---|
+| Pipeline | Sequence of automated steps (build → package → deploy) |
+| SSH / SCP | Secure protocols to transfer files to a remote server |
+| Artifact | File or folder produced by a CI job, reusable later |
+| Peer dependency | A dependency that the project expects **you** to install yourself |
+| Lockfile | File (`pnpm-lock.yaml`) that locks exact dependency versions |
+
+---
+
+## 🔵 Automated deploy (CI/CD)
+
+Every push to `master` runs the pipeline defined in
+[`.gitlab-ci.yml`](.gitlab-ci.yml).
+
+### Stages
+
+| Stage | What it does | Approximate duration |
+|---|---|---|
+| **build** | `pnpm install`, compiles Vue package and docs app | 1–2 min |
+| **package** | Compresses `apps/docs/dist/` into `dist.tar.gz` | < 10 s |
+| **deploy** | Sends `.tar.gz` to the server and extracts it | < 15 s |
+
+### How to follow
+
+1. Go to GitLab → **CI/CD → Pipelines**.
+2. Select the latest pipeline.
+3. Each job should be green ✅.
+4. Visit <https://ionic-components.dowar.xyz/> to confirm changes.
+
+---
+
+## 🟠 Manual deploy (if CI fails)
+
+Useful when CI fails or you need to restore a previous version.
+
+Get the connection values from [`.gitlab-ci.yml`](.gitlab-ci.yml)
+(not included here for security).
+
+### Steps
 
 ```bash
-# desde la raíz del monorepo
+# 1. Install dependencies (monorepo root)
 pnpm install --frozen-lockfile
-pnpm --filter @ionic-extra/vue build
-pnpm --filter @ionic-extra/docs build
 
+# 2. Build Vue package + docs
+pnpm -r build
+
+# 3. Compress the docs build
 cd apps/docs && tar czvf ../../dist.tar.gz -C dist .
 cd ../..
 
-scp -P 65002 dist.tar.gz \
-  u902881280@195.179.236.189:/home/u902881280/public_html/subdomains/ionic-components
+# 4. Upload to server
+scp -P <PORT> dist.tar.gz <USER>@<HOST>:<DEST_PATH_TMP>
 
-ssh -p 65002 u902881280@195.179.236.189 \
-  'cd /home/u902881280/public_html/subdomains/ionic-components && tar xzvf dist.tar.gz'
+# 5. Extract on server
+ssh -p <PORT> <USER>@<HOST> \
+  'cd <DEST_PATH> && tar xzvf <DEST_PATH_TMP>/dist.tar.gz'
 
+# 6. Clean up
 rm dist.tar.gz
 ```
 
-## 5. Publicar nueva versión de `@ionic-extra/vue` en npm
+### Manual deploy checklist
 
-Esto es independiente del deploy web.
+- [ ] SSH access to server verified (`ssh -p <PORT> <USER>@<HOST>`).
+- [ ] `pnpm install --frozen-lockfile` runs without errors.
+- [ ] `pnpm -r build` finishes without errors.
+- [ ] `dist.tar.gz` was generated.
+- [ ] `scp` completed (no `Permission denied`).
+- [ ] `ssh` + `tar` executed without errors.
+- [ ] Site accessible at <https://ionic-components.dowar.xyz/>.
 
-### Requisitos
+---
 
-- cuenta npm con permisos de publish sobre `@ionic-extra/vue`
-- `pnpm login` o `NPM_TOKEN` configurado
+## 🟣 Publishing a new npm package version
 
-### Flujo
+This is **independent** from the website deploy. Only applies to publishable
+packages in `packages/<framework>/`.
+
+| Package | Status |
+|---|---|
+| `@ionic-extra/vue` | ✅ Active |
+| `@ionic-extra/angular` | 🚧 Coming soon |
+| `@ionic-extra/react` | 🚧 Coming soon |
+
+### Requirements
+
+- **Authenticate with npm** (choose one):
+
+  ```bash
+  # Option A: interactive login (local)
+  pnpm login
+  # prompts for username / password / email
+
+  # Option B: token for CI or automated scripts
+  # 1) Generate a token at https://www.npmjs.com/settings/<username>/tokens
+  # 2) Export it before publishing:
+  export NPM_TOKEN=your_token_here
+  ```
+
+  > **Tip:** `pnpm login` is enough if you publish from your machine.
+  > `NPM_TOKEN` is used in GitLab CI to avoid exposing credentials.
+
+### Steps
 
 ```bash
-# 1. Bump de versión
-cd packages/vue
-pnpm version patch   # o minor / major
+# 1.
+cd packages/<framework>
 
 # 2. Build
-pnpm --filter @ionic-extra/vue build
+pnpm --filter @ionic-extra/<framework> build
 
-# 3. Tests
-pnpm --filter @ionic-extra/vue test:unit
+# 3. Run tests
+pnpm --filter @ionic-extra/<framework> test:unit
 
-# 4. Publish
-pnpm --filter @ionic-extra/vue publish
-
-# 5. Push commit + tag
-git push && git push --tags
+# 4. Publish (npm prints the published version, e.g. @ionic-extra/vue@0.15.0)
+pnpm --filter @ionic-extra/<framework> publish
 ```
 
-### Pre-flight
+### npm publish checklist
 
-Antes de publicar:
+- [ ] Local build succeeds.
+- [ ] Unit tests pass.
+- [ ] `pnpm publish` succeeds.
 
-- el changelog o `git log` muestra los cambios incluidos
-- los nuevos props/atributos están documentados en `apps/docs/`
-- las peer-dependencies (`@ionic/vue`, `vue`, `vue-router`, `ionicons`)
-  siguen siendo compatibles
+---
 
-## 6. Rollback
+## 🔴 Troubleshooting
 
-El último build bueno está disponible como artefacto en GitLab:
-CI/CD → Pipelines → build exitoso → descargar `dist.tar.gz`.
+| 🔴 | Problem | Likely cause | Solution |
+|---|---|---|---|
+| 🔴 | `Permission denied (publickey)` during deploy | `SSH_PRIVATE_KEY` invalid or expired | Regenerate key, update in GitLab → Settings → CI/CD → Variables |
+| 🔴 | `No space left on device` on server | Disk full | SSH into server and clean temp files |
+| 🟠 | `tsconfig include` empty during build | Merge conflict in `tsconfig.json` | Restore with `include: ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]` |
+| 🟠 | `@ionic/vue peer dep mismatch` | Outdated Ionic version | Align `apps/docs/package.json` to `^8.8.12` |
+| 🟡 | Site doesn't reflect changes | Browser cache | `Ctrl+Shift+R` or incognito window |
+| 🟡 | `pnpm install` fails | Outdated lockfile | Delete `node_modules` and regenerate with `pnpm install` |
 
-Para restaurar:
+---
 
-1. Descarga el `dist.tar.gz` del build anterior.
-2. Súbelo manualmente con los comandos de la sección 4.
+## 🔴 Rollback
 
-## 7. Troubleshooting
+1. Go to GitLab → **CI/CD → Pipelines**.
+2. Find a previous **green** pipeline.
+3. Download the `dist.tar.gz` artifact from that pipeline.
+4. Follow the steps in the **[Manual deploy](#manual-deploy-if-ci-fails)** section
+   using that file.
 
-| Problema | Causa probable | Solución |
-|----------|---------------|----------|
-| `Permission denied (publickey)` en deploy | `SSH_PRIVATE_KEY` no válida | Regenerar llave, actualizar en GitLab Variables |
-| `No space left on device` en servidor | Disco lleno | Conectar por SSH y limpiar archivos temporales |
-| `tsconfig include vacío` al hacer build | Conflicto de merge | Restaurar `apps/docs/tsconfig.json` con `include: ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]` |
-| `@ionic/vue peer dep mismatch` | Versión desactualizada | Alinear `apps/docs/package.json` a `^8.8.12` |
-| Sitio no refleja cambios | Caché del navegador | Ctrl+Shift+R o ventana de incógnito |
-| `pnpm install` falla | Lockfile desactualizado | Borrar `node_modules` y regenerar con `pnpm install` |
+---
 
-## 8. Archivos relevantes
+## 📚 Reference files
 
-- [`.gitlab-ci.yml`](.gitlab-ci.yml) — definición del pipeline
-- [`apps/docs/package.json`](apps/docs/package.json) — dependencias del sitio
-- [`packages/vue/package.json`](packages/vue/package.json) — definición del paquete npm
+| File | Content |
+|---|---|
+| [`.gitlab-ci.yml`](.gitlab-ci.yml) | Full CI/CD pipeline definition |
+| [`packages/vue/package.json`](packages/vue/package.json) | `@ionic-extra/vue` — dependencies and scripts |
+| [`packages/react/package.json`](packages/react/package.json) | `@ionic-extra/react` — placeholder |
+| [`packages/angular/package.json`](packages/angular/package.json) | `@ionic-extra/angular` — placeholder |
+| [`apps/docs/package.json`](apps/docs/package.json) | Documentation site |
+| [`README.md`](README.md) | Project introduction (for consumers and contributors) |
