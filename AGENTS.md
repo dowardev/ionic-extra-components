@@ -1,171 +1,108 @@
-# AGENTS.md - ionic-extra-components (Monorepo)
+# AGENTS.md
 
-> Monorepo containing Ionic Framework extra components for Vue, React, and Angular.
+> Operational rules and conventions for the AI agent working on this monorepo.
+> For humans with questions about the project: see [README.md](README.md).
+> For deployments and publishing: see [DEPLOY.md](DEPLOY.md).
 
-## Project Structure
+---
 
-```
-ionic-extra-components/
-├── packages/
-│   ├── vue/                ← @ionic-extra/vue (Ionic Vue components)
-│   │   ├── src/
-│   │   │   ├── componentes/vue/   ← Vue components
-│   │   │   ├── composables/       ← Vue composables
-│   │   │   └── index.ts           ← entry point
-│   │   ├── package.json
-│   │   └── vite.config.ts
-│   ├── react/              ← @ionic-extra/react (placeholder)
-│   └── angular/            ← @ionic-extra/angular (placeholder)
-├── apps/
-│   └── vue-demo/           ← Vue demo app (dev server)
-├── package.json            ← root: workspace orchestration
-├── pnpm-workspace.yaml
-└── README.md
-```
+## Global rules
 
-## Framework Support
+| Rule | Explanation |
+|---|---|
+| **No commits** | Unless explicitly requested by the user. This **overrides** any skill that suggests committing. |
+| **No `ion-page`, `ion-header`, `ion-content`** | Library components are reusable. Those elements belong to the consuming app. |
+| **Import Ionic explicitly** | Every component must import the Ionic components it uses in its `<script setup>`. |
+| **Ionic-first layout** | Prefer `ion-grid`/`ion-row`/`ion-col`, `ion-list`/`ion-item`, `ion-card` and CSS utilities (`ion-padding-*`, `ion-text-*`) over `<div>` with manual styles. |
 
-| Framework  | Status       |
-|------------|-------------|
-| **Vue**    | ✅ Habilitado |
-| **Angular**| 🚧 Próximamente |
-| **React**  | 🚧 Próximamente |
+---
 
-## Developer Commands
+## Vue / TypeScript conventions
 
-```bash
-# Dev server (Vue demo app)
-pnpm dev
+### Named parameters
 
-# Build all packages
-pnpm build
-
-# Build specific package
-pnpm build:vue
-
-# Preview
-pnpm preview
-
-# Lint all
-pnpm lint
-
-# Unit tests (all packages)
-pnpm test:unit
-
-# E2E tests
-pnpm test:e2e
-
-# Filter to specific package
-pnpm --filter @ionic-extra/vue <command>
-pnpm --filter vue-demo <command>
-```
-
-## Vue Library Architecture
-
-### Library (`packages/vue/`)
-
-- **Ionic 8** + **Vue 3** with Composition API
-- Components in `packages/vue/src/componentes/vue/`
-- Composables in `packages/vue/src/composables/`
-- Entry point `packages/vue/src/index.ts` re-exports all public components
-- Built as UMD + ES modules via Vite library mode
-- Published to npm as `@ionic-extra/vue`
-
-## Commit Policy
-
-NEVER create git commits unless the user explicitly requests it. This overrides any skill or workflow that suggests committing as a final step.
-
-## Vue Code Conventions
-
-### TypeScript: Named Parameters Pattern
-
-All functions must use a single `params` object instead of positional parameters. Destructure inside the function body.
+All functions receive a single `params` object and destructure at the top:
 
 ```ts
-function holaMundo(params: { objeto1: string; objeto2: number }) {
-  const { objeto1, objeto2 } = params
+function myFunction(params: { name: string; age: number }) {
+  const { name, age } = params
 }
 ```
 
-### Vue Components: Template Structure
+### Numbered `<script setup>` structure
 
-Components are reusable blocks. NO `<ion-page>`, NO `<ion-header>`, NO `<ion-content>`.
-Since this is a **library**, every component must be self-contained and receive all data via props/emits.
-
-```vue
-<template>
-  <!-- No ion-page — this is a reusable component -->
-  <ion-list>
-    <ion-item>...</ion-item>
-  </ion-list>
-
-  <!-- popovers -->
-  <!-- end popovers -->
-
-  <!-- alerts -->
-  <!-- end alerts -->
-</template>
-```
-
-**Script (`<script lang="ts" setup>`) — numbered section structure:**
+Components **must** follow this order, with numbered comments:
 
 ```ts
-<script setup lang="ts">
 // 1. Imports (vue/ionicons/ionic)
-import { ref, computed, type Ref } from 'vue'
-import { addOutline } from 'ionicons/icons'
-import { IonButton, IonContent, IonList } from '@ionic/vue'
-
 // 2. Composable imports
-import { useElementList } from '@/lib/composables/useElementList'
-
 // 3. Child components
-import ChildComponent from './ChildComponent.vue'
-
 // 4. Types (import type only)
-import type { SomeType } from '@/lib/types'
-
 // 5. Props & Emits
-defineProps<{ items: Item[] }>()
-defineEmits<{ change: [value: Item[]] }>()
-
 // 6. Vars & const
-const isOpen = ref(false)
-const loading = ref(false)
-
 // 7. Watch
-watch(() => props.items, (val) => { /* ... */ })
-
 // 8. Computed
-const filtered = computed(() => items.value.filter(/* ... */))
-
 // 9. Lifecycle
-onMounted(() => { loadData() })
-
 // 10. Functions (named parameters pattern)
-function loadData(params: { force?: boolean }) {
-  const { force } = params
-}
-</script>
 ```
 
-**Rules:**
-- Each section **must** have its numbered comment
-- Section 1 groups **all** value imports
-- Section 4 is **exclusively** `import type`
-- ⚠️ **Ionic imports go in section 1**, never in section 4
-- Component file names: `PascalCase.vue`
+- Empty sections are omitted (but the next number stays the same).
+- Ionic imports go in section 1, never in section 4.
 
-### Vue Components: Ionic Imports
+### File naming
 
-All Vue components that use Ionic components in their template **must explicitly import** those components in **section 1**.
+| Type | Convention | Example |
+|---|---|---|
+| Vue component | `PascalCase.vue` | `CardAlert.vue` |
+| Composable | `use<Name>.ts` | `useElementList.ts` |
+| Public types | `PascalCase` | `CardAlertProps` |
 
-### Ionic-First Layout
+---
 
-Prefer Ionic layout utilities over custom CSS:
+## File index
 
-- `ion-grid` / `ion-row` / `ion-col` for responsive layout
-- Utility classes: `ion-padding-*`, `ion-margin-*`, `ion-text-*`, `ion-justify-content-*`, `ion-align-items-*`
-- `ion-list` with `ion-item` for forms
-- `ion-card` for cards
-- Do NOT use `<div>` with manual styles when an equivalent Ionic component exists
+> Which file to edit for each common task.
+
+| If I want to… | File(s) to edit |
+|---|---|
+| Create a new component | `packages/vue/src/componentes/vue/MyComponent.vue` + `packages/vue/src/index.ts` (export) |
+| Create a new composable | `packages/vue/src/composables/useXxx.ts` + `packages/vue/src/index.ts` (export) |
+| Change a component's documentation page | `apps/docs/src/components/` (e.g. `CardAlertComponent.vue`) |
+| Add a new route to the website | `apps/docs/src/router/index.ts` |
+| Change i18n texts | `apps/docs/i18n.json` (auto-synced with lingo.dev) |
+| Change the CI/CD pipeline | `.gitlab-ci.yml` |
+| Change Vue package dependencies | `packages/vue/package.json` |
+| Change Vue library peer dependencies | `packages/vue/package.json` → `peerDependencies` |
+| Change TypeScript configuration | `packages/vue/tsconfig.json` |
+| Change build configuration (vite) | `packages/vue/vite.config.ts` |
+| Change generated public types | `packages/vue/vite.config.ts` (dts plugin) |
+| Use template for new component | `guides/TemplateComponent.vue` |
+| Use template for new composable | `guides/TemplateComposable.ts` |
+
+---
+
+## Agent workflow
+
+1. Receive task from user.
+2. **Before touching code**, invoke the relevant skill:
+   - New feature or behavior change → **brainstorming**
+   - Bug → **systematic-debugging**
+   - Implementation → **test-driven-development** (if applicable)
+3. Check the [file index](#file-index) to know which files to touch.
+4. Implement.
+5. Verify:
+   ```bash
+   pnpm lint
+   pnpm test:unit
+   pnpm build
+   ```
+6. Do not commit (unless the user asks).
+
+---
+
+## What's NOT here
+
+| If you need… | Look in… |
+|---|---|
+| Project introduction, installing as a library, dev commands | [`README.md`](README.md) |
+| Deploy process, npm publishing, troubleshooting | [`DEPLOY.md`](DEPLOY.md) |

@@ -1,0 +1,21 @@
+<template>
+  <ion-page>
+    <div>
+      <ListComponent
+        :input="{ placeholder: 'Elemento...', fill: 'solid' }"
+        :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+        :elements="['Item 1', 'Item 2']"
+      />
+      <ListComponent
+        :input="{ placeholder: 'Elemento...', fill: 'outline' }"
+        :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+        :elements="['Item 1', 'Item 2']"
+      />
+    </div>
+  </ion-page>
+</template>
+
+<script setup lang="ts">
+import { IonPage } from "@ionic/vue"
+import { ListComponent } from "@ionic-extra/vue"
+</script>

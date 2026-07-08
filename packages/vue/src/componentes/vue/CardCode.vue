@@ -1,358 +1,412 @@
 <template>
   <ion-card
     class="card-code"
-    :class="{ 'no-shadow': !shadow, 'custom-border': border }"
-    :style="border && color ? { '--border-color': `var(--ion-color-${color})` } : {}"
+    :color="color || undefined"
+    :class="{
+      'card-code-border': border,
+      'card-code-shadow': shadow,
+    }"
   >
-    <ion-card-header
-      v-if="showCopyButton || $slots.title || $slots.icon"
-      class="card-code-header"
-    >
-      <div v-if="$slots.icon" class="card-code-icon">
-        <slot name="icon" />
-      </div>
-      <ion-card-title v-if="$slots.title">
-        <slot name="title" />
+    <ion-card-header>
+      <ion-card-title class="card-code-title">
+        <slot name="icon">
+          <ion-icon :icon="codeSlashOutline" />
+        </slot>
+        <span class="card-code-title-text">
+          <slot name="title">
+            {{ languageTitle }}
+          </slot>
+        </span>
       </ion-card-title>
-      <ion-button
-        fill="clear"
-        size="small"
-        color="medium"
-        :aria-label="copied ? 'Código copiado' : 'Copiar código'"
-        @click="copyToClipboard"
-      >
-        <ion-icon
-          :icon="copied ? checkmarkOutline : copyOutline"
-          :color="copied ? 'success' : 'medium'"
-          aria-hidden="true"
-        />
-        <span v-if="copied" class="copy-feedback">Copiado</span>
-      </ion-button>
+
+      <div class="card-code-actions">
+        <ion-button
+          v-if="lineNumbers"
+          fill="clear"
+          size="small"
+          aria-label="Toggle line numbers"
+          @click="toggleLineNumbers"
+        >
+          <ion-icon :icon="listOutline" />
+        </ion-button>
+
+        <ion-button
+          fill="clear"
+          size="small"
+          aria-label="Expand code"
+          @click="openLightbox"
+        >
+          <ion-icon :icon="expandOutline" />
+        </ion-button>
+
+        <ion-button
+          v-if="showCopyButton"
+          fill="clear"
+          size="small"
+          aria-label="Copy code"
+          @click="copyCode"
+        >
+          <ion-icon :icon="copied ? checkmarkOutline : copyOutline" />
+        </ion-button>
+      </div>
     </ion-card-header>
 
-    <ion-card-content class="card-code-content">
-      <pre
-        v-if="code"
-        class="code-block"
-        :class="{ 'line-numbers': lineNumbers }"
-      ><code
-  v-html="highlightedCode"
-></code></pre>
-
-      <p v-else class="placeholder-text">
-        Sin contenido de código para mostrar
-      </p>
+    <ion-card-content>
+      <div class="code-wrapper">
+        <pre><code ref="codeBlock" :class="lineNumbersClass" v-html="displayCode" /></pre>
+      </div>
     </ion-card-content>
   </ion-card>
+
+  <ion-modal
+    :is-open="isLightboxOpen"
+    @did-dismiss="isLightboxOpen = false"
+  >
+    <ion-header>
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <ion-button @click="isLightboxOpen = false">
+            <ion-icon :icon="closeOutline" />
+          </ion-button>
+        </ion-buttons>
+        <ion-title>{{ languageTitle }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button v-if="showCopyButton" @click="copyCode">
+            <ion-icon :icon="copied ? checkmarkOutline : copyOutline" />
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <pre class="lightbox-code"><code v-html="displayCode" /></pre>
+    </ion-content>
+  </ion-modal>
 </template>
 
 <script setup lang="ts">
-import { IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonIcon } from "@ionic/vue";
-import { copyOutline, checkmarkOutline } from "ionicons/icons";
-import { ref, watch, onMounted, onUnmounted } from "vue";
-import Prism from "prismjs";
+// 1. Imports (vue/ionicons/ionic)
+import {
+  ref,
+  computed,
+  onMounted,
+  watch,
+  useSlots,
+  type VNode,
+} from 'vue'
+import {
+  codeSlashOutline,
+  listOutline,
+  expandOutline,
+  copyOutline,
+  checkmarkOutline,
+  closeOutline,
+} from 'ionicons/icons'
+import {
+  IonButton,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonModal,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/vue'
 
+// 2. Composable imports — none
+
+// 3. Child components — none
+
+// 4. Types — none
+
+// 5. Props & Emits
 const props = withDefaults(
   defineProps<{
-    code: string;
-    language?: string;
-    lineNumbers?: boolean;
-    showCopyButton?: boolean;
-    color?: string;
-    border?: boolean;
-    shadow?: boolean;
-    prettierFormat?: boolean;
+    code?: string
+    language?: string
+    color?: string
+    border?: boolean
+    shadow?: boolean
+    lineNumbers?: boolean
+    showCopyButton?: boolean
+    prettierFormat?: boolean
   }>(),
   {
-    code: "",
-    language: "javascript",
-    lineNumbers: false,
-    showCopyButton: true,
-    color: "",
+    language: 'default',
     border: false,
     shadow: true,
+    lineNumbers: false,
+    showCopyButton: true,
     prettierFormat: false,
   },
-);
+)
 
 const emit = defineEmits<{
-  (e: "copy", value: string): void;
-}>();
+  copy: [code: string]
+}>()
 
-const copied = ref(false);
-let timeoutId: ReturnType<typeof setTimeout> | null = null;
+// 6. Vars & const
+const slots = useSlots() as Record<string, ((...args: any[]) => any[]) | undefined>
 
-async function loadLanguage(lang: string) {
-  if (Prism.languages[lang]) return;
-  try {
-    await import(`prismjs/components/prism-${lang}`);
-  } catch {
-    if (lang !== "javascript") {
-      await loadLanguage("javascript");
+const isLightboxOpen = ref(false)
+const showLineNumbers = ref(props.lineNumbers)
+const copied = ref(false)
+const codeBlock = ref<HTMLElement | null>(null)
+const formattedCode = ref('')
+
+// 7. Watch
+watch(
+  () => [props.code, props.prettierFormat, props.language],
+  async () => {
+    await formatAndHighlight()
+  },
+  { immediate: true },
+)
+
+watch(
+  () => props.code,
+  () => {
+    copied.value = false
+  },
+)
+
+// 8. Computed
+const codeFromSlot = computed(() => {
+  const codeSlot = slots.code
+  if (!codeSlot) return ''
+  return extractTextFromVNodes(codeSlot())
+})
+
+const sourceCode = computed(() => props.code ?? codeFromSlot.value)
+
+const displayCode = computed(() => wrapLines(formattedCode.value || sourceCode.value))
+
+const languageTitle = computed(() => {
+  const titleSlot = slots.title
+  if (titleSlot && titleSlot({}).length > 0) return ''
+  if (props.language && props.language !== 'default') {
+    return props.language.charAt(0).toUpperCase() + props.language.slice(1)
+  }
+  return 'Custom'
+})
+
+const lineNumbersClass = computed(() => ({
+  'line-numbers': showLineNumbers.value,
+}))
+
+// 9. Lifecycle
+onMounted(async () => {
+  await formatAndHighlight()
+})
+
+// 10. Functions
+function wrapLines(code: string): string {
+  if (!showLineNumbers.value) return code
+  return code
+    .split('\n')
+    .map(line => `<span class="line">${line || '&nbsp;'}</span>`)
+    .join('\n')
+}
+
+function toggleLineNumbers(): void {
+  showLineNumbers.value = !showLineNumbers.value
+}
+
+function extractTextFromVNodes(vnodes: VNode[]): string {
+  let text = ''
+  for (const node of vnodes) {
+    if (typeof node.children === 'string') {
+      text += node.children
+    } else if (Array.isArray(node.children)) {
+      text += extractTextFromVNodes(node.children as VNode[])
+    } else if (node.props?.code) {
+      text += node.props.code
     }
   }
+  return text
 }
 
-function wrapLines(html: string): string {
-  const lines = html.split("\n");
-  if (lines.length <= 1) return html;
-  return lines.map((line) => `<span class="line">${line || " "}</span>`).join("\n");
-}
-
-const highlightedCode = ref("");
-
-async function highlight() {
-  if (!props.code) {
-    highlightedCode.value = "";
-    return;
+async function loadLanguage(lang: string): Promise<any> {
+  if (lang === 'default' || !lang) return null
+  const languageMap: Record<string, () => Promise<any>> = {
+    javascript: () => import('highlight.js/lib/languages/javascript'),
+    typescript: () => import('highlight.js/lib/languages/typescript'),
+    html: () => import('highlight.js/lib/languages/xml'),
+    xml: () => import('highlight.js/lib/languages/xml'),
+    css: () => import('highlight.js/lib/languages/css'),
+    json: () => import('highlight.js/lib/languages/json'),
+    php: () => import('highlight.js/lib/languages/php'),
+    bash: () => import('highlight.js/lib/languages/bash'),
+    shell: () => import('highlight.js/lib/languages/bash'),
   }
-
-  await loadLanguage(props.language);
-
-  const html = Prism.highlight(
-    props.code,
-    Prism.languages[props.language] || Prism.languages.javascript,
-    props.language,
-  );
-
-  highlightedCode.value = props.lineNumbers ? wrapLines(html) : html;
-}
-
-async function copyToClipboard() {
+  const loader = languageMap[lang]
+  if (!loader) return null
   try {
-    await navigator.clipboard.writeText(props.code);
-    copied.value = true;
-    emit("copy", props.code);
-    timeoutId = setTimeout(() => {
-      copied.value = false;
-    }, 2000);
+    return await loader()
   } catch {
-    emit("copy", "");
+    return null
   }
 }
 
-watch(() => props.code, highlight);
-watch(() => props.language, highlight);
-watch(() => props.lineNumbers, highlight);
+async function formatWithPrettier(code: string, lang: string): Promise<string> {
+  if (!props.prettierFormat) return code
 
-onMounted(highlight);
+  try {
+    const prettier = await import('prettier/standalone')
+    const plugins: any[] = []
 
-onUnmounted(() => {
-  if (timeoutId) {
-    clearTimeout(timeoutId);
+    const pluginMap: Record<string, () => Promise<any>> = {
+      html: () => import('prettier/plugins/html'),
+      typescript: () => import('prettier/plugins/typescript'),
+      babel: () => import('prettier/plugins/babel'),
+      estree: () => import('prettier/plugins/estree'),
+      postcss: () => import('prettier/plugins/postcss'),
+      css: () => import('prettier/plugins/postcss'),
+    }
+
+    const pluginKey = lang === 'default' ? 'html' : lang
+    const loader = pluginMap[pluginKey]
+    if (loader) {
+      plugins.push(await loader())
+    }
+
+    if (lang === 'php') {
+      const phpPlugin = await import('@prettier/plugin-php')
+      plugins.push(phpPlugin)
+    }
+
+    const parserMap: Record<string, string> = {
+      javascript: 'babel',
+      typescript: 'typescript',
+      html: 'html',
+      xml: 'html',
+      css: 'css',
+      json: 'babel',
+      php: 'php',
+      bash: 'markdown',
+      shell: 'markdown',
+    }
+
+    const parser = parserMap[lang] || 'babel'
+
+    const result = await prettier.format(code, {
+      parser,
+      plugins,
+      semi: true,
+      singleQuote: true,
+    })
+    return result
+  } catch {
+    return code
   }
-});
+}
+
+async function highlightCode(code: string, lang: string): Promise<string> {
+  try {
+    const hljsModule = await import('highlight.js')
+    const hljs = (hljsModule as any).default || hljsModule
+    if (lang !== 'default') {
+      const langModule = await loadLanguage(lang)
+      if (langModule) {
+        hljs.registerLanguage(lang, langModule.default || langModule)
+        const result = hljs.highlight(code, { language: lang })
+        return result.value
+      }
+    }
+    const result = hljs.highlightAuto(code)
+    return result.value
+  } catch {
+    return code
+  }
+}
+
+async function formatAndHighlight(): Promise<void> {
+  const formatted = await formatWithPrettier(sourceCode.value, props.language)
+  const highlighted = await highlightCode(formatted, props.language)
+  formattedCode.value = highlighted
+}
+
+function openLightbox(): void {
+  isLightboxOpen.value = true
+}
+
+function copyCode(): void {
+  navigator.clipboard.writeText(sourceCode.value)
+  copied.value = true
+  emit('copy', sourceCode.value)
+  setTimeout(() => {
+    copied.value = false
+  }, 2000)
+}
 </script>
 
 <style scoped>
 .card-code {
-  margin: 0;
-  overflow: hidden;
+  --border-radius: 8px;
 }
 
-.card-code-icon {
+.card-code-border {
+  border: 1px solid var(--ion-color-step-300, #ccc);
+}
+
+.card-code-shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card-code-title {
   display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-code-title-text {
+  flex: 1;
+}
+
+.card-code-actions {
+  display: flex;
+  gap: 4px;
   align-items: center;
 }
 
-.card-code-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 12px;
-}
-
-.card-code-content {
-  padding: 0;
-}
-
-.code-block {
-  margin: 0;
-  padding: 16px 24px;
+.code-wrapper {
   overflow-x: auto;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  background: transparent;
-  tab-size: 2;
-}
-
-.code-block.line-numbers {
-  counter-reset: line-number;
-  padding-left: 0;
-}
-
-.code-block.line-numbers .line {
-  display: block;
-  counter-increment: line-number;
-  padding-left: 48px;
   position: relative;
 }
 
-.code-block.line-numbers .line::before {
-  content: counter(line-number);
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 36px;
-  padding-right: 12px;
-  text-align: right;
-  color: var(--ion-color-step-350, #999);
-  user-select: none;
-  opacity: 0.6;
-}
-
-.placeholder-text {
+.code-wrapper pre {
+  margin: 0;
   padding: 16px;
-  text-align: center;
-  color: var(--ion-color-step-500);
-  font-style: italic;
+  background: var(--ion-color-step-50, #f5f5f5);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.custom-border {
-  border: 1px solid var(--border-color, var(--ion-color-step-200, #e0e0e0));
+.code-wrapper code {
+  font-family: 'Fira Code', 'Consolas', monospace;
 }
 
-.copy-feedback {
-  margin-left: 4px;
-  font-size: 0.75rem;
+.lightbox-code {
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: auto;
 }
 
-@media (prefers-color-scheme: dark) {
-  .code-block :deep(.token.comment),
-  .code-block :deep(.token.prolog),
-  .code-block :deep(.token.doctype),
-  .code-block :deep(.token.cdata) {
-    color: #6a9955;
-  }
-
-  .code-block :deep(.token.punctuation) {
-    color: #d4d4d4;
-  }
-
-  .code-block :deep(.token.property),
-  .code-block :deep(.token.tag),
-  .code-block :deep(.token.boolean),
-  .code-block :deep(.token.number),
-  .code-block :deep(.token.constant),
-  .code-block :deep(.token.symbol),
-  .code-block :deep(.token.deleted) {
-    color: #ce9178;
-  }
-
-  .code-block :deep(.token.selector),
-  .code-block :deep(.token.attr-name),
-  .code-block :deep(.token.string),
-  .code-block :deep(.token.char),
-  .code-block :deep(.token.builtin),
-  .code-block :deep(.token.inserted) {
-    color: #b5cea8;
-  }
-
-  .code-block :deep(.token.operator),
-  .code-block :deep(.token.entity),
-  .code-block :deep(.token.url),
-  .code-block :deep(.language-css .token.string),
-  .code-block :deep(.style .token.string) {
-    color: #d4d4d4;
-  }
-
-  .code-block :deep(.token.atrule),
-  .code-block :deep(.token.attr-value),
-  .code-block :deep(.token.keyword) {
-    color: #569cd6;
-  }
-
-  .code-block :deep(.token.function),
-  .code-block :deep(.token.class-name) {
-    color: #dcdcaa;
-  }
-
-  .code-block :deep(.token.regex),
-  .code-block :deep(.token.important) {
-    color: #d16969;
-  }
-
-  .code-block :deep(.token.important),
-  .code-block :deep(.token.bold) {
-    font-weight: bold;
-  }
-
-  .code-block :deep(.token.italic) {
-    font-style: italic;
-  }
-
-  .code-block :deep(.token.entity) {
-    cursor: help;
-  }
+.line-numbers {
+  counter-reset: line;
 }
 
-@media (prefers-color-scheme: light) {
-  .code-block :deep(.token.comment),
-  .code-block :deep(.token.prolog),
-  .code-block :deep(.token.doctype),
-  .code-block :deep(.token.cdata) {
-    color: #008000;
-  }
-
-  .code-block :deep(.token.punctuation) {
-    color: #666;
-  }
-
-  .code-block :deep(.token.property),
-  .code-block :deep(.token.tag),
-  .code-block :deep(.token.boolean),
-  .code-block :deep(.token.number),
-  .code-block :deep(.token.constant),
-  .code-block :deep(.token.symbol),
-  .code-block :deep(.token.deleted) {
-    color: #905;
-  }
-
-  .code-block :deep(.token.selector),
-  .code-block :deep(.token.attr-name),
-  .code-block :deep(.token.string),
-  .code-block :deep(.token.char),
-  .code-block :deep(.token.builtin),
-  .code-block :deep(.token.inserted) {
-    color: #690;
-  }
-
-  .code-block :deep(.token.operator),
-  .code-block :deep(.token.entity),
-  .code-block :deep(.token.url),
-  .code-block :deep(.language-css .token.string),
-  .code-block :deep(.style .token.string) {
-    color: #9a6e3a;
-  }
-
-  .code-block :deep(.token.atrule),
-  .code-block :deep(.token.attr-value),
-  .code-block :deep(.token.keyword) {
-    color: #07a;
-  }
-
-  .code-block :deep(.token.function),
-  .code-block :deep(.token.class-name) {
-    color: #dd4a68;
-  }
-
-  .code-block :deep(.token.regex),
-  .code-block :deep(.token.important) {
-    color: #e90;
-  }
-
-  .code-block :deep(.token.important),
-  .code-block :deep(.token.bold) {
-    font-weight: bold;
-  }
-
-  .code-block :deep(.token.italic) {
-    font-style: italic;
-  }
-
-  .code-block :deep(.token.entity) {
-    cursor: help;
-  }
+.line-numbers .line::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 24px;
+  padding-right: 8px;
+  text-align: right;
+  color: var(--ion-color-step-400, #999);
 }
 </style>
