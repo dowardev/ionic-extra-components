@@ -442,7 +442,7 @@ import {
   IonIcon,
 } from "@ionic/vue";
 import { computed } from "vue";
-import { ListComponent, CardCode } from "@ionic-extra/vue";
+import { ListComponent, CardCode } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
 
 import snippetDefault from "./snippets/list-component-default.vue?raw"

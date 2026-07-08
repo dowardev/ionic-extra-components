@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "pnpm --filter vue-demo dev",
     "build": "pnpm -r build",
-    "build:vue": "pnpm --filter @ionic-extra/vue build",
+    "build:vue": "pnpm --filter @dowar/ionic-extra-vue build",
     "preview": "pnpm -r preview",
     "test:unit": "pnpm -r test:unit",
     "test:e2e": "pnpm -r test:e2e",

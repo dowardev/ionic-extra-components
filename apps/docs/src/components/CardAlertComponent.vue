@@ -377,7 +377,7 @@ import {
 // Eliminamos el uso de useI18n ya que se usará getTranslation
 
 // components
-import { CardAlert, CardCode } from "@ionic-extra/vue";
+import { CardAlert, CardCode } from "@dowar/ionic-extra-vue";
 import snippetDefault from "./snippets/card-alert-default.vue?raw"
 import snippetBorder from "./snippets/card-alert-border.vue?raw"
 import snippetBackground from "./snippets/card-alert-background.vue?raw"

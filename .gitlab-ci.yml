@@ -20,7 +20,7 @@ build:
   script:
     - corepack enable
     - pnpm install --frozen-lockfile
-    - pnpm --filter @ionic-extra/vue build
+    - pnpm --filter @dowar/ionic-extra-vue build
     - pnpm --filter docs build
   artifacts:
     paths:

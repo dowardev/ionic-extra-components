@@ -377,7 +377,7 @@ import {
 // import { useI18n } from "vue-i18n";
 
 // components
-import { CardCode, CardAlert } from "@ionic-extra/vue";
+import { CardCode, CardAlert } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
 import { computed } from "vue";
 import snippetDefault from "./snippets/card-code-default.vue?raw";

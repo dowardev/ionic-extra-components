@@ -30,7 +30,7 @@ Push to master
 | Requirement | Where to configure |
 |---|---|
 | Server private SSH key | GitLab → Settings → CI/CD → Variables (`SSH_PRIVATE_KEY`) |
-| npm account with publish access on `@ionic-extra` | [npmjs.com](https://npmjs.com) |
+| npm account with publish access on `@dowar` | [npmjs.com](https://npmjs.com) |
 
 ### Local tools
 
@@ -69,6 +69,28 @@ Every push to `master` runs the pipeline defined in
 2. Select the latest pipeline.
 3. Each job should be green ✅.
 4. Visit <https://ionic-components.dowar.xyz/> to confirm changes.
+
+---
+
+## 🔴 Deprecating the legacy package
+
+When a package is renamed (e.g. `ionic-extra-components` → `@dowar/ionic-extra-vue`),
+the old name must be deprecated on npm so users see a migration notice.
+
+### Steps
+
+```bash
+# After publishing the new package, deprecate the old one:
+npm deprecate ionic-extra-components \
+  "⚠️ This package has been renamed to @dowar/ionic-extra-vue. See https://gitlab.com/dowardev/ionic-extra-components for migration instructions."
+```
+
+### Verify
+
+```bash
+npm view ionic-extra-components
+# Should show the deprecation message under "deprecated"
+```
 
 ---
 
@@ -122,9 +144,9 @@ packages in `packages/<framework>/`.
 
 | Package | Status |
 |---|---|
-| `@ionic-extra/vue` | ✅ Active |
-| `@ionic-extra/angular` | 🚧 Coming soon |
-| `@ionic-extra/react` | 🚧 Coming soon |
+| `@dowar/ionic-extra-vue` | ✅ Active |
+| `@dowar/ionic-extra-angular` | 🚧 Coming soon |
+| `@dowar/ionic-extra-react` | 🚧 Coming soon |
 
 ### Requirements
 
@@ -151,13 +173,13 @@ packages in `packages/<framework>/`.
 cd packages/<framework>
 
 # 2. Build
-pnpm --filter @ionic-extra/<framework> build
+pnpm --filter @dowar/ionic-extra-<framework> build
 
 # 3. Run tests
-pnpm --filter @ionic-extra/<framework> test:unit
+pnpm --filter @dowar/ionic-extra-<framework> test:unit
 
-# 4. Publish (npm prints the published version, e.g. @ionic-extra/vue@0.15.0)
-pnpm --filter @ionic-extra/<framework> publish
+# 4. Publish (npm prints the published version, e.g. @dowar/ionic-extra-vue@0.15.0)
+pnpm --filter @dowar/ionic-extra-<framework> publish
 ```
 
 ### npm publish checklist
@@ -165,6 +187,7 @@ pnpm --filter @ionic-extra/<framework> publish
 - [ ] Local build succeeds.
 - [ ] Unit tests pass.
 - [ ] `pnpm publish` succeeds.
+- [ ] (If applicable) Legacy package deprecated: `npm deprecate <legacy-name> <message>`.
 
 ---
 
@@ -196,8 +219,8 @@ pnpm --filter @ionic-extra/<framework> publish
 | File | Content |
 |---|---|
 | [`.gitlab-ci.yml`](.gitlab-ci.yml) | Full CI/CD pipeline definition |
-| [`packages/vue/package.json`](packages/vue/package.json) | `@ionic-extra/vue` — dependencies and scripts |
-| [`packages/react/package.json`](packages/react/package.json) | `@ionic-extra/react` — placeholder |
-| [`packages/angular/package.json`](packages/angular/package.json) | `@ionic-extra/angular` — placeholder |
+| [`packages/vue/package.json`](packages/vue/package.json) | `@dowar/ionic-extra-vue` — dependencies and scripts |
+| [`packages/react/package.json`](packages/react/package.json) | `@dowar/ionic-extra-react` — placeholder |
+| [`packages/angular/package.json`](packages/angular/package.json) | `@dowar/ionic-extra-angular` — placeholder |
 | [`apps/docs/package.json`](apps/docs/package.json) | Documentation site |
 | [`README.md`](README.md) | Project introduction (for consumers and contributors) |

@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { IonPage } from "@ionic/vue"
 import { refreshOutline } from "ionicons/icons"
-import { LoadButton } from "@ionic-extra/vue"
+import { LoadButton } from "@dowar/ionic-extra-vue"
 import { ref } from "vue"
 
 const status = ref(false)

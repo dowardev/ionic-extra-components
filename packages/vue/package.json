@@ -1,5 +1,5 @@
 {
-  "name": "@ionic-extra/vue",
+  "name": "@dowar/ionic-extra-vue",
   "description": "Ionic Framework extra components for Vue",
   "author": "dowardev",
   "version": "0.14.0",
@@ -9,7 +9,7 @@
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
     "test:unit": "vitest",
-    "lint": "eslint ."
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint --ext .js,.ts,.vue src"
   },
   "main": "./dist/ionic-extra-components.umd.js",
   "module": "./dist/ionic-extra-components.es.js",
@@ -19,6 +19,8 @@
   ],
   "devDependencies": {
     "@types/highlight.js": "^10.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
     "@vitejs/plugin-vue": "^4.0.0",
     "jsdom": "^22.1.0",
     "typescript": "^5.7.3",

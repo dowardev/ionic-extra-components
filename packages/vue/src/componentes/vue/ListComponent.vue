@@ -271,6 +271,7 @@ nextOriginalIndex =
     ? Math.max(...mappedElements.map((e) => (typeof e === "object" ? (e as TodoItem).originalIndex : 0))) + 1
     : 0;
 
+// eslint-disable-next-line vue/no-dupe-keys -- elements is both a prop name and the composable return value (used pervasively in template + logic)
 const {
   elements,
   inputValue,

@@ -160,7 +160,7 @@ import {
 import { useRoute, useRouter } from "vue-router";
 import { computed, onMounted, reactive, ref } from "vue";
 import { languageOutline, logoGitlab } from "ionicons/icons";
-import { CardOptionsExpand } from "@ionic-extra/vue";
+import { CardOptionsExpand } from "@dowar/ionic-extra-vue";
 
 // interface
 import { LanguajesType } from "@/utils/types";

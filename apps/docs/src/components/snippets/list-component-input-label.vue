@@ -12,5 +12,5 @@
 
 <script setup lang="ts">
 import { IonPage } from "@ionic/vue"
-import { ListComponent } from "@ionic-extra/vue"
+import { ListComponent } from "@dowar/ionic-extra-vue"
 </script>

@@ -1,0 +1,35 @@
+# Changelog
+
+## 0.14.0 (2026-07-08)
+
+### ⚠ BREAKING
+
+- **Package rename**: `ionic-extra-components` → `@dowar/ionic-extra-vue`. See
+  [MIGRATING.md](./MIGRATING.md) for migration instructions.
+- **Repository restructured**: single-package repo → pnpm monorepo with
+  per-framework workspaces.
+
+### Features
+
+- **CardCode**: syntax highlighting via highlight.js (conditional import, no
+  bundle overhead if unused).
+- **CardCode**: Prettier auto-format toggle for JS/TS/CSS/HTML/JSON/PHP/XML.
+- **CardCode**: lightbox mode for fullscreen code view.
+- **CardCode**: line numbers toggle, copy-to-clipboard, language badge.
+
+### Bug Fixes
+
+- **CardCode**: removed orphaned second `<template>` block (production build
+  error).
+- **CardCode**: fixed type definition of `border` prop.
+- **CardCode**: dynamic prettier import (avoids hard crash when prettier
+  language plugin is missing).
+- **ListComponent**: removed duplicate `"danger"` key in color union type.
+- **core**: `declaration: true` in vite config so `index.d.ts` is emitted
+  during build.
+
+### Chores
+
+- Monorepo migration (pnpm workspaces, `packages/vue/`, `apps/docs/`).
+- ESLint 9 flat config migration (docs app).
+- Migrated lint config for vue package to `.eslintrc.json` (legacy mode).

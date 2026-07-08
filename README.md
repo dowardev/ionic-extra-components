@@ -1,11 +1,15 @@
 # ionic-extra-components
 
-[![npm version](https://img.shields.io/npm/v/@ionic-extra/vue?style=flat-square)](https://www.npmjs.com/package/@ionic-extra/vue)
+[![npm version](https://img.shields.io/npm/v/@dowar/ionic-extra-vue?style=flat-square)](https://www.npmjs.com/package/@dowar/ionic-extra-vue)
 [![license](https://img.shields.io/npm/l/ionic-extra-components?style=flat-square)](LICENSE)
 [![Ionic Vue](https://img.shields.io/badge/Ionic%2FVue-%5E8.8.12-blue?style=flat-square)](https://ionicframework.com/docs/vue)
 
 > Wrappers, use cases and extra utilities for Ionic Framework.
 > Compatible with **Vue (active)**, with plans for Angular and React.
+
+> **Notice for `ionic-extra-components` users:** this package has been renamed
+> to `@dowar/ionic-extra-vue`. See [MIGRATING.md](packages/vue/MIGRATING.md) for
+> migration instructions.
 
 ---
 
@@ -15,21 +19,21 @@
 
 | Framework | Package | Status |
 |---|---|---|
-| Vue 3 | `@ionic-extra/vue` | ✅ Active |
-| Angular | `@ionic-extra/angular` | 🚧 Coming soon |
-| React | `@ionic-extra/react` | 🚧 Coming soon |
+| Vue 3 | `@dowar/ionic-extra-vue` | ✅ Active |
+| Angular | `@dowar/ionic-extra-angular` | 🚧 Coming soon |
+| React | `@dowar/ionic-extra-react` | 🚧 Coming soon |
 
 ### Vue (active)
 
 ```bash
-pnpm add @ionic-extra/vue
+pnpm add @dowar/ionic-extra-vue
 # or
-npm install @ionic-extra/vue
+npm install @dowar/ionic-extra-vue
 ```
 
 ```vue
 <script setup lang="ts">
-import { CardAlert } from '@ionic-extra/vue'
+import { CardAlert } from '@dowar/ionic-extra-vue'
 </script>
 
 <template>
@@ -61,9 +65,9 @@ Full documentation, examples and component props at
 ```
 ionic-extra-components/
 ├── packages/
-│   ├── vue/          → @ionic-extra/vue         (active)
-│   ├── react/        → @ionic-extra/react       (coming soon)
-│   └── angular/      → @ionic-extra/angular     (coming soon)
+│   ├── vue/          → @dowar/ionic-extra-vue          (active)
+│   ├── react/        → @dowar/ionic-extra-react        (coming soon)
+│   └── angular/      → @dowar/ionic-extra-angular      (coming soon)
 ├── apps/
 │   └── docs/         → public site (ionic-components.dowar.xyz)
 ├── guides/           → templates for components and composables
