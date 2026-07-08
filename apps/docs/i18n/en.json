@@ -1,0 +1,463 @@
+{
+  "intro": {
+    "description": "These components have been carefully created to expand and enhance the functionalities of your Ionic Framework projects, facilitating integration without altering the original design of your applications. They naturally adapt to the styles defined in your variables.css file, providing you with a high-quality visual and technical experience.",
+    "installation": {
+      "title": "Installation",
+      "description": "Use your preferred package manager",
+      "commands": {
+        "pnpm": "pnpm i ionic-extra-components",
+        "npm": "npm i ionic-extra-components",
+        "yarn": "yarn add ionic-extra-components"
+      }
+    },
+    "compatibility": {
+      "title": "Compatibility",
+      "ionicVue": "Ionic/Vue",
+      "ionicAngular": "Ionic/Angular",
+      "ionicReact": "Ionic/React",
+      "enabled": "Enabled",
+      "comingSoon": "Coming soon"
+    },
+    "contribute": {
+      "title": "Contribute",
+      "description": "This project is aimed at the entire Ionic Framework community. I invite you to participate and make this project even bigger.",
+      "share": "Share",
+      "createComponents": "Create your components",
+      "sendIdeas": "Send me your ideas"
+    }
+  },
+  "buttonExpand": {
+    "introduction": {
+      "title": "Expand button",
+      "description": "adds the functionality to an ion-button to expand"
+    },
+    "examples": {
+      "usage": "Usage",
+      "default": "Default",
+      "color": {
+        "title": "Color",
+        "description": "Specifies the color scheme of the component.",
+        "documentation": "Ionic Framework documentation."
+      },
+      "mode": {
+        "title": "Mode",
+        "description": "Defines the visual design mode of the component. By default, it automatically adapts to the device platform (Material Design for Android or Cupertino for iOS). This property allows overriding the default behavior and forcing a specific style."
+      },
+      "disabled": {
+        "title": "Disable",
+        "description": "Controls the activation state of the button. When enabled, the button is rendered in an inactive state, preventing user interaction and applying the corresponding visual styles."
+      },
+      "fill": {
+        "title": "Fill",
+        "description": "Defines the visual style of the button through three available variants: 'solid' (solid fill), 'clear' (transparent), and 'outline' (contour). Each variant adapts to different interface contexts and levels of visual emphasis."
+      }
+    },
+    "props": {
+      "color": {
+        "name": "Color",
+        "description": "Specifies the color scheme of the component.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "primary"
+      },
+      "disabled": {
+        "name": "Disable",
+        "description": "Controls the activation state of the button. When enabled, the button is rendered in an inactive state, preventing user interaction and applying the corresponding visual styles.",
+        "attribute": "disabled",
+        "type": "boolean",
+        "default": "false"
+      },
+      "mode": {
+        "name": "Mode",
+        "description": "Defines the visual design mode of the component. By default, it automatically adapts to the device platform (Material Design for Android or Cupertino for iOS). This property allows overriding the default behavior and forcing a specific style.",
+        "attribute": "mode",
+        "type": "\"ios\" ｜ \"md\"",
+        "default": "md"
+      },
+      "fill": {
+        "name": "Fill",
+        "description": "Defines the visual style of the button through three available variants: 'solid' (solid fill), 'clear' (transparent), and 'outline' (contour). Each variant adapts to different interface contexts and levels of visual emphasis.",
+        "attribute": "fill",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "solid"
+      }
+    },
+    "anatomy": {
+      "iconStart": {
+        "attribute": "icon-start",
+        "description": "Allows adding an icon at the beginning of the button.",
+        "name": "Start icon"
+      },
+      "iconEnd": {
+        "attribute": "icon-end",
+        "description": "Allows adding an icon at the end of the button.",
+        "name": "End icon"
+      },
+      "message": {
+        "attribute": "message",
+        "description": "This is the message that will be displayed when clicking the button.",
+        "name": "Message"
+      }
+    }
+  },
+  "cardAlert": {
+    "introduction": {
+      "title": "Card alert",
+      "description": "is an adaptation of an ion-card for different types of alerts."
+    },
+    "examples": {
+      "usage": "Usage",
+      "default": "Basic",
+      "border": {
+        "title": "Border",
+        "description": "Defines the visibility of the component's border. The border will only be visible when a valid color is specified.",
+        "documentation": "Ionic Framework documentation."
+      },
+      "color": {
+        "title": "Color",
+        "description": "Specifies the color scheme of the component.",
+        "documentation": "Ionic Framework documentation."
+      },
+      "mode": {
+        "title": "Mode",
+        "description": "Defines the visual design mode of the component. By default, it automatically adapts to the device platform (Material Design for Android or Cupertino for iOS). This property allows overriding the default behavior and forcing a specific style."
+      }
+    },
+    "props": {
+      "border": {
+        "name": "Border",
+        "description": "Defines the visibility of the component's border. The border will only be visible when a valid color is specified.",
+        "attribute": "border",
+        "type": "boolean",
+        "default": "false"
+      },
+      "color": {
+        "name": "Color",
+        "description": "Specifies the color scheme of the component.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "primary"
+      },
+      "content": {
+        "name": "Content",
+        "description": "Allows setting the main content that will be displayed within the alert component."
+      },
+      "icon": {
+        "name": "Icon",
+        "description": "Specifies the identifier of the icon that will be displayed in the alert, following Ionic's standard nomenclature."
+      },
+      "mode": {
+        "name": "Mode",
+        "description": "Defines the visual design mode of the component. By default, it automatically adapts to the device platform (Material Design for Android or Cupertino for iOS). This property allows overriding the default behavior and forcing a specific style.",
+        "attribute": "mode",
+        "type": "\"ios\" ｜ \"md\"",
+        "default": "md"
+      },
+      "title": {
+        "name": "Title",
+        "description": "Defines the main text that will be displayed as the alert header, providing context to the message."
+      },
+      "subtitle": {
+        "name": "Subtitle",
+        "description": "Sets a secondary text that complements the title, allowing to provide additional information."
+      }
+    },
+    "anatomy": {
+      "icon": {
+        "attribute": "icon",
+        "description": "Allows adding an icon.",
+        "name": "Icon"
+      },
+      "title": {
+        "attribute": "title",
+        "description": "Sets the title of the alert.",
+        "name": "Title"
+      },
+      "content": {
+        "attribute": "content",
+        "description": "Sets the content of the alert.",
+        "name": "Content"
+      }
+    }
+  },
+  "cardExpandOptions": {
+    "introduction": {
+      "title": "Card expand options",
+      "description": "is an adaptation of an ion-card for different types of expandable options."
+    },
+    "examples": {
+      "usage": "Usage",
+      "default": "Basic",
+      "defaultDescription": "This is a basic description.",
+      "border": {
+        "title": "Border",
+        "description": "Defines the visibility of the component's border. The border will only be visible when a valid color is specified.",
+        "documentation": "Ionic Framework documentation."
+      }
+    },
+    "props": {
+      "border": {
+        "name": "Border",
+        "description": "Defines the visibility of the component's border. The border will only be visible when a valid color is specified.",
+        "attribute": "border",
+        "type": "object",
+        "default": "{\"active\": false, \"type\": \"solid\", \"color\": \"primary\"}"
+      },
+      "expanded": {
+        "name": "Expanded",
+        "description": "Defines whether the component is expanded by default.",
+        "attribute": "expanded",
+        "type": "boolean",
+        "default": "false"
+      }
+    },
+    "anatomy": {
+      "header": {
+        "attribute": "header",
+        "description": "Defines the content of the component's header.",
+        "name": "Header"
+      },
+      "content": {
+        "attribute": "content",
+        "description": "Defines the content of the component.",
+        "name": "Content"
+      }
+    }
+  },
+  "cardCode": {
+    "introduction": {
+      "title": "Code Card",
+      "description": "allows displaying code blocks with syntax highlighting and optimized formatting using Prettier."
+    },
+    "examples": {
+      "usage": "Usage",
+      "default": "Default",
+      "border": {
+        "title": "Border",
+        "description": "Defines the visibility of the component's border. The border will only be visible when a valid color is specified.",
+        "documentation": "Ionic Framework documentation."
+      },
+      "code": {
+        "title": "Code",
+        "description": "Allows setting the code content to be displayed through an attribute. This is one of the two available ways to provide code to the component.",
+        "note": {
+          "title": "Note",
+          "content": [
+            "If you decide to use the slot, the content must be properly escaped.",
+            "If you decide to use the slot without defining a specific language, the content must be included within a code tag."
+          ]
+        }
+      },
+      "shadow": {
+        "title": "Shadow",
+        "description": "Controls the display of the elevation effect through a shadow around the component. This visual element helps establish hierarchy and depth in the interface."
+      },
+      "codePassMethods": {
+        "title": "How to pass code",
+        "description": "The code prop accepts any string. The method you choose depends on the size and reusability of the code.",
+        "inline": {
+          "title": "Inline (backtick)",
+          "description": "Best for one-line snippets, quick examples, or short code."
+        },
+        "const": {
+          "title": "Constant in script setup",
+          "description": "Recommended for snippets of 2 to 20 lines. The code lives in the script section, keeping the template clean."
+        },
+        "raw": {
+          "title": "Import ?raw",
+          "description": "Best for long snippets (+20 lines), complete files, or reusable code across pages. The code is imported as a string from an external file using the ?raw suffix."
+        },
+        "computed": {
+          "title": "Computed / reactive",
+          "description": "When the code is dynamically generated based on component state (props, refs, etc.)."
+        }
+      }
+    },
+    "props": {
+      "border": {
+        "name": "Border",
+        "description": "Defines the visibility of the component's border. The border will only be visible when a valid color is specified.",
+        "attribute": "border",
+        "type": "boolean",
+        "default": "false"
+      },
+      "code": {
+        "name": "Code",
+        "description": "Allows setting the code content to be displayed through an attribute. This is one of the two available ways to provide code to the component.",
+        "attribute": "code",
+        "type": "string",
+        "default": "undefined"
+      },
+      "color": {
+        "name": "Color",
+        "description": "Specifies the color scheme of the component.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "undefined"
+      },
+      "language": {
+        "name": "Language",
+        "description": "Defines the programming language of the code to apply the corresponding syntax highlighting. Correct language specification ensures optimal code visualization.",
+        "attribute": "language",
+        "type": "\"css\" ｜ \"default\" ｜ \"html\" ｜ \"javascript\" ｜ \"json\" ｜ \"php\" ｜ \"typescript\" ｜ \"vue\"",
+        "default": "default"
+      },
+      "prettierFormat": {
+        "name": "Prettier Format",
+        "description": "Enables or disables the automatic Prettier formatter for the input code. When active, it applies standard formatting rules to improve code readability.",
+        "attribute": "prettierFormat",
+        "type": "boolean",
+        "default": "false"
+      },
+      "shadow": {
+        "name": "Shadow",
+        "description": "Controls the display of the elevation effect through a shadow around the component. This visual element helps establish hierarchy and depth in the interface.",
+        "attribute": "shadow",
+        "type": "boolean",
+        "default": "true"
+      }
+    },
+    "anatomy": {
+      "icon": {
+        "attribute": "icon",
+        "description": "Indicates the icon to be displayed in the component's header. If not provided, the default icon will be used.",
+        "name": "Icon"
+      },
+      "code": {
+        "attribute": "code",
+        "description": "This field will display the code that the component should render. If not provided, the component will remain empty. The content must be properly escaped.",
+        "name": "Code"
+      }
+    }
+  },
+  "listComponent": {
+    "introduction": {
+        "title": "List / Todo",
+        "description": "allows creating interactive lists. Includes simple list mode (default) and todo mode with checkboxes using the mode='todo' prop."
+      },
+    "examples": {
+      "usage": "Usage",
+      "list": {
+        "default": "Simple list",
+        "description": "Simple list where you can add, edit and delete text items."
+      },
+      "button": {
+        "color": {
+          "title": "Button color",
+          "description": "Specifies the button color scheme using the color property."
+        },
+        "fill": {
+          "title": "Button fill",
+          "description": "Defines the button visual style: solid (filled), outline (contour), or clear (transparent)."
+        },
+        "icon": {
+          "title": "Button icon",
+          "description": "Allows adding an icon to the button. Example with text and icon-only."
+        }
+      },
+      "input": {
+        "fill": {
+          "title": "Input fill",
+          "description": "Defines the input visual style: solid (filled) or outline (bordered)."
+        },
+        "label": {
+          "title": "Input label",
+          "description": "Allows adding a floating label to the input using the label property."
+        },
+        "mode": {
+          "title": "Input mode",
+          "description": "Defines the input design mode: md (Material Design) or ios (Cupertino)."
+        }
+      },
+      "todo": {
+        "default": "Todo",
+        "description": "Task list with checkboxes to mark items as completed."
+      }
+    },
+    "props": {
+      "input": {
+        "name": "Input",
+        "description": "Input field configuration: placeholder and mode.",
+        "attribute": "input",
+        "type": "object",
+        "default": "{ placeholder: \"Insert text\" }"
+      },
+      "button": {
+        "name": "Button",
+        "description": "Button configuration for adding items: text, icon, fill, color.",
+        "attribute": "button",
+        "type": "object",
+        "default": "{ text: \"Add\", fill: \"solid\", color: \"primary\" }"
+      },
+      "elements": {
+        "name": "Elements",
+        "description": "Array of text elements.",
+        "attribute": "elements",
+        "type": "string[]",
+        "default": "[]"
+      }
+    },
+    "anatomy": {
+      "input": {
+        "attribute": "input",
+        "description": "Input field to add new elements.",
+        "name": "Input field"
+      },
+      "button": {
+        "attribute": "button",
+        "description": "Button to add the written element.",
+        "name": "Add button"
+      },
+      "list": {
+        "attribute": "list",
+        "description": "List of elements with edit and delete options.",
+        "name": "Element list"
+      }
+    }
+  },
+  "componentDocs": {
+    "introduction": "Introduction",
+    "examples": "Examples",
+    "anatomy": "Anatomy",
+    "attribute": "Attribute",
+    "description": "Description",
+    "properties": "Properties",
+    "type": "Type",
+    "default": "Default"
+  },
+  "menu": {
+    "introduccion": "Introduction",
+    "framework-selector": {
+      "main-label": "Variant"
+    }
+  },
+  "home": {
+    "intro": {
+      "description": "Components for your Ionic Framework projects",
+      "installation": {
+        "title": "Installation",
+        "description": "Add more functionalities to your Ionic Framework projects with these new components"
+      },
+      "compatibility": {
+        "title": "Compatibility",
+        "ionicVue": "Ionic/Vue",
+        "ionicAngular": "Ionic/Angular",
+        "ionicReact": "Ionic/React",
+        "enabled": "Enabled",
+        "comingSoon": "Coming soon"
+      }
+    },
+    "buttonExpand": {
+      "docs": "Docs"
+    }
+  },
+  "pageTitles": {
+    "home": "Home",
+    "buttonExpand": "Expand Button",
+    "cardAlert": "Card Alert",
+    "cardExpandOptions": "Card Expand Options",
+    "cardCode": "Code Card",
+    "listComponent": "List / Todo",
+    "introduction": "Introduction"
+  }
+}

@@ -1,0 +1,40 @@
+/* For information on how to create your own theme, please see:
+http://ionicframework.com/docs/theming/ */
+
+@font-face {
+  font-family: "OpenSans-Regular";
+  src: url("@/assets/fonts/open_sans/static/OpenSans/OpenSans-Regular.ttf");
+}
+@font-face {
+  font-family: "OpenSans-Medium";
+  src: url("@/assets/fonts/open_sans/static/OpenSans/OpenSans-Medium.ttf");
+}
+@font-face {
+  font-family: "Comfortaa-Bold";
+  src: url("@/assets/fonts/comfortaa/Comfortaa-Bold.ttf");
+}
+@font-face {
+  font-family: "Comfortaa-Light";
+  src: url("@/assets/fonts/comfortaa/Comfortaa-Light.ttf");
+}
+
+/* cards */
+ion-card.no-shadow {
+  box-shadow: none;
+}
+ion-card.border-1 {
+  box-shadow:
+    rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+}
+
+/* ion-items */
+ion-item {
+  border-radius: 4px;
+}
+
+hr.style1 {
+  /* border-top: 1px solid var(--ion-background-color-step-50); */
+  border-top: 1px solid #b3b4b7;
+  width: 100%;
+}

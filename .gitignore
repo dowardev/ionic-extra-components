@@ -51,3 +51,11 @@ task_plan.md
 # Superpowers runtime artifacts
 .superpowers/
 docs/superpowers/
+
+# Page repo entries
+www/
+*.tar.gz
+capacitor/
+android/
+ios/
+i18n.cache
