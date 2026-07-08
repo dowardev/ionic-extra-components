@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.1 (2026-07-08)
+
+### Chores
+
+- Added README.md, homepage, repository, and keywords to package metadata.
+- Fixed npm description: now shows full component list.
+- Bumped patch version to ensure up-to-date metadata on npm.
+
 ## 0.14.0 (2026-07-08)
 
 ### ⚠ BREAKING
