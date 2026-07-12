@@ -157,23 +157,7 @@ const copied = ref(false)
 const codeBlock = ref<HTMLElement | null>(null)
 const formattedCode = ref('')
 
-// 7. Watch
-watch(
-  () => [props.code, props.prettierFormat, props.language],
-  async () => {
-    await formatAndHighlight()
-  },
-  { immediate: true },
-)
-
-watch(
-  () => props.code,
-  () => {
-    copied.value = false
-  },
-)
-
-// 8. Computed
+// 7. Computed
 const codeFromSlot = computed(() => {
   const codeSlot = slots.code
   if (!codeSlot) return ''
@@ -196,6 +180,22 @@ const languageTitle = computed(() => {
 const lineNumbersClass = computed(() => ({
   'line-numbers': showLineNumbers.value,
 }))
+
+// 8. Watch
+watch(
+  () => [props.code, props.prettierFormat, props.language],
+  async () => {
+    await formatAndHighlight()
+  },
+  { immediate: true },
+)
+
+watch(
+  () => props.code,
+  () => {
+    copied.value = false
+  },
+)
 
 // 9. Lifecycle
 onMounted(async () => {

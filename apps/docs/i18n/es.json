@@ -451,6 +451,116 @@
       "docs": "Docs"
     }
   },
+  "actionSplitButton": {
+    "introduction": {
+      "title": "Action Split Button",
+      "description": "Botón dividido con menú desplegable: una combinación de botón principal y botón secundario que abre un popover con opciones adicionales."
+    },
+    "examples": {
+      "usage": "Uso",
+      "default": "Predeterminado",
+      "color": {
+        "title": "Color",
+        "description": "Especifica el esquema de color del componente.",
+        "documentation": "Documentación de Ionic Framework."
+      },
+      "fill": {
+        "title": "Relleno",
+        "description": "El botón principal usa 'solid' por defecto, el botón secundario usa 'clear'. Esta propiedad personaliza el relleno del botón principal."
+      },
+      "disabled": {
+        "title": "Deshabilitar",
+        "description": "Controla el estado de activación del botón dividido. Cuando está deshabilitado, ambos botones se renderizan inactivos."
+      }
+    },
+    "props": {
+      "label": {
+        "name": "Etiqueta",
+        "description": "Texto que se muestra en el botón principal.",
+        "attribute": "label",
+        "type": "string",
+        "default": "''"
+      },
+      "color": {
+        "name": "Color",
+        "description": "Especifica el esquema de color del componente.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "primary"
+      },
+      "disabled": {
+        "name": "Deshabilitar",
+        "description": "Controla el estado de activación del botón dividido. Cuando está deshabilitado, ambos botones se renderizan inactivos.",
+        "attribute": "disabled",
+        "type": "boolean",
+        "default": "false"
+      },
+      "size": {
+        "name": "Tamaño",
+        "description": "Define el tamaño del botón.",
+        "attribute": "size",
+        "type": "\"default\" ｜ \"large\" ｜ \"small\"",
+        "default": "default"
+      },
+      "mode": {
+        "name": "Modo",
+        "description": "Define el modo de diseño visual del componente.",
+        "attribute": "mode",
+        "type": "\"ios\" ｜ \"md\"",
+        "default": "md"
+      },
+      "fill": {
+        "name": "Relleno (principal)",
+        "description": "Define el estilo visual del botón principal.",
+        "attribute": "fill",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "solid"
+      },
+      "fillSecondary": {
+        "name": "Relleno (secundario)",
+        "description": "Define el estilo visual del botón secundario (flecha).",
+        "attribute": "fill-secondary",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "clear"
+      },
+      "icon": {
+        "name": "Ícono",
+        "description": "Ícono que se muestra en el botón principal.",
+        "attribute": "icon",
+        "type": "string ｜ undefined",
+        "default": "undefined"
+      },
+      "iconSecondary": {
+        "name": "Ícono secundario",
+        "description": "Ícono del botón secundario (flecha).",
+        "attribute": "icon-secondary",
+        "type": "string ｜ undefined",
+        "default": "chevron-down-outline"
+      }
+    },
+    "anatomy": {
+      "defaultSlot": {
+        "attribute": "default",
+        "description": "Contenido personalizado dentro del botón principal, reemplaza la prop label.",
+        "name": "Contenido del botón"
+      },
+      "iconStart": {
+        "attribute": "icon-start",
+        "description": "Permite añadir un ícono al inicio del botón principal.",
+        "name": "Ícono al inicio"
+      },
+      "iconEnd": {
+        "attribute": "icon-end",
+        "description": "Permite añadir un ícono al final del botón principal.",
+        "name": "Ícono al final"
+      },
+      "popoverContent": {
+        "attribute": "popover-content",
+        "description": "Contenido del popover desplegable al hacer clic en el botón secundario.",
+        "name": "Contenido del popover"
+      }
+    }
+  },
   "pageTitles": {
     "home": "Inicio",
     "buttonExpand": "Button Expand",
@@ -458,6 +568,7 @@
     "cardExpandOptions": "Card Expand Options",
     "cardCode": "Card code",
     "listComponent": "Lista / Tareas",
-    "introduction": "Introducción"
+    "introduction": "Introducción",
+    "actionSplitButton": "Action Split Button"
   }
 }

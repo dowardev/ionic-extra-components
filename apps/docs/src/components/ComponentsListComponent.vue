@@ -110,6 +110,21 @@
           <ion-label>List / Todo</ion-label>
         </ion-item>
       </div>
+
+      <!-- Action Split Button -->
+      <div
+        :class="{
+          'menu-option-selected': $route.name == 'ActionSplitButtonComponent',
+        }"
+      >
+        <ion-item
+          button
+          lines="none"
+          @click="$router.push({ name: 'ActionSplitButtonComponent' })"
+        >
+          <ion-label>Action Split Button</ion-label>
+        </ion-item>
+      </div>
     </ion-col>
   </ion-row>
 </template>
