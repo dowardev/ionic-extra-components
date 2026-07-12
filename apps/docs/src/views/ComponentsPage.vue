@@ -85,6 +85,11 @@
                   <div v-if="$route.name === 'ListComponent'">
                     <ListComponent />
                   </div>
+
+                  <!-- action split button -->
+                  <div v-if="$route.name === 'ActionSplitButtonComponent'">
+                    <ActionSplitButtonComponent />
+                  </div>
                 </ion-col>
               </ion-row>
             </ion-col>
@@ -173,6 +178,7 @@ import CardAlertComponent from "@/components/CardAlertComponent.vue";
 import CardExpandOptions from "@/components/CardExpandOptions.vue";
 import CardCodeDocPage from "@/components/CardCodeDocPage.vue";
 import ListComponent from "@/components/ListComponent.vue";
+import ActionSplitButtonComponent from "@/components/ActionSplitButtonComponent.vue";
 
 // controllers
 import TranslationComponent from "@/controllers/translationController";
@@ -188,7 +194,7 @@ const cardLanguajeExpanded = ref(false);
 
 // life
 onMounted(async () => {
-  if (route.name == "ComponentsPage")
+  if (route?.name == "ComponentsPage")
     await router.replace({ name: "IntroComponent" });
 });
 
@@ -199,11 +205,12 @@ const routeTitles = computed(() => ({
   CardExpandOptions: "Card Expand Options",
   CardCode: "Card Code",
   ListComponent: "List / Todo",
+  ActionSplitButtonComponent: getTranslation({ key: "pageTitles.actionSplitButton" }),
 }));
 
 const pageTitle = computed(() => {
-  const currentRoute = route.name;
-  if (typeof currentRoute !== "string") return "";
+  const currentRoute = route?.name;
+  if (!currentRoute || typeof currentRoute !== "string") return "";
   if (currentRoute in routeTitles.value) {
     return routeTitles.value[currentRoute as keyof typeof routeTitles.value];
   }

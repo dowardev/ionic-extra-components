@@ -8,6 +8,7 @@ import CardAlertComponent from "@/components/CardAlertComponent.vue";
 import CardExpandOptions from "@/components/CardExpandOptions.vue";
 import CardCodeDocPage from "@/components/CardCodeDocPage.vue";
 import ListComponent from "@/components/ListComponent.vue";
+import ActionSplitButtonComponent from "@/components/ActionSplitButtonComponent.vue";
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -53,6 +54,11 @@ const routes: Array<RouteRecordRaw> = [
         path: "list",
         name: "ListComponent",
         component: ListComponent,
+      },
+      {
+        path: "action-split-button",
+        name: "ActionSplitButtonComponent",
+        component: ActionSplitButtonComponent,
       },
     ],
   },

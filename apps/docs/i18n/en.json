@@ -451,6 +451,116 @@
       "docs": "Docs"
     }
   },
+  "actionSplitButton": {
+    "introduction": {
+      "title": "Action Split Button",
+      "description": "Split button with dropdown menu: a combination of a primary button and a secondary button that opens a popover with additional options."
+    },
+    "examples": {
+      "usage": "Usage",
+      "default": "Default",
+      "color": {
+        "title": "Color",
+        "description": "Specifies the color scheme of the component.",
+        "documentation": "Ionic Framework documentation."
+      },
+      "fill": {
+        "title": "Fill",
+        "description": "The primary button uses 'solid' by default, the secondary button uses 'clear'. This property customizes the primary button fill."
+      },
+      "disabled": {
+        "title": "Disable",
+        "description": "Controls the activation state of the split button. When disabled, both buttons are rendered inactive."
+      }
+    },
+    "props": {
+      "label": {
+        "name": "Label",
+        "description": "Text displayed on the primary button.",
+        "attribute": "label",
+        "type": "string",
+        "default": "''"
+      },
+      "color": {
+        "name": "Color",
+        "description": "Specifies the color scheme of the component.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "primary"
+      },
+      "disabled": {
+        "name": "Disable",
+        "description": "Controls the activation state of the split button. When disabled, both buttons are rendered inactive.",
+        "attribute": "disabled",
+        "type": "boolean",
+        "default": "false"
+      },
+      "size": {
+        "name": "Size",
+        "description": "Defines the button size.",
+        "attribute": "size",
+        "type": "\"default\" ｜ \"large\" ｜ \"small\"",
+        "default": "default"
+      },
+      "mode": {
+        "name": "Mode",
+        "description": "Defines the visual design mode of the component.",
+        "attribute": "mode",
+        "type": "\"ios\" ｜ \"md\"",
+        "default": "md"
+      },
+      "fill": {
+        "name": "Fill (primary)",
+        "description": "Defines the visual style of the primary button.",
+        "attribute": "fill",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "solid"
+      },
+      "fillSecondary": {
+        "name": "Fill (secondary)",
+        "description": "Defines the visual style of the secondary (arrow) button.",
+        "attribute": "fill-secondary",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "clear"
+      },
+      "icon": {
+        "name": "Icon",
+        "description": "Icon displayed on the primary button.",
+        "attribute": "icon",
+        "type": "string ｜ undefined",
+        "default": "undefined"
+      },
+      "iconSecondary": {
+        "name": "Secondary icon",
+        "description": "Icon of the secondary (arrow) button.",
+        "attribute": "icon-secondary",
+        "type": "string ｜ undefined",
+        "default": "chevron-down-outline"
+      }
+    },
+    "anatomy": {
+      "defaultSlot": {
+        "attribute": "default",
+        "description": "Custom content inside the primary button, replaces the label prop.",
+        "name": "Button content"
+      },
+      "iconStart": {
+        "attribute": "icon-start",
+        "description": "Allows adding an icon at the beginning of the primary button.",
+        "name": "Start icon"
+      },
+      "iconEnd": {
+        "attribute": "icon-end",
+        "description": "Allows adding an icon at the end of the primary button.",
+        "name": "End icon"
+      },
+      "popoverContent": {
+        "attribute": "popover-content",
+        "description": "Popover content displayed when clicking the secondary button.",
+        "name": "Popover content"
+      }
+    }
+  },
   "pageTitles": {
     "home": "Home",
     "buttonExpand": "Expand Button",
@@ -458,6 +568,7 @@
     "cardExpandOptions": "Card Expand Options",
     "cardCode": "Code Card",
     "listComponent": "List / Todo",
-    "introduction": "Introduction"
+    "introduction": "Introduction",
+    "actionSplitButton": "Action Split Button"
   }
 }
