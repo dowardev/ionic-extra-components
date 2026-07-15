@@ -26,7 +26,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Border Type</ion-label>
-              <ion-select v-model="borderConfig.type" interface="popover">
+              <ion-select v-model="borderConfig.type" :interface="selectInterface">
                 <ion-select-option value="solid">Solid</ion-select-option>
                 <ion-select-option value="animated">Animated (conic gradient)</ion-select-option>
               </ion-select>
@@ -38,7 +38,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Border Color</ion-label>
-              <ion-select v-model="borderConfig.color" interface="popover">
+              <ion-select v-model="borderConfig.color" :interface="selectInterface">
                 <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
               </ion-select>
             </ion-item>
@@ -89,7 +89,9 @@ import {
 } from '@ionic/vue'
 import { CardOptionsExpand } from '@dowar/ionic-extra-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import { useSelectInterface } from '@/composables/useSelectInterface'
 
+const { selectInterface } = useSelectInterface()
 const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark']
 
 const props = reactive({

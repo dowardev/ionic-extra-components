@@ -10,7 +10,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Language</ion-label>
-              <ion-select v-model="props.language" interface="popover">
+              <ion-select v-model="props.language" :interface="selectInterface">
                 <ion-select-option value="default">Auto-detect</ion-select-option>
                 <ion-select-option value="javascript">JavaScript</ion-select-option>
                 <ion-select-option value="typescript">TypeScript</ion-select-option>
@@ -25,7 +25,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Color</ion-label>
-              <ion-select v-model="props.color" interface="popover">
+              <ion-select v-model="props.color" :interface="selectInterface">
                 <ion-select-option value="">Sin color</ion-select-option>
                 <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
               </ion-select>
@@ -85,7 +85,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Border Color</ion-label>
-              <ion-select v-model="props.borderColor" interface="popover">
+              <ion-select v-model="props.borderColor" :interface="selectInterface">
                 <ion-select-option value="">Auto (según color prop)</ion-select-option>
                 <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
               </ion-select>
@@ -140,7 +140,9 @@ import {
 import { CardCode } from '@dowar/ionic-extra-vue'
 import { logoVue } from 'ionicons/icons'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import { useSelectInterface } from '@/composables/useSelectInterface'
 
+const { selectInterface } = useSelectInterface()
 const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark']
 
 const props = reactive({

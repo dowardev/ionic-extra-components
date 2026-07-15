@@ -10,7 +10,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Color</ion-label>
-              <ion-select v-model="props.color" interface="popover">
+              <ion-select v-model="props.color" :interface="selectInterface">
                 <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
               </ion-select>
             </ion-item>
@@ -90,7 +90,9 @@ import {
 } from '@ionic/vue'
 import { CardAlert } from '@dowar/ionic-extra-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import { useSelectInterface } from '@/composables/useSelectInterface'
 
+const { selectInterface } = useSelectInterface()
 const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark']
 
 const props = reactive({

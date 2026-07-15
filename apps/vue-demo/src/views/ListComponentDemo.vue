@@ -10,7 +10,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Mode</ion-label>
-              <ion-select v-model="props.mode" interface="popover">
+              <ion-select v-model="props.mode" :interface="selectInterface">
                 <ion-select-option value="list">Lista Simple</ion-select-option>
                 <ion-select-option value="todo">Todo (con checkbox)</ion-select-option>
               </ion-select>
@@ -37,7 +37,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Input Fill</ion-label>
-              <ion-select v-model="inputConfig.fill" interface="popover">
+              <ion-select v-model="inputConfig.fill" :interface="selectInterface">
                 <ion-select-option value="solid">Solid</ion-select-option>
                 <ion-select-option value="outline">Outline</ion-select-option>
               </ion-select>
@@ -46,7 +46,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Input Mode</ion-label>
-              <ion-select v-model="inputConfig.mode" interface="popover">
+              <ion-select v-model="inputConfig.mode" :interface="selectInterface">
                 <ion-select-option value="md">MD</ion-select-option>
                 <ion-select-option value="ios">iOS</ion-select-option>
               </ion-select>
@@ -64,7 +64,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Button Color</ion-label>
-              <ion-select v-model="buttonConfig.color" interface="popover">
+              <ion-select v-model="buttonConfig.color" :interface="selectInterface">
                 <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
               </ion-select>
             </ion-item>
@@ -75,7 +75,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Button Fill</ion-label>
-              <ion-select v-model="buttonConfig.fill" interface="popover">
+              <ion-select v-model="buttonConfig.fill" :interface="selectInterface">
                 <ion-select-option value="solid">Solid</ion-select-option>
                 <ion-select-option value="outline">Outline</ion-select-option>
                 <ion-select-option value="clear">Clear</ion-select-option>
@@ -95,7 +95,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Button Icon Position</ion-label>
-              <ion-select v-model="buttonConfig.icon.position" interface="popover">
+              <ion-select v-model="buttonConfig.icon.position" :interface="selectInterface">
                 <ion-select-option value="start">Start</ion-select-option>
                 <ion-select-option value="end">End</ion-select-option>
               </ion-select>
@@ -104,7 +104,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Button Icon Type</ion-label>
-              <ion-select v-model="buttonConfig.icon.type" interface="popover">
+              <ion-select v-model="buttonConfig.icon.type" :interface="selectInterface">
                 <ion-select-option value="icon">Icon (ionicons)</ion-select-option>
                 <ion-select-option value="image">Image (URL)</ion-select-option>
               </ion-select>
@@ -146,7 +146,9 @@ import {
 } from '@ionic/vue'
 import { ListComponent } from '@dowar/ionic-extra-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import { useSelectInterface } from '@/composables/useSelectInterface'
 
+const { selectInterface } = useSelectInterface()
 const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark']
 
 const props = reactive({

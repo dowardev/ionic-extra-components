@@ -41,6 +41,10 @@ const routes: RouteRecordRaw[] = [
     name: 'CardCodeDemo',
     component: () => import('@/views/CardCodeDemo.vue'),
   },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/home',
+  },
 ]
 
 const router = createRouter({

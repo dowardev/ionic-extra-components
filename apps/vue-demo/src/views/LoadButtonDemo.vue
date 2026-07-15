@@ -10,7 +10,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Color</ion-label>
-              <ion-select v-model="props.color" interface="popover">
+              <ion-select v-model="props.color" :interface="selectInterface">
                 <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
               </ion-select>
             </ion-item>
@@ -18,7 +18,7 @@
           <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">Fill</ion-label>
-              <ion-select v-model="props.fill" interface="popover">
+              <ion-select v-model="props.fill" :interface="selectInterface">
                 <ion-select-option value="solid">Solid</ion-select-option>
                 <ion-select-option value="outline">Outline</ion-select-option>
                 <ion-select-option value="clear">Clear</ion-select-option>
@@ -32,7 +32,7 @@
           <ion-col size="12" size-md="4">
             <ion-item>
               <ion-label position="stacked">Mode</ion-label>
-              <ion-select v-model="props.mode" interface="popover">
+              <ion-select v-model="props.mode" :interface="selectInterface">
                 <ion-select-option value="md">MD (Material)</ion-select-option>
                 <ion-select-option value="ios">iOS</ion-select-option>
               </ion-select>
@@ -119,7 +119,9 @@ import {
 } from '@ionic/vue'
 import { LoadButton } from '@dowar/ionic-extra-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import { useSelectInterface } from '@/composables/useSelectInterface'
 
+const { selectInterface } = useSelectInterface()
 const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark']
 
 const props = reactive({
