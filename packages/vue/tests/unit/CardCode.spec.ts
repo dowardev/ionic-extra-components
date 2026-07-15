@@ -6,4 +6,4 @@ describe("CardCode.vue", () => {
     expect(CardCode).toBeDefined();
     expect(typeof CardCode).toBe("object");
   });
-});
+})

@@ -54,10 +54,7 @@
 
                 <!-- code -->
                 <CardCode
-                  color="primary"
                   language="vue"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetDefault"
                 >
@@ -146,9 +143,6 @@
                 <!-- code -->
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetColor"
                 >
@@ -213,9 +207,6 @@
                 <!-- code -->
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetMode"
                 >
@@ -266,9 +257,6 @@
                 <!-- code -->
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetDisabled"
                 >
@@ -345,9 +333,6 @@
                 <!-- code -->
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetFill"
                 >

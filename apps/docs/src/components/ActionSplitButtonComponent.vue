@@ -37,11 +37,11 @@
               </ion-card-header>
 
               <ion-card-content>
-                <ActionSplitButton label="Guardar" @click="handleClick">
+                <ActionSplitButton :label="getTranslation({ key: 'actionSplitButton.examples.defaultOptions.save' })" @click="handleClick">
                   <template #popover-content>
                     <ion-list>
-                      <ion-item button>Guardar como</ion-item>
-                      <ion-item button>Exportar</ion-item>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.saveAs' }) }}</ion-item>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.export' }) }}</ion-item>
                     </ion-list>
                   </template>
                 </ActionSplitButton>
@@ -50,6 +50,142 @@
                   language="vue"
                   :prettier-format="true"
                   :code="snippetDefault"
+                >
+                  <template #icon>
+                    <ion-icon :icon="logoVue"> </ion-icon>
+                  </template>
+                </CardCode>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col>
+            <ion-card class="no-shadow">
+              <ion-card-header>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "actionSplitButton.examples.color.title" })
+                  }}
+                </ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      {{
+                        getTranslation({
+                          key: "actionSplitButton.examples.color.description",
+                        })
+                      }}
+                    </ion-text>
+                  </p>
+                  <a
+                    href="https://ionicframework.com/docs/theming/colors"
+                    target="_blank"
+                  >
+                    <p>
+                      {{
+                        getTranslation({
+                          key: "actionSplitButton.examples.color.documentation",
+                        })
+                      }}
+                    </p>
+                  </a>
+                </section>
+
+                <ActionSplitButton label="Primary" color="primary" @click="handleClick">
+                  <template #popover-content>
+                    <ion-list>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
+                    </ion-list>
+                  </template>
+                </ActionSplitButton>
+
+                <ActionSplitButton label="Success" color="success" @click="handleClick">
+                  <template #popover-content>
+                    <ion-list>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
+                    </ion-list>
+                  </template>
+                </ActionSplitButton>
+
+                <ActionSplitButton label="Danger" color="danger" @click="handleClick">
+                  <template #popover-content>
+                    <ion-list>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
+                    </ion-list>
+                  </template>
+                </ActionSplitButton>
+
+                <CardCode
+                  language="vue"
+                  :prettier-format="true"
+                  :code="snippetColor"
+                >
+                  <template #icon>
+                    <ion-icon :icon="logoVue"> </ion-icon>
+                  </template>
+                </CardCode>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col>
+            <ion-card class="no-shadow">
+              <ion-card-header>
+                <ion-card-title>
+                  {{
+                    getTranslation({ key: "actionSplitButton.examples.fill.title" })
+                  }}
+                </ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      {{
+                        getTranslation({
+                          key: "actionSplitButton.examples.fill.description",
+                        })
+                      }}
+                    </ion-text>
+                  </p>
+                </section>
+
+                <ActionSplitButton label="Solid" fill="solid" @click="handleClick">
+                  <template #popover-content>
+                    <ion-list>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
+                    </ion-list>
+                  </template>
+                </ActionSplitButton>
+
+                <ActionSplitButton label="Outline" fill="outline" @click="handleClick">
+                  <template #popover-content>
+                    <ion-list>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
+                    </ion-list>
+                  </template>
+                </ActionSplitButton>
+
+                <ActionSplitButton label="Clear" fill="clear" @click="handleClick">
+                  <template #popover-content>
+                    <ion-list>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
+                    </ion-list>
+                  </template>
+                </ActionSplitButton>
+
+                <CardCode
+                  language="vue"
+                  :prettier-format="true"
+                  :code="snippetFill"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
@@ -85,13 +221,13 @@
                 </section>
 
                 <ActionSplitButton
-                  label="Deshabilitado"
+                  :label="getTranslation({ key: 'actionSplitButton.examples.disabledLabel' })"
                   :disabled="true"
                   @click="handleClick"
                 >
                   <template #popover-content>
                     <ion-list>
-                      <ion-item button>Opción</ion-item>
+                      <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
                     </ion-list>
                   </template>
                 </ActionSplitButton>

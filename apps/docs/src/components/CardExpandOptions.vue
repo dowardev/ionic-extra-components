@@ -128,11 +128,8 @@
                 <!-- code -->
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
-:code="snippetBasic">
+                  :code="snippetBasic">
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
@@ -266,11 +263,8 @@
                 <!-- code -->
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
-:code="snippetAnimated">
+                  :code="snippetAnimated">
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>

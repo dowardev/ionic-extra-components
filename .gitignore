@@ -39,18 +39,22 @@ npm-debug.log*
 
 *.tgz
 
+# Superpowers runtime artifacts
+.superpowers/
+docs/superpowers/
+.opencode/
+
 # Planning docs (superpowers workflow)
 CORRECTION_PLAN.md
 findings.md
 progress.md
 task_plan.md
 
+# Vite timestamp artifacts
+*.timestamp-*.mjs
+
 # Playwright CLI
 .playwright-cli/
-
-# Superpowers runtime artifacts
-.superpowers/
-docs/superpowers/
 
 # Page repo entries
 www/

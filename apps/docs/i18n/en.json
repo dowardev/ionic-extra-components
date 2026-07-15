@@ -271,6 +271,22 @@
           "title": "Computed / reactive",
           "description": "When the code is dynamically generated based on component state (props, refs, etc.)."
         }
+      },
+      "syntaxHighlighting": {
+        "title": "Syntax highlighting",
+        "note": {
+          "title": "Required setup",
+          "description": "CardCode uses highlight.js for code coloring. You must import a theme in your project entry file (src/main.ts or equivalent).",
+          "installCode": "import 'highlight.js/styles/github.css'",
+          "installComment": "// or your preferred theme",
+          "themesUrl": "https://github.com/highlightjs/cdn-release/tree/main/build/styles",
+          "themesLabel": "View available themes"
+        }
+      },
+      "background": {
+        "title": "Background",
+        "description": "When the background property is enabled, the code block area gets a tinted background using the card's color scheme.",
+        "documentation": "Ionic Framework documentation."
       }
     },
     "props": {
@@ -280,6 +296,20 @@
         "attribute": "border",
         "type": "boolean",
         "default": "false"
+      },
+      "background": {
+        "name": "Background",
+        "description": "When enabled, applies a tinted background to the code block area using the card's color scheme.",
+        "attribute": "background",
+        "type": "boolean",
+        "default": "false"
+      },
+      "borderColor": {
+        "name": "Border Color",
+        "description": "Sets the border color independently from the background color. Falls back to the card color if not specified.",
+        "attribute": "border-color",
+        "type": "string",
+        "default": "undefined"
       },
       "code": {
         "name": "Code",
@@ -332,9 +362,9 @@
   },
   "listComponent": {
     "introduction": {
-        "title": "List / Todo",
-        "description": "allows creating interactive lists. Includes simple list mode (default) and todo mode with checkboxes using the mode='todo' prop."
-      },
+      "title": "List / Todo",
+      "description": "allows creating interactive lists. Includes simple list mode (default) and todo mode with checkboxes using the mode='todo' prop."
+    },
     "examples": {
       "usage": "Usage",
       "list": {
@@ -459,6 +489,13 @@
     "examples": {
       "usage": "Usage",
       "default": "Default",
+      "defaultOptions": {
+        "save": "Save",
+        "saveAs": "Save as",
+        "export": "Export",
+        "option": "Option"
+      },
+      "disabledLabel": "Disabled",
       "color": {
         "title": "Color",
         "description": "Specifies the color scheme of the component.",
