@@ -31,6 +31,10 @@ import "@ionic/vue/css/display.css";
 /* @import '@ionic/vue/css/palettes/dark.class.css'; */
 // import '@ionic/vue/css/palettes/dark.system.css';
 
+/* highlight.js theme for syntax highlighting
+ * See all available themes: https://github.com/highlightjs/cdn-release/tree/main/build/styles */
+import 'highlight.js/styles/github.css'
+
 /* Theme variables */
 import "./theme/variables.css";
 

@@ -21,6 +21,7 @@
     "@dowar/ionic-extra-vue": "workspace:*",
     "@ionic/vue": "^8.8.12",
     "@ionic/vue-router": "^8.8.12",
+    "highlight.js": "^11.11.1",
     "ionicons": "^8.0.0",
     "js-cookie": "^3.0.5",
     "vue": "^3.5.13",

@@ -74,6 +74,9 @@ importers:
       '@ionic/vue-router':
         specifier: ^8.8.12
         version: 8.8.12(@stencil/core@4.43.5)(vue-router@4.6.4(vue@3.5.13(typescript@5.7.3)))(vue@3.5.13(typescript@5.7.3))
+      highlight.js:
+        specifier: ^11.11.1
+        version: 11.11.1
       ionicons:
         specifier: ^8.0.0
         version: 8.0.13

@@ -48,9 +48,6 @@
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetDefault"
                 >
@@ -96,9 +93,6 @@
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetInputFill"
                 >
@@ -138,9 +132,6 @@
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetInputLabel"
                 >
@@ -186,9 +177,6 @@
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetInputMode"
                 >
@@ -255,9 +243,6 @@
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetButtonColor"
                 >
@@ -309,9 +294,6 @@
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetButtonFill"
                 >
@@ -363,9 +345,6 @@ text: 'Agregar', fill: 'solid', color: 'primary',
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetButtonIcon"
                 >
@@ -410,9 +389,6 @@ text: 'Agregar', fill: 'solid', color: 'primary',
 
                 <CardCode
                   language="vue"
-                  color="primary"
-                  :border="true"
-                  :shadow="false"
                   :prettier-format="true"
                   :code="snippetTodoDefault"
                 >

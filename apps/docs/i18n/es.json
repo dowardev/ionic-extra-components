@@ -271,6 +271,22 @@
           "title": "Computed / reactive",
           "description": "Cuando el código se genera dinámicamente según el estado del componente (props, refs, etc.)."
         }
+      },
+      "syntaxHighlighting": {
+        "title": "Resaltado de sintaxis",
+        "note": {
+          "title": "Configuración requerida",
+          "description": "CardCode usa highlight.js para colorear el código. Debes importar un tema en el archivo de entrada de tu proyecto (src/main.ts o equivalente).",
+          "installCode": "import 'highlight.js/styles/github.css'",
+          "installComment": "// o el tema de tu preferencia",
+          "themesUrl": "https://github.com/highlightjs/cdn-release/tree/main/build/styles",
+          "themesLabel": "Ver lista de temas disponibles"
+        }
+      },
+      "background": {
+        "title": "Fondo",
+        "description": "Cuando la propiedad background está habilitada, el área del bloque de código obtiene un fondo tintado usando el esquema de color de la tarjeta.",
+        "documentation": "Documentación de Ionic Framework."
       }
     },
     "props": {
@@ -280,6 +296,20 @@
         "attribute": "border",
         "type": "boolean",
         "default": "false"
+      },
+      "background": {
+        "name": "Fondo",
+        "description": "Cuando está habilitado, aplica un fondo tintado al área del bloque de código usando el esquema de color de la tarjeta.",
+        "attribute": "background",
+        "type": "boolean",
+        "default": "false"
+      },
+      "borderColor": {
+        "name": "Color de borde",
+        "description": "Define el color del borde independientemente del color de fondo. Usa el color de la tarjeta si no se especifica.",
+        "attribute": "border-color",
+        "type": "string",
+        "default": "undefined"
       },
       "code": {
         "name": "Code",
@@ -332,9 +362,9 @@
   },
   "listComponent": {
     "introduction": {
-        "title": "Lista / Tareas",
-        "description": "permite crear listas interactivas. Incluye modo lista simple (default) y modo tareas con checkboxes usando la prop mode='todo'."
-      },
+      "title": "Lista / Tareas",
+      "description": "permite crear listas interactivas. Incluye modo lista simple (default) y modo tareas con checkboxes usando la prop mode='todo'."
+    },
     "examples": {
       "usage": "Uso",
       "list": {
@@ -454,11 +484,18 @@
   "actionSplitButton": {
     "introduction": {
       "title": "Action Split Button",
-      "description": "Botón dividido con menú desplegable: una combinación de botón principal y botón secundario que abre un popover con opciones adicionales."
+      "description": "Botón dividido con menú desplegable: combinación de un botón principal y un botón secundario que abre un popover con opciones adicionales."
     },
     "examples": {
       "usage": "Uso",
       "default": "Predeterminado",
+      "defaultOptions": {
+        "save": "Guardar",
+        "saveAs": "Guardar como",
+        "export": "Exportar",
+        "option": "Opción"
+      },
+      "disabledLabel": "Deshabilitado",
       "color": {
         "title": "Color",
         "description": "Especifica el esquema de color del componente.",

@@ -1,55 +1,62 @@
 <template>
   <ion-card
     class="card-code"
-    :color="color || undefined"
+    :style="{
+      border: '1px solid ' + borderCardColor,
+      '--card-code-bg': background && color ? `var(--ion-color-${color}-tint)` : 'transparent',
+    }"
+    :color="background && color ? color : ''"
     :class="{
-      'card-code-border': border,
       'card-code-shadow': shadow,
+      'card-code-background': background,
     }"
   >
-    <ion-card-header>
-      <ion-card-title class="card-code-title">
+    <ion-row class="ion-padding ion-align-items-center">
+      <ion-col size="auto">
         <slot name="icon">
           <ion-icon :icon="codeSlashOutline" />
         </slot>
-        <span class="card-code-title-text">
-          <slot name="title">
-            {{ languageTitle }}
-          </slot>
-        </span>
-      </ion-card-title>
+      </ion-col>
 
-      <div class="card-code-actions">
-        <ion-button
-          v-if="lineNumbers"
-          fill="clear"
-          size="small"
-          aria-label="Toggle line numbers"
-          @click="toggleLineNumbers"
-        >
-          <ion-icon :icon="listOutline" />
-        </ion-button>
+      <ion-col>
+        <slot name="title">
+          {{ languageTitle }}
+        </slot>
+      </ion-col>
 
-        <ion-button
-          fill="clear"
-          size="small"
-          aria-label="Expand code"
-          @click="openLightbox"
-        >
-          <ion-icon :icon="expandOutline" />
-        </ion-button>
+      <ion-col size="auto">
+        <div class="card-code-actions">
+          <ion-button
+            v-if="lineNumbers"
+            fill="clear"
+            size="small"
+            aria-label="Toggle line numbers"
+            @click="toggleLineNumbers"
+          >
+            <ion-icon :icon="listOutline" />
+          </ion-button>
 
-        <ion-button
-          v-if="showCopyButton"
-          fill="clear"
-          size="small"
-          aria-label="Copy code"
-          @click="copyCode"
-        >
-          <ion-icon :icon="copied ? checkmarkOutline : copyOutline" />
-        </ion-button>
-      </div>
-    </ion-card-header>
+          <ion-button
+            fill="clear"
+            size="small"
+            aria-label="Expand code"
+            @click="openLightbox"
+          >
+            <ion-icon :icon="expandOutline" />
+          </ion-button>
+
+          <ion-button
+            v-if="showCopyButton"
+            fill="clear"
+            size="small"
+            aria-label="Copy code"
+            @click="copyCode"
+          >
+            <ion-icon :icon="copied ? checkmarkOutline : copyOutline" />
+          </ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
 
     <ion-card-content>
       <div class="code-wrapper">
@@ -61,6 +68,7 @@
   <ion-modal
     :is-open="isLightboxOpen"
     @did-dismiss="isLightboxOpen = false"
+    style="--width: 90vw; --height: 90vh;"
   >
     <ion-header>
       <ion-toolbar>
@@ -106,12 +114,12 @@ import {
   IonButtons,
   IonCard,
   IonCardContent,
-  IonCardHeader,
-  IonCardTitle,
+  IonCol,
   IonContent,
   IonHeader,
   IonIcon,
   IonModal,
+  IonRow,
   IonTitle,
   IonToolbar,
 } from '@ionic/vue'
@@ -120,16 +128,19 @@ import {
 
 // 3. Child components — none
 
-// 4. Types — none
+// 4. Types
+type IonicColor = 'danger' | 'dark' | 'light' | 'medium' | 'primary' | 'secondary' | 'success' | 'tertiary' | 'warning' | (string & {})
 
 // 5. Props & Emits
 const props = withDefaults(
   defineProps<{
     code?: string
     language?: string
-    color?: string
+    color?: IonicColor
     border?: boolean
+    borderColor?: IonicColor
     shadow?: boolean
+    background?: boolean
     lineNumbers?: boolean
     showCopyButton?: boolean
     prettierFormat?: boolean
@@ -138,6 +149,7 @@ const props = withDefaults(
     language: 'default',
     border: false,
     shadow: true,
+    background: false,
     lineNumbers: false,
     showCopyButton: true,
     prettierFormat: false,
@@ -180,6 +192,13 @@ const languageTitle = computed(() => {
 const lineNumbersClass = computed(() => ({
   'line-numbers': showLineNumbers.value,
 }))
+
+const borderCardColor = computed(() => {
+  if (!props.border) return 'transparent'
+  if (props.borderColor) return `var(--ion-color-${props.borderColor}-shade)`
+  if (!props.color) return 'var(--ion-color-step-300, #ccc)'
+  return `var(--ion-color-${props.color}-shade)`
+})
 
 // 8. Watch
 watch(
@@ -348,28 +367,18 @@ function copyCode(): void {
   --border-radius: 8px;
 }
 
-.card-code-border {
-  border: 1px solid var(--ion-color-step-300, #ccc);
-}
-
 .card-code-shadow {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-.card-code-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.card-code-title-text {
-  flex: 1;
+.card-code-background .code-wrapper pre {
+  background: var(--card-code-bg, var(--ion-color-step-50, #f5f5f5));
 }
 
 .card-code-actions {
   display: flex;
   gap: 4px;
-  align-items: center;
+  justify-content: flex-end;
 }
 
 .code-wrapper {
