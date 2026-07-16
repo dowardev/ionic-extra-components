@@ -11,7 +11,9 @@
   "license": "GPL-3.0",
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter vue-demo dev",
+    "dev": "concurrently \"pnpm --filter @ionic-extra/docs dev\" \"pnpm --filter @ionic-extra/vue-demo dev\"",
+    "dev:docs": "pnpm --filter @ionic-extra/docs dev",
+    "dev:demo": "pnpm --filter @ionic-extra/vue-demo dev",
     "build": "pnpm -r build",
     "build:vue": "pnpm --filter @dowar/ionic-extra-vue build",
     "preview": "pnpm -r preview",
@@ -24,6 +26,7 @@
     "@types/prismjs": "^1.26.6",
     "@vue/eslint-config-typescript": "^14.3.0",
     "@vue/test-utils": "^2.3.0",
+    "concurrently": "^10.0.3",
     "cypress": "^13.5.0",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.0.1",
