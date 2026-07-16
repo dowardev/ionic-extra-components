@@ -347,6 +347,108 @@
       </section>
     </template>
   </ComponentDocs>
+
+  <ComponentPlayground
+    component-name="LoadButton"
+    :props-doc="playgroundProps"
+    :example-code="playgroundCode"
+  >
+    <template #controls>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'buttonExpand.props.color.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.color" interface="popover">
+                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'buttonExpand.props.fill.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.fill" interface="popover">
+                <ion-select-option value="solid">Solid</ion-select-option>
+                <ion-select-option value="outline">Outline</ion-select-option>
+                <ion-select-option value="clear">Clear</ion-select-option>
+                <ion-select-option value="default">Default</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'buttonExpand.props.mode.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.mode" interface="popover">
+                <ion-select-option value="md">MD (Material)</ion-select-option>
+                <ion-select-option value="ios">iOS</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.shadow" checked-color="success">
+                <ion-label>Shadow</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.disabled" checked-color="danger">
+                <ion-label>{{ getTranslation({ key: 'buttonExpand.props.disabled.name' }) }}</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.status" checked-color="success">
+                <ion-label>Status (expandido)</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-item>
+          <ion-label position="stacked">Slot icon-start</ion-label>
+          <ion-input v-model="playgroundState.iconStart" placeholder="refresh-outline" />
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Slot message</ion-label>
+          <ion-input v-model="playgroundState.messageSlot" placeholder="Mensaje cuando está expandido" />
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Slot icon-end</ion-label>
+          <ion-input v-model="playgroundState.iconEnd" placeholder="checkmark-outline" />
+        </ion-item>
+      </ion-grid>
+    </template>
+
+    <template #preview>
+      <LoadButton
+        :color="playgroundState.color"
+        :fill="playgroundState.fill"
+        :mode="playgroundState.mode"
+        :shadow="playgroundState.shadow"
+        :disabled="playgroundState.disabled"
+        :status="playgroundState.status"
+      >
+        <template #icon-start>
+          <ion-icon :icon="playgroundState.iconStart || refreshOutline" />
+        </template>
+        <template #message>{{ playgroundState.messageSlot }}</template>
+        <template #icon-end>
+          <ion-icon :icon="playgroundState.iconEnd" v-if="playgroundState.iconEnd" />
+        </template>
+      </LoadButton>
+    </template>
+  </ComponentPlayground>
 </template>
 
 <script setup lang="ts">
@@ -361,9 +463,17 @@ import {
   IonCardTitle,
   IonCardContent,
   IonIcon,
+  IonItem,
+  IonLabel,
+  IonSelect,
+  IonSelectOption,
+  IonToggle,
+  IonInput,
+  IonGrid,
 } from "@ionic/vue";
 import { LoadButton, CardCode } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
+import ComponentPlayground from "./ComponentPlayground.vue";
 import snippetDefault from "./snippets/button-expand-default.vue?raw"
 import snippetColor from "./snippets/button-expand-color.vue?raw"
 import snippetMode from "./snippets/button-expand-mode.vue?raw"
@@ -392,6 +502,47 @@ const statusButtonFill = reactive({
   example2: false,
   example3: false,
 });
+
+// playground state
+const playgroundState = reactive({
+  color: 'primary' as const,
+  fill: 'solid' as const,
+  mode: 'md' as const,
+  disabled: false,
+  shadow: true,
+  status: false,
+  iconStart: 'refresh-outline',
+  messageSlot: 'Hola mundo',
+  iconEnd: '',
+});
+const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
+const playgroundCode = `<template>
+  <LoadButton
+    :status="isLoading"
+    color="primary"
+    fill="solid"
+    @click="handleClick"
+  >
+    <template #icon-start>
+      <ion-icon :icon="refreshOutline" />
+    </template>
+    <template #message>Guardando cambios...</template>
+  </LoadButton>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { LoadButton } from '@dowar/ionic-extra-vue'
+import { refreshOutline } from 'ionicons/icons'
+
+const isLoading = ref(false)
+
+async function handleClick() {
+  isLoading.value = true
+  await new Promise(r => setTimeout(r, 2000))
+  isLoading.value = false
+}
+<\/script>`;
 
 // computed props
 const props = computed(() => [
@@ -426,6 +577,45 @@ const props = computed(() => [
     attribute: "fill",
     type: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
     default: "solid",
+  },
+]);
+
+const playgroundProps = computed(() => [
+  {
+    name: getTranslation({ key: "buttonExpand.props.color.name" }),
+    description: getTranslation({ key: "buttonExpand.props.color.description" }),
+    type: '"danger" | "dark" | "light" | "medium" | "primary" | "secondary" | "success" | "tertiary" | "warning" | string | undefined',
+    default: "primary",
+  },
+  {
+    name: getTranslation({ key: "buttonExpand.props.fill.name" }),
+    description: getTranslation({ key: "buttonExpand.props.fill.description" }),
+    type: '"clear" | "default" | "outline" | "solid" | undefined',
+    default: "solid",
+  },
+  {
+    name: getTranslation({ key: "buttonExpand.props.mode.name" }),
+    description: getTranslation({ key: "buttonExpand.props.mode.description" }),
+    type: '"ios" | "md"',
+    default: "md",
+  },
+  {
+    name: getTranslation({ key: "buttonExpand.props.disabled.name" }),
+    description: getTranslation({ key: "buttonExpand.props.disabled.description" }),
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: "status",
+    description: "Estado del botón: false = contraído, true = expandido con mensaje",
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: "shadow",
+    description: "Muestra sombra en estado normal",
+    type: "boolean",
+    default: "true",
   },
 ]);
 

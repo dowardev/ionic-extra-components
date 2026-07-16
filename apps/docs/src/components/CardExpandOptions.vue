@@ -277,16 +277,84 @@
       </section>
     </template>
   </ComponentDocs>
+
+  <ComponentPlayground
+    component-name="CardOptionsExpand"
+    :props-doc="playgroundProps"
+    :example-code="playgroundCode"
+  >
+    <template #controls>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardExpandOptions.props.expanded.name' }) }}</ion-label>
+              <ion-toggle v-model="playgroundState.expanded" checked-color="success" />
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardExpandOptions.props.border.name' })}}
+                (active)</ion-label>
+              <ion-toggle v-model="playgroundState.borderActive" checked-color="success" />
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">Border type</ion-label>
+              <ion-select v-model="playgroundState.borderType" interface="popover">
+                <ion-select-option value="solid">Solid</ion-select-option>
+                <ion-select-option value="animated">Animated</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">Border color</ion-label>
+              <ion-select v-model="playgroundState.borderColor" interface="popover">
+                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </template>
+
+    <template #preview>
+      <CardOptionsExpand
+        :expanded="playgroundState.expanded"
+        :border="{ active: playgroundState.borderActive, type: playgroundState.borderType, color: playgroundState.borderColor }"
+      >
+        <template #header>
+          <ion-item button @click="playgroundState.expanded = !playgroundState.expanded">
+            <ion-label>Opciones</ion-label>
+            <ion-icon :icon="playgroundState.expanded ? chevronUpOutline : chevronDownOutline" slot="end" />
+          </ion-item>
+        </template>
+        <template #content>
+          <ion-item button>
+            <ion-label>Opción 1</ion-label>
+          </ion-item>
+          <ion-item button>
+            <ion-label>Opción 2</ion-label>
+          </ion-item>
+        </template>
+      </CardOptionsExpand>
+    </template>
+  </ComponentPlayground>
 </template>
 
 <script setup lang="ts">
-import { IonRow, IonCol, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem, IonCheckbox, IonLabel } from "@ionic/vue";
-import { computed, ref } from "vue";
+import { IonRow, IonCol, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem, IonCheckbox, IonLabel, IonToggle, IonSelect, IonSelectOption, IonGrid, IonIcon } from "@ionic/vue";
+import { computed, reactive, ref } from "vue";
 
 // components
 import { CardOptionsExpand, CardCode } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
-import { logoVue } from "ionicons/icons";
+import ComponentPlayground from "./ComponentPlayground.vue";
+import { logoVue, chevronUpOutline, chevronDownOutline } from "ionicons/icons";
 import snippetBasic from "./snippets/card-expand-border-basic.vue?raw"
 import snippetAnimated from "./snippets/card-expand-border-animated.vue?raw"
 // end components
@@ -307,6 +375,49 @@ const basicTasks = ref([
 ]);
 const cardBorderSolidExpanded = ref(false);
 const cardBorderAnimatedExpanded = ref(false);
+
+// playground state
+const playgroundState = reactive({
+  expanded: false,
+  borderActive: false,
+  borderType: 'solid' as const,
+  borderColor: 'primary' as const,
+});
+const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
+const playgroundCode = `<template>
+  <CardOptionsExpand>
+    <template #header>
+      <ion-item button>
+        <ion-label>Opciones</ion-label>
+        <ion-icon :icon="chevronDownOutline" slot="end" />
+      </ion-item>
+    </template>
+    <template #content>
+      <ion-item button>
+        <ion-label>Opci\u00f3n 1</ion-label>
+      </ion-item>
+    </template>
+  </CardOptionsExpand>
+</template>
+
+<script setup lang="ts">
+import { CardOptionsExpand } from '@dowar/ionic-extra-vue'
+import { chevronDownOutline } from 'ionicons/icons'
+<\/script>`;
+const playgroundProps = computed(() => [
+  {
+    name: getTranslation({ key: "cardExpandOptions.props.expanded.name" }),
+    description: getTranslation({ key: "cardExpandOptions.props.expanded.description" }),
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: getTranslation({ key: "cardExpandOptions.props.border.name" }),
+    description: getTranslation({ key: "cardExpandOptions.props.border.description" }),
+    type: "{ active: boolean; type: 'solid' | 'animated'; color: string }",
+    default: '{ active: false, type: "solid", color: "primary" }',
+  },
+]);
 
 // life
 const props = computed(() => [

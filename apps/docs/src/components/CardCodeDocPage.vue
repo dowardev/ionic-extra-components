@@ -448,6 +448,94 @@
       </section>
     </template>
   </ComponentDocs>
+
+  <ComponentPlayground
+    component-name="CardCode"
+    :props-doc="playgroundProps"
+    :example-code="playgroundCode"
+  >
+    <template #controls>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.color.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.color" interface="popover">
+                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.language.name' }) }}</ion-label>
+              <ion-input v-model="playgroundState.language" placeholder="html" />
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.border" checked-color="success">
+                <ion-label>{{ getTranslation({ key: 'cardCode.props.border.name' }) }}</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.shadow" checked-color="success">
+                <ion-label>{{ getTranslation({ key: 'cardCode.props.shadow.name' }) }}</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.background" checked-color="success">
+                <ion-label>{{ getTranslation({ key: 'cardCode.props.background.name' }) }}</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.borderColor.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.borderColor" interface="popover">
+                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.lineNumbers" checked-color="success">
+                <ion-label>{{ getTranslation({ key: 'cardCode.props.lineNumbers.name' }) }}</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-item>
+          <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.code.name' }) }}</ion-label>
+          <ion-textarea v-model="playgroundState.code" placeholder="<b>Hola mundo</b>" :rows="3" />
+        </ion-item>
+      </ion-grid>
+    </template>
+
+    <template #preview>
+      <CardCode
+        :language="playgroundState.language"
+        :color="playgroundState.color"
+        :border="playgroundState.border"
+        :border-color="playgroundState.borderColor"
+        :shadow="playgroundState.shadow"
+        :background="playgroundState.background"
+        :line-numbers="playgroundState.lineNumbers"
+        :code="playgroundState.code"
+      >
+        <template #icon>
+          <ion-icon :icon="logoHtml5" />
+        </template>
+      </CardCode>
+    </template>
+  </ComponentPlayground>
 </template>
 
 <script setup lang="ts">
@@ -461,6 +549,14 @@ import {
   IonCardTitle,
   IonCardContent,
   IonIcon,
+  IonToggle,
+  IonSelect,
+  IonSelectOption,
+  IonGrid,
+  IonItem,
+  IonLabel,
+  IonInput,
+  IonTextarea,
 } from "@ionic/vue";
 // Eliminamos el uso de t desde useI18n ya que ahora usamos getTranslation
 // import { useI18n } from "vue-i18n";
@@ -468,7 +564,8 @@ import {
 // components
 import { CardCode, CardAlert } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
-import { computed } from "vue";
+import ComponentPlayground from "./ComponentPlayground.vue";
+import { computed, reactive } from "vue";
 import snippetDefault from "./snippets/card-code-default.vue?raw";
 import snippetBorder from "./snippets/card-code-border.vue?raw";
 import snippetCodeProp from "./snippets/card-code-code-prop.vue?raw";
@@ -515,6 +612,86 @@ const installCode = computed(() => `${ getTranslation({ key: 'cardCode.examples.
 const themesUrl = computed(() => getTranslation({ key: 'cardCode.examples.syntaxHighlighting.note.themesUrl' }))
 const themesLabel = computed(() => getTranslation({ key: 'cardCode.examples.syntaxHighlighting.note.themesLabel' }))
 // end vars
+
+// playground state
+const playgroundState = reactive({
+  color: 'primary' as const,
+  language: 'html',
+  border: false,
+  shadow: true,
+  background: false,
+  borderColor: 'primary' as const,
+  lineNumbers: false,
+  code: '<b>Hola mundo</b>',
+});
+const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
+const playgroundCode = `<template>
+  <CardCode
+    language="html"
+    color="primary"
+    :border="true"
+    code="&lt;b&gt;Hola mundo&lt;\/b&gt;"
+  >
+    <template #icon>
+      <ion-icon :icon="logoHtml5" />
+    </template>
+  </CardCode>
+</template>
+
+<script setup lang="ts">
+import { CardCode } from '@dowar/ionic-extra-vue'
+import { logoHtml5 } from 'ionicons/icons'
+<\/script>`;
+const playgroundProps = computed(() => [
+  {
+    name: getTranslation({ key: "cardCode.props.color.name" }),
+    description: getTranslation({ key: "cardCode.props.color.description" }),
+    type: "IonicColor",
+    default: "undefined",
+  },
+  {
+    name: getTranslation({ key: "cardCode.props.language.name" }),
+    description: getTranslation({ key: "cardCode.props.language.description" }),
+    type: "string",
+    default: "'default'",
+  },
+  {
+    name: getTranslation({ key: "cardCode.props.border.name" }),
+    description: getTranslation({ key: "cardCode.props.border.description" }),
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: getTranslation({ key: "cardCode.props.borderColor.name" }),
+    description: getTranslation({ key: "cardCode.props.borderColor.description" }),
+    type: "IonicColor",
+    default: "undefined",
+  },
+  {
+    name: getTranslation({ key: "cardCode.props.shadow.name" }),
+    description: getTranslation({ key: "cardCode.props.shadow.description" }),
+    type: "boolean",
+    default: "true",
+  },
+  {
+    name: getTranslation({ key: "cardCode.props.background.name" }),
+    description: getTranslation({ key: "cardCode.props.background.description" }),
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: getTranslation({ key: "cardCode.props.lineNumbers.name" }),
+    description: getTranslation({ key: "cardCode.props.lineNumbers.description" }),
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: getTranslation({ key: "cardCode.props.code.name" }),
+    description: getTranslation({ key: "cardCode.props.code.description" }),
+    type: "string",
+    default: "undefined",
+  },
+]);
 
 // life
 const props = computed(() => [

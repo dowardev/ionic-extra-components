@@ -403,6 +403,82 @@ text: 'Agregar', fill: 'solid', color: 'primary',
       </section>
     </template>
   </ComponentDocs>
+
+  <ComponentPlayground
+    component-name="ListComponent"
+    :props-doc="playgroundProps"
+    :example-code="playgroundCode"
+  >
+    <template #controls>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">Mode</ion-label>
+              <ion-select v-model="playgroundState.mode" interface="popover">
+                <ion-select-option value="list">List</ion-select-option>
+                <ion-select-option value="todo">Todo</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.input.name' })}}
+                fill</ion-label>
+              <ion-select v-model="playgroundState.inputFill" interface="popover">
+                <ion-select-option value="solid">Solid</ion-select-option>
+                <ion-select-option value="outline">Outline</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
+                fill</ion-label>
+              <ion-select v-model="playgroundState.buttonFill" interface="popover">
+                <ion-select-option value="solid">Solid</ion-select-option>
+                <ion-select-option value="outline">Outline</ion-select-option>
+                <ion-select-option value="clear">Clear</ion-select-option>
+                <ion-select-option value="default">Default</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
+                color</ion-label>
+              <ion-select v-model="playgroundState.buttonColor" interface="popover">
+                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-item>
+          <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
+            text</ion-label>
+          <ion-input v-model="playgroundState.buttonText" placeholder="Agregar" />
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.input.name' })}}
+            placeholder</ion-label>
+          <ion-input v-model="playgroundState.inputPlaceholder" placeholder="Escribe algo..." />
+        </ion-item>
+      </ion-grid>
+    </template>
+
+    <template #preview>
+      <ListComponent
+        :mode="playgroundState.mode"
+        :input="{ placeholder: playgroundState.inputPlaceholder, fill: playgroundState.inputFill }"
+        :button="{ text: playgroundState.buttonText, fill: playgroundState.buttonFill, color: playgroundState.buttonColor }"
+        :elements="playgroundState.mode === 'todo'
+          ? [{ checked: false, value: 'Tarea 1' }, { checked: true, value: 'Tarea completada' }, { checked: false, value: 'Tarea 3' }]
+          : ['Item 1', 'Item 2', 'Item 3']"
+      />
+    </template>
+  </ComponentPlayground>
 </template>
 
 <script setup lang="ts">
@@ -416,10 +492,18 @@ import {
   IonCardTitle,
   IonCardContent,
   IonIcon,
+  IonToggle,
+  IonSelect,
+  IonSelectOption,
+  IonGrid,
+  IonItem,
+  IonLabel,
+  IonInput,
 } from "@ionic/vue";
-import { computed } from "vue";
+import { computed, reactive } from "vue";
 import { ListComponent, CardCode } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
+import ComponentPlayground from "./ComponentPlayground.vue";
 
 import snippetDefault from "./snippets/list-component-default.vue?raw"
 import snippetInputFill from "./snippets/list-component-input-fill.vue?raw"
@@ -434,6 +518,56 @@ import snippetTodoDefault from "./snippets/list-component-todo-default.vue?raw"
 import TranslationComponent from "@/controllers/translationController";
 const translationComponent = new TranslationComponent();
 // end controllers
+
+// playground state
+type IonicColor = 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'danger' | 'light' | 'medium' | 'dark'
+const playgroundState = reactive<{
+  mode: 'list' | 'todo'
+  inputFill: 'solid' | 'outline'
+  inputPlaceholder: string
+  buttonFill: 'solid' | 'outline' | 'clear' | 'default'
+  buttonColor: IonicColor
+  buttonText: string
+}>({
+  mode: 'list',
+  inputFill: 'solid',
+  inputPlaceholder: 'Escribe algo...',
+  buttonFill: 'solid',
+  buttonColor: 'primary',
+  buttonText: 'Agregar',
+});
+const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
+const playgroundCode = `<template>
+  <ListComponent
+    :input="{ placeholder: 'Escribe algo...' }"
+    :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+    :elements="['Item 1', 'Item 2', 'Item 3']"
+  />
+</template>
+
+<script setup lang="ts">
+import { ListComponent } from '@dowar/ionic-extra-vue'
+<\/script>`;
+const playgroundProps = computed(() => [
+  {
+    name: "mode",
+    description: "Modo del componente: 'list' o 'todo'",
+    type: "'list' | 'todo'",
+    default: "'list'",
+  },
+  {
+    name: getTranslation({ key: "listComponent.props.input.name" }),
+    description: getTranslation({ key: "listComponent.props.input.description" }),
+    type: "{ fill?: string; placeholder?: string; label?: string }",
+    default: '{ fill: "solid", placeholder: "Inserte texto" }',
+  },
+  {
+    name: getTranslation({ key: "listComponent.props.button.name" }),
+    description: getTranslation({ key: "listComponent.props.button.description" }),
+    type: "{ text?: string; fill?: string; color?: string }",
+    default: '{ text: "Agregar", fill: "solid", color: "primary" }',
+  },
+]);
 
 const props = computed(() => [
   {

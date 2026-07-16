@@ -11,9 +11,8 @@
   "license": "GPL-3.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"pnpm --filter @ionic-extra/docs dev\" \"pnpm --filter @ionic-extra/vue-demo dev\"",
+    "dev": "pnpm --filter @ionic-extra/docs dev",
     "dev:docs": "pnpm --filter @ionic-extra/docs dev",
-    "dev:demo": "pnpm --filter @ionic-extra/vue-demo dev",
     "build": "pnpm -r build",
     "build:vue": "pnpm --filter @dowar/ionic-extra-vue build",
     "preview": "pnpm -r preview",

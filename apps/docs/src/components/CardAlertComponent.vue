@@ -342,6 +342,92 @@
       </section>
     </template>
   </ComponentDocs>
+
+  <ComponentPlayground
+    component-name="CardAlert"
+    :props-doc="playgroundProps"
+    :example-code="playgroundCode"
+  >
+    <template #controls>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.color.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.color" interface="popover">
+                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.icon.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.icon" interface="popover">
+                <ion-select-option v-for="i in icons" :key="i" :value="i">{{ i }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.border" checked-color="success">
+                <ion-label>{{ getTranslation({ key: 'cardAlert.props.border.name' }) }}</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-toggle v-model="playgroundState.background" checked-color="success">
+                <ion-label>{{ getTranslation({ key: 'cardAlert.props.background.name' }) }}</ion-label>
+              </ion-toggle>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.mode.name' }) }}</ion-label>
+              <ion-select v-model="playgroundState.mode" interface="popover">
+                <ion-select-option value="md">MD (Material)</ion-select-option>
+                <ion-select-option value="ios">iOS</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-item>
+          <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.title.name' }) }}</ion-label>
+          <ion-input v-model="playgroundState.title" placeholder="Título" />
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.subtitle.name' }) }}</ion-label>
+          <ion-input v-model="playgroundState.subtitle" placeholder="Subtítulo" />
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.content.name' }) }}</ion-label>
+          <ion-textarea v-model="playgroundState.content" placeholder="Contenido" :rows="3" />
+        </ion-item>
+      </ion-grid>
+    </template>
+
+    <template #preview>
+      <CardAlert
+        :border="playgroundState.border"
+        :color="playgroundState.color"
+        :background="playgroundState.background"
+        :mode="playgroundState.mode"
+      >
+        <template #icon>
+          <ion-icon :icon="playgroundState.icon" />
+        </template>
+        <template #title>{{ playgroundState.title }}</template>
+        <template #sub-title>{{ playgroundState.subtitle }}</template>
+        <template #content>{{ playgroundState.content }}</template>
+      </CardAlert>
+    </template>
+  </ComponentPlayground>
 </template>
 
 <script setup lang="ts">
@@ -361,6 +447,14 @@ import {
   IonCardTitle,
   IonCardContent,
   IonIcon,
+  IonItem,
+  IonLabel,
+  IonSelect,
+  IonSelectOption,
+  IonToggle,
+  IonInput,
+  IonTextarea,
+  IonGrid,
 } from "@ionic/vue";
 // Eliminamos el uso de useI18n ya que se usará getTranslation
 
@@ -372,7 +466,8 @@ import snippetBackground from "./snippets/card-alert-background.vue?raw"
 import snippetMode from "./snippets/card-alert-mode.vue?raw"
 // import CardAlert from "./PruebaComponent.vue";
 import ComponentDocs from "./ComponentDocs.vue";
-import { computed } from "vue";
+import ComponentPlayground from "./ComponentPlayground.vue";
+import { computed, reactive } from "vue";
 // end components
 
 // controllers
@@ -383,6 +478,41 @@ const translationComponent = new TranslationComponent();
 // vars
 // Eliminamos t = useI18n()
 // end vars
+
+// playground state
+const playgroundState = reactive({
+  border: false,
+  color: 'primary' as const,
+  background: false,
+  mode: 'md' as const,
+  title: 'Título de la alerta',
+  subtitle: 'Subtítulo opcional',
+  content: 'Contenido de la alerta con información importante para el usuario.',
+  icon: 'information-outline',
+});
+const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
+const icons = ['information-outline', 'alert-outline', 'checkmark-outline', 'close-outline', 'warning-outline', 'help-outline'];
+const playgroundCode = `<template>
+  <CardAlert
+    title="Título de la alerta"
+    subtitle="Subtítulo opcional"
+    color="primary"
+    :border="true"
+    :background="false"
+  >
+    <template #icon>
+      <ion-icon :icon="informationOutline" />
+    </template>
+    <template #content>
+      Contenido de la alerta con información importante para el usuario.
+    </template>
+  </CardAlert>
+</template>
+
+<script setup lang="ts">
+import { CardAlert } from '@dowar/ionic-extra-vue'
+import { informationOutline } from 'ionicons/icons'
+<\/script>`;
 
 // life
 const props = computed(() => [
@@ -436,6 +566,57 @@ const props = computed(() => [
     attribute: "subtitle", // Note: Fixed attribute name from "title" to "subtitle"
     type: "string",
     default: "",
+  },
+]);
+
+const playgroundProps = computed(() => [
+  {
+    name: getTranslation({ key: "cardAlert.props.border.name" }),
+    description: getTranslation({ key: "cardAlert.props.border.description" }),
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.color.name" }),
+    description: getTranslation({ key: "cardAlert.props.color.description" }),
+    type: '"danger" | "dark" | "light" | "medium" | "primary" | "secondary" | "success" | "tertiary" | "warning" | string | undefined',
+    default: "primary",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.background.name" }),
+    description: getTranslation({ key: "cardAlert.props.background.description" }),
+    type: "boolean",
+    default: "false",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.mode.name" }),
+    description: getTranslation({ key: "cardAlert.props.mode.description" }),
+    type: '"ios" | "md"',
+    default: "md",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.title.name" }),
+    description: getTranslation({ key: "cardAlert.props.title.description" }),
+    type: "string",
+    default: "''",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.subtitle.name" }),
+    description: getTranslation({ key: "cardAlert.props.subtitle.description" }),
+    type: "string",
+    default: "''",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.content.name" }),
+    description: getTranslation({ key: "cardAlert.props.content.description" }),
+    type: "string",
+    default: "''",
+  },
+  {
+    name: getTranslation({ key: "cardAlert.props.icon.name" }),
+    description: getTranslation({ key: "cardAlert.props.icon.description" }),
+    type: "string",
+    default: "''",
   },
 ]);
 
