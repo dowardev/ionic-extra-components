@@ -32,6 +32,15 @@
 
             <ion-buttons slot="end">
               <ion-button
+                v-if="showPlaygroundBtn"
+                @click="togglePlayground"
+                :color="showPlayground ? 'primary' : ''"
+              >
+                <ion-icon :icon="showPlayground ? codeSlashOutline : playOutline" slot="start" />
+                {{ showPlayground ? getTranslation({ key: 'componentDocs.examples' }) : 'Playground' }}
+              </ion-button>
+
+              <ion-button
                 href="https://gitlab.com/dowardev/ionic-components-page"
                 target="blank"
               >
@@ -161,10 +170,11 @@ import {
   IonRow,
   isPlatform,
   IonButton,
+  IonIcon,
 } from "@ionic/vue";
 import { useRoute, useRouter } from "vue-router";
-import { computed, onMounted, reactive, ref } from "vue";
-import { languageOutline, logoGitlab } from "ionicons/icons";
+import { computed, onMounted, provide, reactive, ref } from "vue";
+import { languageOutline, logoGitlab, playOutline, codeSlashOutline } from "ionicons/icons";
 import { CardOptionsExpand } from "@dowar/ionic-extra-vue";
 
 // interface
@@ -190,6 +200,12 @@ const router = useRouter();
 const platform = isPlatform("ios") ? "ios" : "md";
 const popoverTranslate = reactive({ open: false, event: Event });
 const cardLanguajeExpanded = ref(false);
+const showPlayground = ref(false);
+
+const componentRoutes = ['ButtonExpandComponent', 'CardAlertComponent', 'CardExpandOptions', 'CardCode', 'ListComponent', 'ActionSplitButtonComponent'];
+const showPlaygroundBtn = computed(() => route.name && componentRoutes.includes(route.name as string));
+
+provide('showPlayground', showPlayground);
 // end vars
 
 // life
@@ -219,6 +235,10 @@ const pageTitle = computed(() => {
 // end life
 
 // functions
+function togglePlayground() {
+  showPlayground.value = !showPlayground.value;
+}
+
 function setLanguage(params: { lang: LanguajesType }) {
   const { lang } = params;
   translationComponent.setLanguage({ lang });

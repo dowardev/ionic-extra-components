@@ -341,93 +341,95 @@
         </ion-row>
       </section>
     </template>
-  </ComponentDocs>
-
-  <ComponentPlayground
-    component-name="CardAlert"
-    :props-doc="playgroundProps"
-    :example-code="playgroundCode"
-  >
-    <template #controls>
-      <ion-grid>
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.color.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.color" interface="popover">
-                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.icon.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.icon" interface="popover">
-                <ion-select-option v-for="i in icons" :key="i" :value="i">{{ i }}</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-
-        <ion-row>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-toggle v-model="playgroundState.border" checked-color="success">
-                <ion-label>{{ getTranslation({ key: 'cardAlert.props.border.name' }) }}</ion-label>
-              </ion-toggle>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-toggle v-model="playgroundState.background" checked-color="success">
-                <ion-label>{{ getTranslation({ key: 'cardAlert.props.background.name' }) }}</ion-label>
-              </ion-toggle>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.mode.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.mode" interface="popover">
-                <ion-select-option value="md">MD (Material)</ion-select-option>
-                <ion-select-option value="ios">iOS</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-
-        <ion-item>
-          <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.title.name' }) }}</ion-label>
-          <ion-input v-model="playgroundState.title" placeholder="Título" />
-        </ion-item>
-
-        <ion-item>
-          <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.subtitle.name' }) }}</ion-label>
-          <ion-input v-model="playgroundState.subtitle" placeholder="Subtítulo" />
-        </ion-item>
-
-        <ion-item>
-          <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.content.name' }) }}</ion-label>
-          <ion-textarea v-model="playgroundState.content" placeholder="Contenido" :rows="3" />
-        </ion-item>
-      </ion-grid>
-    </template>
-
-    <template #preview>
-      <CardAlert
-        :border="playgroundState.border"
-        :color="playgroundState.color"
-        :background="playgroundState.background"
-        :mode="playgroundState.mode"
+    <template #playground>
+      <ComponentPlayground
+        component-name="CardAlert"
+        :props-doc="playgroundProps"
+        :example-code="playgroundCode"
+        hide-props-doc
       >
-        <template #icon>
-          <ion-icon :icon="playgroundState.icon" />
+        <template #controls>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.color.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.color" interface="popover">
+                    <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.icon.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.icon" interface="popover">
+                    <ion-select-option v-for="i in icons" :key="i" :value="i">{{ i }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-toggle v-model="playgroundState.border" checked-color="success">
+                    <ion-label>{{ getTranslation({ key: 'cardAlert.props.border.name' }) }}</ion-label>
+                  </ion-toggle>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-toggle v-model="playgroundState.background" checked-color="success">
+                    <ion-label>{{ getTranslation({ key: 'cardAlert.props.background.name' }) }}</ion-label>
+                  </ion-toggle>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.mode.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.mode" interface="popover">
+                    <ion-select-option value="md">MD (Material)</ion-select-option>
+                    <ion-select-option value="ios">iOS</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.title.name' }) }}</ion-label>
+              <ion-input v-model="playgroundState.title" placeholder="Título" />
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.subtitle.name' }) }}</ion-label>
+              <ion-input v-model="playgroundState.subtitle" placeholder="Subtítulo" />
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.content.name' }) }}</ion-label>
+              <ion-textarea v-model="playgroundState.content" placeholder="Contenido" :rows="3" />
+            </ion-item>
+          </ion-grid>
         </template>
-        <template #title>{{ playgroundState.title }}</template>
-        <template #sub-title>{{ playgroundState.subtitle }}</template>
-        <template #content>{{ playgroundState.content }}</template>
-      </CardAlert>
+
+        <template #preview>
+          <CardAlert
+            :border="playgroundState.border"
+            :color="playgroundState.color"
+            :background="playgroundState.background"
+            :mode="playgroundState.mode"
+          >
+            <template #icon>
+              <ion-icon :icon="playgroundState.icon" />
+            </template>
+            <template #title>{{ playgroundState.title }}</template>
+            <template #sub-title>{{ playgroundState.subtitle }}</template>
+            <template #content>{{ playgroundState.content }}</template>
+          </CardAlert>
+        </template>
+      </ComponentPlayground>
     </template>
-  </ComponentPlayground>
+  </ComponentDocs>
 </template>
 
 <script setup lang="ts">

@@ -447,95 +447,97 @@
         </ion-row>
       </section>
     </template>
-  </ComponentDocs>
-
-  <ComponentPlayground
-    component-name="CardCode"
-    :props-doc="playgroundProps"
-    :example-code="playgroundCode"
-  >
-    <template #controls>
-      <ion-grid>
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.color.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.color" interface="popover">
-                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.language.name' }) }}</ion-label>
-              <ion-input v-model="playgroundState.language" placeholder="html" />
-            </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-toggle v-model="playgroundState.border" checked-color="success">
-                <ion-label>{{ getTranslation({ key: 'cardCode.props.border.name' }) }}</ion-label>
-              </ion-toggle>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-toggle v-model="playgroundState.shadow" checked-color="success">
-                <ion-label>{{ getTranslation({ key: 'cardCode.props.shadow.name' }) }}</ion-label>
-              </ion-toggle>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-toggle v-model="playgroundState.background" checked-color="success">
-                <ion-label>{{ getTranslation({ key: 'cardCode.props.background.name' }) }}</ion-label>
-              </ion-toggle>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.borderColor.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.borderColor" interface="popover">
-                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-toggle v-model="playgroundState.lineNumbers" checked-color="success">
-                <ion-label>{{ getTranslation({ key: 'cardCode.props.lineNumbers.name' }) }}</ion-label>
-              </ion-toggle>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-item>
-          <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.code.name' }) }}</ion-label>
-          <ion-textarea v-model="playgroundState.code" placeholder="<b>Hola mundo</b>" :rows="3" />
-        </ion-item>
-      </ion-grid>
-    </template>
-
-    <template #preview>
-      <CardCode
-        :language="playgroundState.language"
-        :color="playgroundState.color"
-        :border="playgroundState.border"
-        :border-color="playgroundState.borderColor"
-        :shadow="playgroundState.shadow"
-        :background="playgroundState.background"
-        :line-numbers="playgroundState.lineNumbers"
-        :code="playgroundState.code"
+    <template #playground>
+      <ComponentPlayground
+        component-name="CardCode"
+        :props-doc="playgroundProps"
+        :example-code="playgroundCode"
+        hide-props-doc
       >
-        <template #icon>
-          <ion-icon :icon="logoHtml5" />
+        <template #controls>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.color.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.color" interface="popover">
+                    <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.language.name' }) }}</ion-label>
+                  <ion-input v-model="playgroundState.language" placeholder="html" />
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-toggle v-model="playgroundState.border" checked-color="success">
+                    <ion-label>{{ getTranslation({ key: 'cardCode.props.border.name' }) }}</ion-label>
+                  </ion-toggle>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-toggle v-model="playgroundState.shadow" checked-color="success">
+                    <ion-label>{{ getTranslation({ key: 'cardCode.props.shadow.name' }) }}</ion-label>
+                  </ion-toggle>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-toggle v-model="playgroundState.background" checked-color="success">
+                    <ion-label>{{ getTranslation({ key: 'cardCode.props.background.name' }) }}</ion-label>
+                  </ion-toggle>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.borderColor.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.borderColor" interface="popover">
+                    <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-toggle v-model="playgroundState.lineNumbers" checked-color="success">
+                    <ion-label>{{ getTranslation({ key: 'cardCode.props.lineNumbers.name' }) }}</ion-label>
+                  </ion-toggle>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-item>
+              <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.code.name' }) }}</ion-label>
+              <ion-textarea v-model="playgroundState.code" placeholder="<b>Hola mundo</b>" :rows="3" />
+            </ion-item>
+          </ion-grid>
         </template>
-      </CardCode>
+
+        <template #preview>
+          <CardCode
+            :language="playgroundState.language"
+            :color="playgroundState.color"
+            :border="playgroundState.border"
+            :border-color="playgroundState.borderColor"
+            :shadow="playgroundState.shadow"
+            :background="playgroundState.background"
+            :line-numbers="playgroundState.lineNumbers"
+            :code="playgroundState.code"
+          >
+            <template #icon>
+              <ion-icon :icon="logoHtml5" />
+            </template>
+          </CardCode>
+        </template>
+      </ComponentPlayground>
     </template>
-  </ComponentPlayground>
+  </ComponentDocs>
 </template>
 
 <script setup lang="ts">

@@ -62,7 +62,7 @@
           </ion-card>
         </ion-col>
 
-        <ion-col size="12" size-lg="6">
+        <ion-col v-if="!hidePropsDoc" size="12" size-lg="6">
           <ion-card>
             <ion-card-header>
               <ion-card-title>
@@ -138,6 +138,7 @@ defineProps<{
   componentName: string;
   propsDoc: PropDocItem[];
   exampleCode: string;
+  hidePropsDoc?: boolean;
 }>();
 
 // 6. Vars & const

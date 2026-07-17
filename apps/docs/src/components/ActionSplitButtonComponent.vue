@@ -247,106 +247,108 @@
         </ion-row>
       </section>
     </template>
-  </ComponentDocs>
-
-  <ComponentPlayground
-    component-name="ActionSplitButton"
-    :props-doc="playgroundProps"
-    :example-code="playgroundCode"
-  >
-    <template #controls>
-      <ion-grid>
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.color.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.color" interface="popover">
-                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.label.name' }) }}</ion-label>
-              <ion-input v-model="playgroundState.label" placeholder="Guardar" />
-            </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.fill.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.fill" interface="popover">
-                <ion-select-option value="solid">Solid</ion-select-option>
-                <ion-select-option value="outline">Outline</ion-select-option>
-                <ion-select-option value="clear">Clear</ion-select-option>
-                <ion-select-option value="default">Default</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.fillSecondary.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.fillSecondary" interface="popover">
-                <ion-select-option value="solid">Solid</ion-select-option>
-                <ion-select-option value="outline">Outline</ion-select-option>
-                <ion-select-option value="clear">Clear</ion-select-option>
-                <ion-select-option value="default">Default</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.mode.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.mode" interface="popover">
-                <ion-select-option value="md">MD (Material)</ion-select-option>
-                <ion-select-option value="ios">iOS</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.size.name' }) }}</ion-label>
-              <ion-select v-model="playgroundState.size" interface="popover">
-                <ion-select-option value="default">Default</ion-select-option>
-                <ion-select-option value="large">Large</ion-select-option>
-                <ion-select-option value="small">Small</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="4">
-            <ion-item>
-              <ion-toggle v-model="playgroundState.disabled" checked-color="danger">
-                <ion-label>{{ getTranslation({ key: 'actionSplitButton.props.disabled.name' }) }}</ion-label>
-              </ion-toggle>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </template>
-
-    <template #preview>
-      <ActionSplitButton
-        :label="playgroundState.label"
-        :color="playgroundState.color"
-        :fill="playgroundState.fill"
-        :fill-secondary="playgroundState.fillSecondary"
-        :mode="playgroundState.mode"
-        :size="playgroundState.size"
-        :disabled="playgroundState.disabled"
-        @click="handlePlaygroundClick"
+    <template #playground>
+      <ComponentPlayground
+        component-name="ActionSplitButton"
+        :props-doc="playgroundProps"
+        :example-code="playgroundCode"
+        hide-props-doc
       >
-        <template #popover-content>
-          <ion-list>
-            <ion-item button>Guardar como...</ion-item>
-            <ion-item button>Exportar</ion-item>
-          </ion-list>
+        <template #controls>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.color.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.color" interface="popover">
+                    <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.label.name' }) }}</ion-label>
+                  <ion-input v-model="playgroundState.label" placeholder="Guardar" />
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.fill.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.fill" interface="popover">
+                    <ion-select-option value="solid">Solid</ion-select-option>
+                    <ion-select-option value="outline">Outline</ion-select-option>
+                    <ion-select-option value="clear">Clear</ion-select-option>
+                    <ion-select-option value="default">Default</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.fillSecondary.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.fillSecondary" interface="popover">
+                    <ion-select-option value="solid">Solid</ion-select-option>
+                    <ion-select-option value="outline">Outline</ion-select-option>
+                    <ion-select-option value="clear">Clear</ion-select-option>
+                    <ion-select-option value="default">Default</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.mode.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.mode" interface="popover">
+                    <ion-select-option value="md">MD (Material)</ion-select-option>
+                    <ion-select-option value="ios">iOS</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.size.name' }) }}</ion-label>
+                  <ion-select v-model="playgroundState.size" interface="popover">
+                    <ion-select-option value="default">Default</ion-select-option>
+                    <ion-select-option value="large">Large</ion-select-option>
+                    <ion-select-option value="small">Small</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-item>
+                  <ion-toggle v-model="playgroundState.disabled" checked-color="danger">
+                    <ion-label>{{ getTranslation({ key: 'actionSplitButton.props.disabled.name' }) }}</ion-label>
+                  </ion-toggle>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
         </template>
-      </ActionSplitButton>
+
+        <template #preview>
+          <ActionSplitButton
+            :label="playgroundState.label"
+            :color="playgroundState.color"
+            :fill="playgroundState.fill"
+            :fill-secondary="playgroundState.fillSecondary"
+            :mode="playgroundState.mode"
+            :size="playgroundState.size"
+            :disabled="playgroundState.disabled"
+            @click="handlePlaygroundClick"
+          >
+            <template #popover-content>
+              <ion-list>
+                <ion-item button>Guardar como...</ion-item>
+                <ion-item button>Exportar</ion-item>
+              </ion-list>
+            </template>
+          </ActionSplitButton>
+        </template>
+      </ComponentPlayground>
     </template>
-  </ComponentPlayground>
+  </ComponentDocs>
 </template>
 
 <script setup lang="ts">

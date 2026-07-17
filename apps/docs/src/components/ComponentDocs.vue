@@ -2,9 +2,10 @@
   <slot name="introduction">{{
     getTranslation({ key: "componentDocs.introduction" })
   }}</slot>
-  <slot name="examples">{{
+  <slot v-if="!showPlayground" name="examples">{{
     getTranslation({ key: "componentDocs.examples" })
   }}</slot>
+  <slot v-else name="playground" />
 
   <!-- anatomy -->
   <section v-if="props.anatomy.length">
@@ -108,13 +109,16 @@
 
 <script setup lang="ts">
 import { IonRow, IonCol } from "@ionic/vue";
-import { withDefaults, defineProps } from "vue";
+import { withDefaults, defineProps, inject, ref, type Ref } from "vue";
 // Removed useI18n since t is no longer used
 
 // controllers
 import TranslationComponent from "@/controllers/translationController";
 const translationComponent = new TranslationComponent();
 // end controllers
+
+// injected state
+const showPlayground = inject('showPlayground', ref(false)) as Ref<boolean>;
 
 interface AnatomyItem {
   attribute: string;

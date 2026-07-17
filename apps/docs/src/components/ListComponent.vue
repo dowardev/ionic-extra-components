@@ -402,83 +402,85 @@ text: 'Agregar', fill: 'solid', color: 'primary',
         </ion-row>
       </section>
     </template>
-  </ComponentDocs>
-
-  <ComponentPlayground
-    component-name="ListComponent"
-    :props-doc="playgroundProps"
-    :example-code="playgroundCode"
-  >
-    <template #controls>
-      <ion-grid>
-        <ion-row>
-          <ion-col size="12" size-md="6">
+    <template #playground>
+      <ComponentPlayground
+        component-name="ListComponent"
+        :props-doc="playgroundProps"
+        :example-code="playgroundCode"
+        hide-props-doc
+      >
+        <template #controls>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">Mode</ion-label>
+                  <ion-select v-model="playgroundState.mode" interface="popover">
+                    <ion-select-option value="list">List</ion-select-option>
+                    <ion-select-option value="todo">Todo</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.input.name' })}}
+                    fill</ion-label>
+                  <ion-select v-model="playgroundState.inputFill" interface="popover">
+                    <ion-select-option value="solid">Solid</ion-select-option>
+                    <ion-select-option value="outline">Outline</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
+                    fill</ion-label>
+                  <ion-select v-model="playgroundState.buttonFill" interface="popover">
+                    <ion-select-option value="solid">Solid</ion-select-option>
+                    <ion-select-option value="outline">Outline</ion-select-option>
+                    <ion-select-option value="clear">Clear</ion-select-option>
+                    <ion-select-option value="default">Default</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
+                    color</ion-label>
+                  <ion-select v-model="playgroundState.buttonColor" interface="popover">
+                    <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+            </ion-row>
             <ion-item>
-              <ion-label position="stacked">Mode</ion-label>
-              <ion-select v-model="playgroundState.mode" interface="popover">
-                <ion-select-option value="list">List</ion-select-option>
-                <ion-select-option value="todo">Todo</ion-select-option>
-              </ion-select>
+              <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
+                text</ion-label>
+              <ion-input v-model="playgroundState.buttonText" placeholder="Agregar" />
             </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="6">
             <ion-item>
               <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.input.name' })}}
-                fill</ion-label>
-              <ion-select v-model="playgroundState.inputFill" interface="popover">
-                <ion-select-option value="solid">Solid</ion-select-option>
-                <ion-select-option value="outline">Outline</ion-select-option>
-              </ion-select>
+                placeholder</ion-label>
+              <ion-input v-model="playgroundState.inputPlaceholder" placeholder="Escribe algo..." />
             </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
-                fill</ion-label>
-              <ion-select v-model="playgroundState.buttonFill" interface="popover">
-                <ion-select-option value="solid">Solid</ion-select-option>
-                <ion-select-option value="outline">Outline</ion-select-option>
-                <ion-select-option value="clear">Clear</ion-select-option>
-                <ion-select-option value="default">Default</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size="12" size-md="6">
-            <ion-item>
-              <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
-                color</ion-label>
-              <ion-select v-model="playgroundState.buttonColor" interface="popover">
-                <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-        <ion-item>
-          <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
-            text</ion-label>
-          <ion-input v-model="playgroundState.buttonText" placeholder="Agregar" />
-        </ion-item>
-        <ion-item>
-          <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.input.name' })}}
-            placeholder</ion-label>
-          <ion-input v-model="playgroundState.inputPlaceholder" placeholder="Escribe algo..." />
-        </ion-item>
-      </ion-grid>
-    </template>
+          </ion-grid>
+        </template>
 
-    <template #preview>
-      <ListComponent
-        :mode="playgroundState.mode"
-        :input="{ placeholder: playgroundState.inputPlaceholder, fill: playgroundState.inputFill }"
-        :button="{ text: playgroundState.buttonText, fill: playgroundState.buttonFill, color: playgroundState.buttonColor }"
-        :elements="playgroundState.mode === 'todo'
-          ? [{ checked: false, value: 'Tarea 1' }, { checked: true, value: 'Tarea completada' }, { checked: false, value: 'Tarea 3' }]
-          : ['Item 1', 'Item 2', 'Item 3']"
-      />
+        <template #preview>
+          <ListComponent
+            :mode="playgroundState.mode"
+            :input="{ placeholder: playgroundState.inputPlaceholder, fill: playgroundState.inputFill }"
+            :button="{ text: playgroundState.buttonText, fill: playgroundState.buttonFill, color: playgroundState.buttonColor }"
+            :elements="playgroundState.mode === 'todo'
+              ? [{ checked: false, value: 'Tarea 1' }, { checked: true, value: 'Tarea completada' }, { checked: false, value: 'Tarea 3' }]
+              : ['Item 1', 'Item 2', 'Item 3']"
+          />
+        </template>
+      </ComponentPlayground>
     </template>
-  </ComponentPlayground>
+  </ComponentDocs>
 </template>
 
 <script setup lang="ts">
