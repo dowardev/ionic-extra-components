@@ -18,101 +18,75 @@
         </ion-content>
       </ion-menu>
 
-      <div id="componentes-content" style="width: 100%">
-        <ion-header class="ion-no-border" mode="ios">
-          <ion-toolbar>
-            <ion-buttons slot="start">
-              <ion-menu-button
-                menu="components-menu"
-                :mode="platform"
-              ></ion-menu-button>
-            </ion-buttons>
+      <ion-header class="ion-no-border" mode="ios">
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-menu-button
+              menu="components-menu"
+              :mode="platform"
+            ></ion-menu-button>
+          </ion-buttons>
 
-            <ion-title>{{ pageTitle }}</ion-title>
+          <ion-title>{{ pageTitle }}</ion-title>
 
-            <ion-buttons slot="end">
-              <ion-button
-                v-if="showPlaygroundBtn"
-                @click="togglePlayground"
-                :color="showPlayground ? 'primary' : ''"
-              >
-                <ion-icon :icon="showPlayground ? codeSlashOutline : playOutline" slot="start" />
-                {{ showPlayground ? getTranslation({ key: 'componentDocs.examples' }) : 'Playground' }}
-              </ion-button>
+          <ion-buttons slot="end">
+            <ion-button
+              href="https://gitlab.com/dowardev/ionic-components-page"
+              target="blank"
+            >
+              <ion-icon :icon="logoGitlab"></ion-icon>
+            </ion-button>
 
-              <ion-button
-                href="https://gitlab.com/dowardev/ionic-components-page"
-                target="blank"
-              >
-                <ion-icon :icon="logoGitlab"></ion-icon>
-              </ion-button>
+            <ion-button id="language-trigger">
+              <ion-icon :icon="languageOutline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
 
-              <ion-button
-                @click="
-                  popoverTranslate.event = $event;
-                  popoverTranslate.open = true;
-                "
-              >
-                <ion-icon :icon="languageOutline"></ion-icon>
-              </ion-button>
-            </ion-buttons>
-          </ion-toolbar>
-        </ion-header>
+      <ion-content id="componentes-content">
+        <ion-row>
+          <ion-col>
+            <div v-if="$route.name === 'IntroComponent'">
+              <IntroComponent />
+            </div>
 
-        <ion-content>
-          <ion-row>
-            <!-- contenido principal -->
-            <ion-col style="height: 95dvh; overflow: auto">
-              <ion-row style="display: flex; justify-content: center">
-                <ion-col size="12" size-md="10" size-lg="7">
-                  <!-- intro -->
-                  <div v-if="$route.name === 'IntroComponent'">
-                    <IntroComponent />
-                  </div>
+            <!-- button expand -->
+            <div v-if="$route.name === 'ButtonExpandComponent'">
+              <ButtoneExpandComponent />
+            </div>
 
-                  <!-- button expand -->
-                  <div v-if="$route.name === 'ButtonExpandComponent'">
-                    <ButtoneExpandComponent />
-                  </div>
+            <!-- card alert -->
+            <div v-if="$route.name === 'CardAlertComponent'">
+              <CardAlertComponent />
+            </div>
 
-                  <!-- card alert -->
-                  <div v-if="$route.name === 'CardAlertComponent'">
-                    <CardAlertComponent />
-                  </div>
+            <!-- card options expand -->
+            <div v-if="$route.name === 'CardExpandOptions'">
+              <CardExpandOptions />
+            </div>
 
-                  <!-- card options expand -->
-                  <div v-if="$route.name === 'CardExpandOptions'">
-                    <CardExpandOptions />
-                  </div>
+            <!-- card code -->
+            <div v-if="$route.name === 'CardCode'">
+              <CardCodeDocPage />
+            </div>
 
-                  <!-- card code -->
-                  <div v-if="$route.name === 'CardCode'">
-                    <CardCodeDocPage />
-                  </div>
+            <!-- list component -->
+            <div v-if="$route.name === 'ListComponent'">
+              <ListComponent />
+            </div>
 
-                  <!-- list component -->
-                  <div v-if="$route.name === 'ListComponent'">
-                    <ListComponent />
-                  </div>
-
-                  <!-- action split button -->
-                  <div v-if="$route.name === 'ActionSplitButtonComponent'">
-                    <ActionSplitButtonComponent />
-                  </div>
-                </ion-col>
-              </ion-row>
-            </ion-col>
-          </ion-row>
-        </ion-content>
-      </div>
+            <!-- action split button -->
+            <div v-if="$route.name === 'ActionSplitButtonComponent'">
+              <ActionSplitButtonComponent />
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-content>
     </ion-split-pane>
 
     <!-- popovers -->
-    <ion-popover
-      :is-open="popoverTranslate.open"
-      :event="popoverTranslate.event"
-      @did-dismiss="popoverTranslate.open = false"
-    >
+    <ion-popover trigger="language-trigger">
       <ion-content>
         <CardOptionsExpand :expanded="cardLanguajeExpanded">
           <template #header>
@@ -173,8 +147,8 @@ import {
   IonIcon,
 } from "@ionic/vue";
 import { useRoute, useRouter } from "vue-router";
-import { computed, onMounted, provide, reactive, ref } from "vue";
-import { languageOutline, logoGitlab, playOutline, codeSlashOutline } from "ionicons/icons";
+import { computed, onMounted, ref } from "vue";
+import { languageOutline, logoGitlab } from "ionicons/icons";
 import { CardOptionsExpand } from "@dowar/ionic-extra-vue";
 
 // interface
@@ -198,14 +172,7 @@ const translationComponent = new TranslationComponent();
 const route = useRoute();
 const router = useRouter();
 const platform = isPlatform("ios") ? "ios" : "md";
-const popoverTranslate = reactive({ open: false, event: Event });
 const cardLanguajeExpanded = ref(false);
-const showPlayground = ref(false);
-
-const componentRoutes = ['ButtonExpandComponent', 'CardAlertComponent', 'CardExpandOptions', 'CardCode', 'ListComponent', 'ActionSplitButtonComponent'];
-const showPlaygroundBtn = computed(() => route.name && componentRoutes.includes(route.name as string));
-
-provide('showPlayground', showPlayground);
 // end vars
 
 // life
@@ -235,10 +202,6 @@ const pageTitle = computed(() => {
 // end life
 
 // functions
-function togglePlayground() {
-  showPlayground.value = !showPlayground.value;
-}
-
 function setLanguage(params: { lang: LanguajesType }) {
   const { lang } = params;
   translationComponent.setLanguage({ lang });
@@ -254,8 +217,4 @@ function getTranslation(params: { key: string }) {
 }
 </script>
 
-<style scoped>
-#componentes-content {
-  width: 100%;
-}
-</style>
+
