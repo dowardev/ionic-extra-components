@@ -26,8 +26,10 @@
       </ion-toolbar>
     </ion-header>
 
-    <ion-content>
-      <slot />
+    <ion-content class="ion-padding">
+      <div class="docs-content">
+        <slot />
+      </div>
     </ion-content>
 
     <ion-popover trigger="language-trigger">
@@ -99,3 +101,11 @@ const { pageTitle, platform, getLanguage, setLanguage } = useDocsPage()
 
 const cardLanguajeExpanded = ref(false)
 </script>
+
+<style scoped>
+.docs-content {
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+</style>
