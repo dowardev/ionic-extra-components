@@ -2,13 +2,15 @@
   <ion-grid>
     <ion-row>
       <ion-col size="12" :size-lg="hasSidebar ? '8' : '12'" :size-xl="hasSidebar ? '9' : '12'">
-        <slot name="introduction">{{
-          getTranslation({ key: "componentDocs.introduction" })
-        }}</slot>
-        <slot name="examples">{{
-          getTranslation({ key: "componentDocs.examples" })
-        }}</slot>
-        <slot name="playground" />
+        <div class="docs-main">
+          <slot name="introduction">{{
+            getTranslation({ key: "componentDocs.introduction" })
+          }}</slot>
+          <slot name="examples">{{
+            getTranslation({ key: "componentDocs.examples" })
+          }}</slot>
+          <slot name="playground" />
+        </div>
       </ion-col>
 
       <ion-col v-if="hasSidebar" size="12" size-lg="4" size-xl="3">
@@ -135,5 +137,10 @@ function getTranslation(params: { key: string }) {
 }
 .docs-sidebar ion-segment {
   margin-bottom: 16px;
+}
+
+.docs-main {
+  max-width: 720px;
+  margin: 0 auto;
 }
 </style>
