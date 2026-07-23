@@ -1,4 +1,5 @@
 <template>
+  <DocsPageLayout>
   <ComponentDocs :props="props" :anatomy="anatomy">
     <template #introduction>
       <ion-row>
@@ -32,16 +33,16 @@
         </ion-row>
 
         <!-- basic -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>{{
-                  getTranslation({ key: "cardExpandOptions.examples.default" })
-                }}</ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{
+                getTranslation({ key: "cardExpandOptions.examples.default" })
+              }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
@@ -135,24 +136,23 @@
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
                 </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- border -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>{{
-                  getTranslation({
-                    key: "cardExpandOptions.examples.border.title",
-                  })
-                }}</ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{
+                getTranslation({
+                  key: "cardExpandOptions.examples.border.title",
+                })
+              }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
@@ -270,18 +270,15 @@
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
                 </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+            </ion-col>
+          </ion-row>
+        </section>
       </section>
     </template>
     <template #playground>
       <ComponentPlayground
         component-name="CardOptionsExpand"
-        :props-doc="playgroundProps"
         :example-code="playgroundCode"
-        hide-props-doc
       >
         <template #controls>
           <ion-grid>
@@ -346,10 +343,12 @@
       </ComponentPlayground>
     </template>
   </ComponentDocs>
+</DocsPageLayout>
 </template>
 
 <script setup lang="ts">
-import { IonRow, IonCol, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem, IonCheckbox, IonLabel, IonToggle, IonSelect, IonSelectOption, IonGrid, IonIcon } from "@ionic/vue";
+import DocsPageLayout from "./DocsPageLayout.vue"
+import { IonRow, IonCol, IonText, IonItem, IonCheckbox, IonLabel, IonToggle, IonSelect, IonSelectOption, IonGrid, IonIcon } from "@ionic/vue";
 import { computed, reactive, ref } from "vue";
 
 // components
@@ -406,21 +405,6 @@ const playgroundCode = `<template>
 import { CardOptionsExpand } from '@dowar/ionic-extra-vue'
 import { chevronDownOutline } from 'ionicons/icons'
 <\/script>`;
-const playgroundProps = computed(() => [
-  {
-    name: getTranslation({ key: "cardExpandOptions.props.expanded.name" }),
-    description: getTranslation({ key: "cardExpandOptions.props.expanded.description" }),
-    type: "boolean",
-    default: "false",
-  },
-  {
-    name: getTranslation({ key: "cardExpandOptions.props.border.name" }),
-    description: getTranslation({ key: "cardExpandOptions.props.border.description" }),
-    type: "{ active: boolean; type: 'solid' | 'animated'; color: string }",
-    default: '{ active: false, type: "solid", color: "primary" }',
-  },
-]);
-
 // life
 const props = computed(() => [
   {
@@ -475,5 +459,9 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .sect-component-description {
   margin-bottom: 16px;
+}
+
+.example-section {
+  margin-bottom: 32px;
 }
 </style>

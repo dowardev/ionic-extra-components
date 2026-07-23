@@ -1,4 +1,5 @@
 <template>
+  <DocsPageLayout>
   <ComponentDocs :anatomy="anatomy" :props="props">
     <template #introduction>
       <ion-row>
@@ -28,325 +29,319 @@
         </ion-row>
 
         <!-- basic -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "cardAlert.examples.default" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{ getTranslation({ key: "cardAlert.examples.default" }) }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <CardAlert>
+                <template #icon>
+                  <ion-icon :icon="closeOutline"></ion-icon>
+                </template>
 
-              <ion-card-content>
-                <CardAlert>
-                  <template #icon>
-                    <ion-icon :icon="closeOutline"></ion-icon>
-                  </template>
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
 
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetDefault"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetDefault"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- border -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{
-                    getTranslation({ key: "cardAlert.examples.border.title" })
-                  }}
-                </ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{
-                        getTranslation({
-                          key: "cardAlert.examples.border.description",
-                        })
-                      }}
-                    </ion-text>
-                  </p>
-
-                  <a
-                    :href="
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{
+                  getTranslation({ key: "cardAlert.examples.border.title" })
+                }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{
                       getTranslation({
-                        key: 'cardAlert.examples.border.documentation',
+                        key: "cardAlert.examples.border.description",
                       })
-                    "
-                    target="_blank"
-                  >
-                    <p>
-                      {{
-                        getTranslation({
-                          key: "cardAlert.examples.border.documentation",
-                        })
-                      }}
-                    </p>
-                  </a>
-                </section>
+                    }}
+                  </ion-text>
+                </p>
 
-                <CardAlert :border="true" color="primary">
-                  <template #icon>
-                    <ion-icon :icon="informationOutline"></ion-icon>
-                  </template>
-
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <CardAlert :border="true" color="success">
-                  <template #icon>
-                    <ion-icon :icon="checkmarkOutline"></ion-icon>
-                  </template>
-
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <CardAlert :border="true" color="danger">
-                  <template #icon>
-                    <ion-icon :icon="alertOutline"></ion-icon>
-                  </template>
-
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetBorder"
+                <a
+                  :href="
+                    getTranslation({
+                      key: 'cardAlert.examples.border.documentation',
+                    })
+                  "
+                  target="_blank"
                 >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+                  <p>
+                    {{
+                      getTranslation({
+                        key: "cardAlert.examples.border.documentation",
+                      })
+                    }}
+                  </p>
+                </a>
+              </section>
+
+              <CardAlert :border="true" color="primary">
+                <template #icon>
+                  <ion-icon :icon="informationOutline"></ion-icon>
+                </template>
+
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
+
+              <CardAlert :border="true" color="success">
+                <template #icon>
+                  <ion-icon :icon="checkmarkOutline"></ion-icon>
+                </template>
+
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
+
+              <CardAlert :border="true" color="danger">
+                <template #icon>
+                  <ion-icon :icon="alertOutline"></ion-icon>
+                </template>
+
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
+
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetBorder"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- color -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{
-                    getTranslation({ key: "cardAlert.examples.color.title" })
-                  }}
-                </ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{
-                        getTranslation({
-                          key: "cardAlert.examples.color.description",
-                        })
-                      }}
-                    </ion-text>
-                  </p>
-
-                  <a
-                    :href="
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{
+                  getTranslation({ key: "cardAlert.examples.color.title" })
+                }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{
                       getTranslation({
-                        key: 'cardAlert.examples.color.documentation',
+                        key: "cardAlert.examples.color.description",
                       })
-                    "
-                    target="_blank"
-                  >
-                    <p>
-                      {{
-                        getTranslation({
-                          key: "cardAlert.examples.color.documentation",
-                        })
-                      }}
-                    </p>
-                  </a>
-                </section>
+                    }}
+                  </ion-text>
+                </p>
 
-                <CardAlert :background="true" color="primary">
-                  <template #icon>
-                    <ion-icon :icon="informationOutline"></ion-icon>
-                  </template>
-
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <CardAlert :background="true" color="success">
-                  <template #icon>
-                    <ion-icon :icon="checkmarkOutline"></ion-icon>
-                  </template>
-
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <CardAlert :background="true" color="danger">
-                  <template #icon>
-                    <ion-icon :icon="alertOutline"></ion-icon>
-                  </template>
-
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetBackground"
+                <a
+                  :href="
+                    getTranslation({
+                      key: 'cardAlert.examples.color.documentation',
+                    })
+                  "
+                  target="_blank"
                 >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+                  <p>
+                    {{
+                      getTranslation({
+                        key: "cardAlert.examples.color.documentation",
+                      })
+                    }}
+                  </p>
+                </a>
+              </section>
+
+              <CardAlert :background="true" color="primary">
+                <template #icon>
+                  <ion-icon :icon="informationOutline"></ion-icon>
+                </template>
+
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
+
+              <CardAlert :background="true" color="success">
+                <template #icon>
+                  <ion-icon :icon="checkmarkOutline"></ion-icon>
+                </template>
+
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
+
+              <CardAlert :background="true" color="danger">
+                <template #icon>
+                  <ion-icon :icon="alertOutline"></ion-icon>
+                </template>
+
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
+
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetBackground"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- mode -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "cardAlert.examples.mode.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{ getTranslation({ key: "cardAlert.examples.mode.title" }) }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{
+                      getTranslation({
+                        key: "cardAlert.examples.mode.description",
+                      })
+                    }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{
-                        getTranslation({
-                          key: "cardAlert.examples.mode.description",
-                        })
-                      }}
-                    </ion-text>
-                  </p>
-                </section>
+              <CardAlert>
+                <template #icon>
+                  <ion-icon :icon="alertOutline"></ion-icon>
+                </template>
 
-                <CardAlert>
-                  <template #icon>
-                    <ion-icon :icon="alertOutline"></ion-icon>
-                  </template>
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
 
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
+              <CardAlert mode="ios">
+                <template #icon>
+                  <ion-icon :icon="alertOutline"></ion-icon>
+                </template>
 
-                <CardAlert mode="ios">
-                  <template #icon>
-                    <ion-icon :icon="alertOutline"></ion-icon>
-                  </template>
+                <template #title>Hola </template>
+                <template #sub-title>Mundo</template>
+                <template #content>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Aliquid quod autem, consequatur inventore quidem minus non
+                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
+                  consectetur illo reiciendis incidunt totam.
+                </template>
+              </CardAlert>
 
-                  <template #title>Hola </template>
-                  <template #sub-title>Mundo</template>
-                  <template #content>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Aliquid quod autem, consequatur inventore quidem minus non
-                    culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                    consectetur illo reiciendis incidunt totam.
-                  </template>
-                </CardAlert>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetMode"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetMode"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
       </section>
     </template>
     <template #playground>
       <ComponentPlayground
         component-name="CardAlert"
-        :props-doc="playgroundProps"
         :example-code="playgroundCode"
-        hide-props-doc
       >
         <template #controls>
           <ion-grid>
@@ -363,7 +358,7 @@
                 <ion-item>
                   <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.icon.name' }) }}</ion-label>
                   <ion-select v-model="playgroundState.icon" interface="popover">
-                    <ion-select-option v-for="i in icons" :key="i" :value="i">{{ i }}</ion-select-option>
+                    <ion-select-option v-for="(obj, name) in icons" :key="name" :value="obj">{{ name }}</ion-select-option>
                   </ion-select>
                 </ion-item>
               </ion-col>
@@ -430,24 +425,24 @@
       </ComponentPlayground>
     </template>
   </ComponentDocs>
+</DocsPageLayout>
 </template>
 
 <script setup lang="ts">
+import DocsPageLayout from "./DocsPageLayout.vue"
 import {
   alertOutline,
   checkmarkOutline,
   closeOutline,
+  helpOutline,
   informationOutline,
   logoVue,
+  warningOutline,
 } from "ionicons/icons";
 import {
   IonRow,
   IonCol,
   IonText,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
   IonIcon,
   IonItem,
   IonLabel,
@@ -490,10 +485,17 @@ const playgroundState = reactive({
   title: 'Título de la alerta',
   subtitle: 'Subtítulo opcional',
   content: 'Contenido de la alerta con información importante para el usuario.',
-  icon: 'information-outline',
+  icon: informationOutline,
 });
 const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
-const icons = ['information-outline', 'alert-outline', 'checkmark-outline', 'close-outline', 'warning-outline', 'help-outline'];
+const icons = {
+  'information-outline': informationOutline,
+  'alert-outline': alertOutline,
+  'checkmark-outline': checkmarkOutline,
+  'close-outline': closeOutline,
+  'warning-outline': warningOutline,
+  'help-outline': helpOutline,
+};
 const playgroundCode = `<template>
   <CardAlert
     title="Título de la alerta"
@@ -571,57 +573,6 @@ const props = computed(() => [
   },
 ]);
 
-const playgroundProps = computed(() => [
-  {
-    name: getTranslation({ key: "cardAlert.props.border.name" }),
-    description: getTranslation({ key: "cardAlert.props.border.description" }),
-    type: "boolean",
-    default: "false",
-  },
-  {
-    name: getTranslation({ key: "cardAlert.props.color.name" }),
-    description: getTranslation({ key: "cardAlert.props.color.description" }),
-    type: '"danger" | "dark" | "light" | "medium" | "primary" | "secondary" | "success" | "tertiary" | "warning" | string | undefined',
-    default: "primary",
-  },
-  {
-    name: getTranslation({ key: "cardAlert.props.background.name" }),
-    description: getTranslation({ key: "cardAlert.props.background.description" }),
-    type: "boolean",
-    default: "false",
-  },
-  {
-    name: getTranslation({ key: "cardAlert.props.mode.name" }),
-    description: getTranslation({ key: "cardAlert.props.mode.description" }),
-    type: '"ios" | "md"',
-    default: "md",
-  },
-  {
-    name: getTranslation({ key: "cardAlert.props.title.name" }),
-    description: getTranslation({ key: "cardAlert.props.title.description" }),
-    type: "string",
-    default: "''",
-  },
-  {
-    name: getTranslation({ key: "cardAlert.props.subtitle.name" }),
-    description: getTranslation({ key: "cardAlert.props.subtitle.description" }),
-    type: "string",
-    default: "''",
-  },
-  {
-    name: getTranslation({ key: "cardAlert.props.content.name" }),
-    description: getTranslation({ key: "cardAlert.props.content.description" }),
-    type: "string",
-    default: "''",
-  },
-  {
-    name: getTranslation({ key: "cardAlert.props.icon.name" }),
-    description: getTranslation({ key: "cardAlert.props.icon.description" }),
-    type: "string",
-    default: "''",
-  },
-]);
-
 const anatomy = computed(() => [
   {
     attribute: "icon",
@@ -652,5 +603,8 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .sect-component-description {
   margin-bottom: 16px;
+}
+.example-section {
+  margin-bottom: 32px;
 }
 </style>

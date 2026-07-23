@@ -1,4 +1,5 @@
 <template>
+  <DocsPageLayout>
   <ComponentDocs :props="props" :anatomy="anatomy">
     <template #introduction>
       <ion-row>
@@ -22,392 +23,366 @@
         </ion-row>
 
         <!-- List: Default -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.list.default" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.list.default" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.list.description" }) }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.list.description" }) }}
-                    </ion-text>
-                  </p>
-                </section>
+              <ListComponent
+                :input="{ placeholder: 'Escribe algo...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2', 'Item 3']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Escribe algo...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2', 'Item 3']"
-                />
-
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetDefault"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetDefault"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- Input: Fill -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.input.fill.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.input.fill.title" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.input.fill.description" }) }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.input.fill.description" }) }}
-                    </ion-text>
-                  </p>
-                </section>
+              <ListComponent
+                :input="{ placeholder: 'Elemento...', fill: 'solid' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...', fill: 'solid' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...', fill: 'outline' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...', fill: 'outline' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
-
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetInputFill"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetInputFill"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- Input: Label -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.input.label.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.input.label.title" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.input.label.description" }) }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.input.label.description" }) }}
-                    </ion-text>
-                  </p>
-                </section>
+              <ListComponent
+                :input="{ label: 'Nuevo elemento', placeholder: 'Escribe algo...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ label: 'Nuevo elemento', placeholder: 'Escribe algo...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
-
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetInputLabel"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetInputLabel"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- Input: Mode -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.input.mode.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.input.mode.title" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.input.mode.description" }) }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.input.mode.description" }) }}
-                    </ion-text>
-                  </p>
-                </section>
+              <ListComponent
+                :input="{ placeholder: 'Elemento...', mode: 'md' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...', mode: 'md' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...', mode: 'ios' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...', mode: 'ios' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
-
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetInputMode"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetInputMode"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- Button: Color -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.button.color.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.button.color.title" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.button.color.description" }) }}
+                  </ion-text>
+                </p>
+                <a href="https://ionicframework.com/docs/theming/colors" target="_blank">
+                  <p>{{ getTranslation({ key: "buttonExpand.examples.color.documentation" }) }}</p>
+                </a>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.button.color.description" }) }}
-                    </ion-text>
-                  </p>
-                  <a href="https://ionicframework.com/docs/theming/colors" target="_blank">
-                    <p>{{ getTranslation({ key: "buttonExpand.examples.color.documentation" }) }}</p>
-                  </a>
-                </section>
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'secondary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'secondary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'success' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'success' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'warning' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'warning' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'danger' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'danger' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
-
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetButtonColor"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetButtonColor"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- Button: Fill -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.button.fill.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.button.fill.title" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.button.fill.description" }) }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.button.fill.description" }) }}
-                    </ion-text>
-                  </p>
-                </section>
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'outline', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'outline', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{ text: 'Agregar', fill: 'clear', color: 'primary' }"
+                :elements="['Item 1', 'Item 2']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{ text: 'Agregar', fill: 'clear', color: 'primary' }"
-                  :elements="['Item 1', 'Item 2']"
-                />
-
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetButtonFill"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetButtonFill"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- Button: Icon -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.button.icon.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.button.icon.title" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.button.icon.description" }) }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.button.icon.description" }) }}
-                    </ion-text>
-                  </p>
-                </section>
-
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{
 text: 'Agregar', fill: 'solid', color: 'primary',
                     icon: { path: addOutline, position: 'start', type: 'icon' }
                   }"
-                  :elements="['Item 1']"
-                />
+                :elements="['Item 1']"
+              />
 
-                <ListComponent
-                  :input="{ placeholder: 'Elemento...' }"
-                  :button="{
+              <ListComponent
+                :input="{ placeholder: 'Elemento...' }"
+                :button="{
                     text: '', fill: 'solid', color: 'primary',
                     icon: { path: addOutline, position: 'start', type: 'icon' }
                   }"
-                  :elements="['Item 1']"
-                />
+                :elements="['Item 1']"
+              />
 
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetButtonIcon"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetButtonIcon"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- Todo: Default -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "listComponent.examples.todo.default" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{ getTranslation({ key: "listComponent.examples.todo.default" }) }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{ getTranslation({ key: "listComponent.examples.todo.description" }) }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "listComponent.examples.todo.description" }) }}
-                    </ion-text>
-                  </p>
-                </section>
+              <ListComponent
+                mode="todo"
+                :input="{ placeholder: 'Nueva tarea...' }"
+                :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
+                :elements="[
+                  { checked: false, value: 'Tarea 1' },
+                  { checked: true, value: 'Tarea completada' },
+                  { checked: false, value: 'Tarea 3' },
+                ]"
+              />
 
-                <ListComponent
-                  mode="todo"
-                  :input="{ placeholder: 'Nueva tarea...' }"
-                  :button="{ text: 'Agregar', fill: 'solid', color: 'primary' }"
-                  :elements="[
-                    { checked: false, value: 'Tarea 1' },
-                    { checked: true, value: 'Tarea completada' },
-                    { checked: false, value: 'Tarea 3' },
-                  ]"
-                />
-
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetTodoDefault"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetTodoDefault"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
       </section>
     </template>
     <template #playground>
       <ComponentPlayground
         component-name="ListComponent"
-        :props-doc="playgroundProps"
         :example-code="playgroundCode"
-        hide-props-doc
       >
         <template #controls>
           <ion-grid>
@@ -481,18 +456,16 @@ text: 'Agregar', fill: 'solid', color: 'primary',
       </ComponentPlayground>
     </template>
   </ComponentDocs>
+</DocsPageLayout>
 </template>
 
 <script setup lang="ts">
+import DocsPageLayout from "./DocsPageLayout.vue"
 import { addOutline, logoVue } from "ionicons/icons";
 import {
   IonRow,
   IonCol,
   IonText,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
   IonIcon,
   IonToggle,
   IonSelect,
@@ -550,27 +523,6 @@ const playgroundCode = `<template>
 <script setup lang="ts">
 import { ListComponent } from '@dowar/ionic-extra-vue'
 <\/script>`;
-const playgroundProps = computed(() => [
-  {
-    name: "mode",
-    description: "Modo del componente: 'list' o 'todo'",
-    type: "'list' | 'todo'",
-    default: "'list'",
-  },
-  {
-    name: getTranslation({ key: "listComponent.props.input.name" }),
-    description: getTranslation({ key: "listComponent.props.input.description" }),
-    type: "{ fill?: string; placeholder?: string; label?: string }",
-    default: '{ fill: "solid", placeholder: "Inserte texto" }',
-  },
-  {
-    name: getTranslation({ key: "listComponent.props.button.name" }),
-    description: getTranslation({ key: "listComponent.props.button.description" }),
-    type: "{ text?: string; fill?: string; color?: string }",
-    default: '{ text: "Agregar", fill: "solid", color: "primary" }',
-  },
-]);
-
 const props = computed(() => [
   {
     name: getTranslation({ key: "listComponent.props.input.name" }),
@@ -622,5 +574,9 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .sect-component-description {
   margin-bottom: 16px;
+}
+
+.example-section {
+  margin-bottom: 32px;
 }
 </style>

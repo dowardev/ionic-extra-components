@@ -1,4 +1,5 @@
 <template>
+  <DocsPageLayout>
   <ComponentDocs :anatomy :props>
     <template #introduction>
       <ion-row>
@@ -31,327 +32,320 @@
         </ion-row>
 
         <!-- basic -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "buttonExpand.examples.default" }) }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{ getTranslation({ key: "buttonExpand.examples.default" }) }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <LoadButton
+                :status="statusButtonBasic"
+                @click="toggleButton({ name: 'basic' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-              <ion-card-content>
-                <LoadButton
-                  :status="statusButtonBasic"
-                  @click="toggleButton({ name: 'basic' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetDefault"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetDefault"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- color -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{
-                    getTranslation({ key: "buttonExpand.examples.color.title" })
-                  }}
-                </ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
-                <section class="sect-component-description">
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{
+                  getTranslation({ key: "buttonExpand.examples.color.title" })
+                }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{
+                      getTranslation({
+                        key: "buttonExpand.examples.color.description",
+                      })
+                    }}
+                  </ion-text>
+                </p>
+                <a
+                  href="https://ionicframework.com/docs/theming/colors"
+                  target="_blank"
+                >
                   <p>
-                    <ion-text>
-                      {{
-                        getTranslation({
-                          key: "buttonExpand.examples.color.description",
-                        })
-                      }}
-                    </ion-text>
+                    {{
+                      getTranslation({
+                        key: "buttonExpand.examples.color.documentation",
+                      })
+                    }}
                   </p>
-                  <a
-                    href="https://ionicframework.com/docs/theming/colors"
-                    target="_blank"
-                  >
-                    <p>
-                      {{
-                        getTranslation({
-                          key: "buttonExpand.examples.color.documentation",
-                        })
-                      }}
-                    </p>
-                  </a>
-                </section>
+                </a>
+              </section>
 
-                <LoadButton
-                  color="primary"
-                  :status="statusButtonColor.example1"
-                  @click="toggleButtonColor({ name: 'example1' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+              <LoadButton
+                color="primary"
+                :status="statusButtonColor.example1"
+                @click="toggleButtonColor({ name: 'example1' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                <LoadButton
-                  color="success"
-                  :status="statusButtonColor.example2"
-                  @click="toggleButtonColor({ name: 'example2' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+              <LoadButton
+                color="success"
+                :status="statusButtonColor.example2"
+                @click="toggleButtonColor({ name: 'example2' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                <LoadButton
-                  color="danger"
-                  :status="statusButtonColor.example3"
-                  @click="toggleButtonColor({ name: 'example3' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+              <LoadButton
+                color="danger"
+                :status="statusButtonColor.example3"
+                @click="toggleButtonColor({ name: 'example3' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetColor"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetColor"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- mode -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{
-                    getTranslation({ key: "buttonExpand.examples.mode.title" })
-                  }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{
+                  getTranslation({ key: "buttonExpand.examples.mode.title" })
+                }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{
+                      getTranslation({
+                        key: "buttonExpand.examples.mode.description",
+                      })
+                    }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{
-                        getTranslation({
-                          key: "buttonExpand.examples.mode.description",
-                        })
-                      }}
-                    </ion-text>
-                  </p>
-                </section>
+              <LoadButton
+                :mode="'md'"
+                :status="statusButtonMode.example1"
+                @click="toggleButtonMode({ name: 'example1' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                <LoadButton
-                  :mode="'md'"
-                  :status="statusButtonMode.example1"
-                  @click="toggleButtonMode({ name: 'example1' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
+              <LoadButton
+                :mode="'ios'"
+                :status="statusButtonMode.example2"
+                @click="toggleButtonMode({ name: 'example2' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                <LoadButton
-                  :mode="'ios'"
-                  :status="statusButtonMode.example2"
-                  @click="toggleButtonMode({ name: 'example2' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetMode"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetMode"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- disabled -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{
-                    getTranslation({
-                      key: "buttonExpand.examples.disabled.title",
-                    })
-                  }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{
+                  getTranslation({
+                    key: "buttonExpand.examples.disabled.title",
+                  })
+                }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{
+                      getTranslation({
+                        key: "buttonExpand.examples.disabled.description",
+                      })
+                    }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{
-                        getTranslation({
-                          key: "buttonExpand.examples.disabled.description",
-                        })
-                      }}
-                    </ion-text>
-                  </p>
-                </section>
+              <LoadButton :disabled="true">
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                <LoadButton :disabled="true">
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetDisabled"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetDisabled"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- fill -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>
-                  {{
-                    getTranslation({ key: "buttonExpand.examples.fill.title" })
-                  }}
-                </ion-card-title>
-              </ion-card-header>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>
+                {{
+                  getTranslation({ key: "buttonExpand.examples.fill.title" })
+                }}
+              </h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <section class="sect-component-description">
+                <p>
+                  <ion-text>
+                    {{
+                      getTranslation({
+                        key: "buttonExpand.examples.fill.description",
+                      })
+                    }}
+                  </ion-text>
+                </p>
+              </section>
 
-              <ion-card-content>
-                <section class="sect-component-description">
-                  <p>
-                    <ion-text>
-                      {{
-                        getTranslation({
-                          key: "buttonExpand.examples.fill.description",
-                        })
-                      }}
-                    </ion-text>
-                  </p>
-                </section>
+              <LoadButton
+                :fill="'solid'"
+                :status="statusButtonFill.example1"
+                @click="toggleButtonFill({ name: 'example1' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                <LoadButton
-                  :fill="'solid'"
-                  :status="statusButtonFill.example1"
-                  @click="toggleButtonFill({ name: 'example1' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
+              <LoadButton
+                :fill="'clear'"
+                :status="statusButtonFill.example2"
+                @click="toggleButtonFill({ name: 'example2' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                <LoadButton
-                  :fill="'clear'"
-                  :status="statusButtonFill.example2"
-                  @click="toggleButtonFill({ name: 'example2' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
+              <LoadButton
+                :fill="'outline'"
+                :status="statusButtonFill.example3"
+                @click="toggleButtonFill({ name: 'example3' })"
+              >
+                <template #icon-start>
+                  <ion-icon :icon="refreshOutline"></ion-icon>
+                </template>
 
-                <LoadButton
-                  :fill="'outline'"
-                  :status="statusButtonFill.example3"
-                  @click="toggleButtonFill({ name: 'example3' })"
-                >
-                  <template #icon-start>
-                    <ion-icon :icon="refreshOutline"></ion-icon>
-                  </template>
+                <template #message>Hola mundo</template>
+              </LoadButton>
 
-                  <template #message>Hola mundo</template>
-                </LoadButton>
-
-                <!-- code -->
-                <CardCode
-                  language="vue"
-                  :prettier-format="true"
-                  :code="snippetFill"
-                >
-                  <template #icon>
-                    <ion-icon :icon="logoVue"> </ion-icon>
-                  </template>
-                </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+              <!-- code -->
+              <CardCode
+                language="vue"
+                :prettier-format="true"
+                :code="snippetFill"
+              >
+                <template #icon>
+                  <ion-icon :icon="logoVue"> </ion-icon>
+                </template>
+              </CardCode>
+            </ion-col>
+          </ion-row>
+        </section>
       </section>
     </template>
     <template #playground>
       <ComponentPlayground
         component-name="LoadButton"
-        :props-doc="playgroundProps"
         :example-code="playgroundCode"
-        hide-props-doc
       >
         <template #controls>
           <ion-grid>
@@ -451,19 +445,17 @@
       </ComponentPlayground>
     </template>
   </ComponentDocs>
+</DocsPageLayout>
 </template>
 
 <script setup lang="ts">
+import DocsPageLayout from "./DocsPageLayout.vue"
 import { logoVue, refreshOutline } from "ionicons/icons";
 import { computed, reactive, ref } from "vue";
 import {
   IonRow,
   IonCol,
   IonText,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
   IonIcon,
   IonItem,
   IonLabel,
@@ -513,7 +505,7 @@ const playgroundState = reactive({
   disabled: false,
   shadow: true,
   status: false,
-  iconStart: 'refresh-outline',
+  iconStart: refreshOutline,
   messageSlot: 'Hola mundo',
   iconEnd: '',
 });
@@ -579,45 +571,6 @@ const props = computed(() => [
     attribute: "fill",
     type: '"clear" ｜ "default" ｜ "outline" ｜ "solid" ｜ undefined',
     default: "solid",
-  },
-]);
-
-const playgroundProps = computed(() => [
-  {
-    name: getTranslation({ key: "buttonExpand.props.color.name" }),
-    description: getTranslation({ key: "buttonExpand.props.color.description" }),
-    type: '"danger" | "dark" | "light" | "medium" | "primary" | "secondary" | "success" | "tertiary" | "warning" | string | undefined',
-    default: "primary",
-  },
-  {
-    name: getTranslation({ key: "buttonExpand.props.fill.name" }),
-    description: getTranslation({ key: "buttonExpand.props.fill.description" }),
-    type: '"clear" | "default" | "outline" | "solid" | undefined',
-    default: "solid",
-  },
-  {
-    name: getTranslation({ key: "buttonExpand.props.mode.name" }),
-    description: getTranslation({ key: "buttonExpand.props.mode.description" }),
-    type: '"ios" | "md"',
-    default: "md",
-  },
-  {
-    name: getTranslation({ key: "buttonExpand.props.disabled.name" }),
-    description: getTranslation({ key: "buttonExpand.props.disabled.description" }),
-    type: "boolean",
-    default: "false",
-  },
-  {
-    name: "status",
-    description: "Estado del botón: false = contraído, true = expandido con mensaje",
-    type: "boolean",
-    default: "false",
-  },
-  {
-    name: "shadow",
-    description: "Muestra sombra en estado normal",
-    type: "boolean",
-    default: "true",
   },
 ]);
 
@@ -690,5 +643,9 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .sect-component-description {
   margin-bottom: 16px;
+}
+
+.example-section {
+  margin-bottom: 32px;
 }
 </style>
