@@ -7,7 +7,7 @@
     </ion-row>
 
     <ion-row>
-      <ion-col size="12" size-md="6">
+      <ion-col>
         <ion-card class="ion-margin-bottom">
           <ion-card-header>
             <ion-card-title>
@@ -22,8 +22,10 @@
           </ion-card-content>
         </ion-card>
       </ion-col>
+    </ion-row>
 
-      <ion-col size="12" size-md="6">
+    <ion-row>
+      <ion-col>
         <ion-card class="ion-margin-bottom">
           <ion-card-header style="flex-direction: column; align-items: stretch;">
             <ion-segment v-model="previewTab">
@@ -69,7 +71,6 @@ import {
   IonCardTitle,
   IonCardSubtitle,
   IonCardContent,
-  IonGrid,
   IonIcon,
   IonSegment,
   IonSegmentButton,
