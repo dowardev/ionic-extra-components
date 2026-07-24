@@ -26,7 +26,7 @@
       </ion-toolbar>
     </ion-header>
 
-    <ion-content class="ion-padding">
+    <ion-content class="ion-padding-horizontal">
       <slot />
     </ion-content>
 

@@ -129,8 +129,8 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .docs-sidebar {
   position: sticky;
-  top: 100px;
-  max-height: calc(100dvh - 120px);
+  top: 64px;
+  max-height: calc(100dvh - 80px);
   overflow-y: auto;
   padding-right: 8px;
   overscroll-behavior: contain;
@@ -140,7 +140,7 @@ function getTranslation(params: { key: string }) {
 }
 
 .docs-main {
-  max-width: 720px;
+  max-width: 860px;
   margin: 0 auto;
 }
 </style>
