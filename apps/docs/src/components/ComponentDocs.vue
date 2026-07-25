@@ -1,7 +1,7 @@
 <template>
-  <ion-grid>
-    <ion-row>
-      <ion-col size="12" :size-lg="hasSidebar ? '8' : '12'" :size-xl="hasSidebar ? '9' : '12'">
+  <ion-grid class="docs-grid">
+    <ion-row class="docs-row">
+      <ion-col class="docs-col-main" size="12" :size-lg="hasSidebar ? '8' : '12'" :size-xl="hasSidebar ? '9' : '12'">
         <div class="docs-main">
           <slot name="introduction">{{
             getTranslation({ key: "componentDocs.introduction" })
@@ -13,7 +13,7 @@
         </div>
       </ion-col>
 
-      <ion-col v-if="hasSidebar" size="12" size-lg="4" size-xl="3">
+      <ion-col v-if="hasSidebar" class="docs-col-sidebar" size="12" size-lg="4" size-xl="3">
         <div class="docs-sidebar">
           <ion-segment v-model="sidebarTab">
             <ion-segment-button value="props">
@@ -127,13 +127,34 @@ function getTranslation(params: { key: string }) {
 </script>
 
 <style scoped>
+@media (min-width: 992px) {
+  .docs-grid {
+    height: 100%;
+  }
+  .docs-row {
+    height: 100%;
+  }
+  .docs-col-main {
+    height: 100%;
+    overflow-y: auto;
+  }
+  .docs-col-sidebar {
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+.docs-col-main,
+.docs-col-sidebar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.docs-col-main::-webkit-scrollbar,
+.docs-col-sidebar::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
 .docs-sidebar {
-  position: sticky;
-  top: 64px;
-  max-height: calc(100dvh - 80px);
-  overflow-y: auto;
   padding-right: 8px;
-  overscroll-behavior: contain;
 }
 .docs-sidebar ion-segment {
   margin-bottom: 16px;
