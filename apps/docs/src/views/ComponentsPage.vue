@@ -1,9 +1,9 @@
 <template>
   <ion-page>
-    <ion-split-pane content-id="componentes-content" when="lg">
+    <ion-split-pane when="lg" content-id="main">
       <ion-menu
         menu-id="components-menu"
-        content-id="componentes-content"
+        content-id="main"
         style="--side-max-width: 340px"
       >
         <ion-header mode="ios" class="ion-no-border">
@@ -13,136 +13,75 @@
         </ion-header>
 
         <ion-content>
-          <!-- components list -->
           <ComponentsListComponent />
         </ion-content>
       </ion-menu>
 
-      <div id="componentes-content" style="width: 100%">
-        <ion-header class="ion-no-border" mode="ios">
+      <ion-menu
+        v-if="isPlayground"
+        side="end"
+        menu-id="doc-props-menu"
+        content-id="main"
+      >
+        <ion-header mode="ios" class="ion-no-border">
           <ion-toolbar>
-            <ion-buttons slot="start">
-              <ion-menu-button
-                menu="components-menu"
-                :mode="platform"
-              ></ion-menu-button>
-            </ion-buttons>
-
-            <ion-title>{{ pageTitle }}</ion-title>
-
-            <ion-buttons slot="end">
-              <ion-button
-                href="https://gitlab.com/dowardev/ionic-components-page"
-                target="blank"
-              >
-                <ion-icon :icon="logoGitlab"></ion-icon>
-              </ion-button>
-
-              <ion-button
-                @click="
-                  popoverTranslate.event = $event;
-                  popoverTranslate.open = true;
-                "
-              >
-                <ion-icon :icon="languageOutline"></ion-icon>
-              </ion-button>
-            </ion-buttons>
+            <ion-title>{{ getTranslation({ key: 'componentDocs.properties' }) }}</ion-title>
           </ion-toolbar>
         </ion-header>
+        <ion-content :force-overscroll="false">
+          <ion-segment v-if="hasMenuContent" v-model="menuTab">
+            <ion-segment-button value="props">
+              {{ getTranslation({ key: 'componentDocs.properties' }) }}
+            </ion-segment-button>
+            <ion-segment-button value="anatomy">
+              {{ getTranslation({ key: 'componentDocs.anatomy' }) }}
+            </ion-segment-button>
+          </ion-segment>
 
-        <ion-content>
-          <ion-row>
-            <!-- contenido principal -->
-            <ion-col style="height: 95dvh; overflow: auto">
-              <ion-row style="display: flex; justify-content: center">
-                <ion-col size="12" size-md="10" size-lg="7">
-                  <!-- intro -->
-                  <div v-if="$route.name === 'IntroComponent'">
-                    <IntroComponent />
-                  </div>
+          <section v-if="menuTab === 'props'">
+            <ion-card v-for="(table, index) in menuState.props" :key="index" class="border-1">
+              <ion-card-header>
+                <ion-card-title>{{ table.name }}</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <ion-list>
+                  <p><b>{{ getTranslation({ key: 'componentDocs.description' }) }}</b></p>
+                  <p>{{ table.description }}</p>
+                  <hr class="style1" />
+                  <p><b>{{ getTranslation({ key: 'componentDocs.attribute' }) }}</b></p>
+                  <p>{{ table.attribute }}</p>
+                  <hr class="style1" />
+                  <p><b>{{ getTranslation({ key: 'componentDocs.type' }) }}</b></p>
+                  <p>{{ table.type }}</p>
+                  <hr class="style1" />
+                  <p><b>{{ getTranslation({ key: 'componentDocs.default' }) }}</b></p>
+                  <p>{{ table.default }}</p>
+                </ion-list>
+              </ion-card-content>
+            </ion-card>
+          </section>
 
-                  <!-- button expand -->
-                  <div v-if="$route.name === 'ButtonExpandComponent'">
-                    <ButtoneExpandComponent />
-                  </div>
-
-                  <!-- card alert -->
-                  <div v-if="$route.name === 'CardAlertComponent'">
-                    <CardAlertComponent />
-                  </div>
-
-                  <!-- card options expand -->
-                  <div v-if="$route.name === 'CardExpandOptions'">
-                    <CardExpandOptions />
-                  </div>
-
-                  <!-- card code -->
-                  <div v-if="$route.name === 'CardCode'">
-                    <CardCodeDocPage />
-                  </div>
-
-                  <!-- list component -->
-                  <div v-if="$route.name === 'ListComponent'">
-                    <ListComponent />
-                  </div>
-
-                  <!-- action split button -->
-                  <div v-if="$route.name === 'ActionSplitButtonComponent'">
-                    <ActionSplitButtonComponent />
-                  </div>
-                </ion-col>
-              </ion-row>
-            </ion-col>
-          </ion-row>
+          <section v-if="menuTab === 'anatomy'">
+            <ion-card v-for="(item, indexAnatomy) in menuState.anatomy" :key="indexAnatomy" class="border-1">
+              <ion-card-header>
+                <ion-card-title>{{ item.name }}</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <ion-list>
+                  <p><b>{{ getTranslation({ key: 'componentDocs.attribute' }) }}</b></p>
+                  <p>{{ item.attribute }}</p>
+                  <hr class="style1" />
+                  <p><b>{{ getTranslation({ key: 'componentDocs.description' }) }}</b></p>
+                  <p>{{ item.description }}</p>
+                </ion-list>
+              </ion-card-content>
+            </ion-card>
+          </section>
         </ion-content>
-      </div>
+      </ion-menu>
+
+      <ion-router-outlet id="main" />
     </ion-split-pane>
-
-    <!-- popovers -->
-    <ion-popover
-      :is-open="popoverTranslate.open"
-      :event="popoverTranslate.event"
-      @did-dismiss="popoverTranslate.open = false"
-    >
-      <ion-content>
-        <CardOptionsExpand :expanded="cardLanguajeExpanded">
-          <template #header>
-            <ion-row
-              style="cursor: pointer"
-              class="ion-padding"
-              @click="cardLanguajeExpanded = !cardLanguajeExpanded"
-            >
-              <ion-col size="10"> Lenguaje: </ion-col>
-              <ion-col size="2"> {{ getLanguage() }}</ion-col>
-            </ion-row>
-          </template>
-
-          <template #content>
-            <ion-item
-              :disabled="getLanguage() === 'es'"
-              button
-              @click="
-                setLanguage({ lang: 'es' });
-                cardLanguajeExpanded = false;
-              "
-            >
-              <ion-label>Español</ion-label>
-            </ion-item>
-
-            <ion-item
-              :disabled="getLanguage() === 'en'"
-              button
-              @click="
-                setLanguage({ lang: 'en' });
-                cardLanguajeExpanded = false;
-              "
-            >
-              <ion-label>English</ion-label>
-            </ion-item>
-          </template>
-        </CardOptionsExpand>
-      </ion-content>
-    </ion-popover>
   </ion-page>
 </template>
 
@@ -155,87 +94,54 @@ import {
   IonHeader,
   IonToolbar,
   IonTitle,
-  IonButtons,
-  IonMenuButton,
-  IonCol,
-  IonRow,
-  isPlatform,
-  IonButton,
-} from "@ionic/vue";
-import { useRoute, useRouter } from "vue-router";
-import { computed, onMounted, reactive, ref } from "vue";
-import { languageOutline, logoGitlab } from "ionicons/icons";
-import { CardOptionsExpand } from "@dowar/ionic-extra-vue";
+  IonRouterOutlet,
+  IonSegment,
+  IonSegmentButton,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardContent,
+  IonList,
+} from "@ionic/vue"
+import ComponentsListComponent from "@/components/ComponentsListComponent.vue"
+import { reactive, ref, computed, provide } from "vue"
+import { useDocViewer } from "@/composables/useDocViewer"
+import { useDocsPage } from "@/composables/useDocsPage"
 
-// interface
-import { LanguajesType } from "@/utils/types";
+const { isPlayground } = useDocViewer()
+const { getTranslation } = useDocsPage()
 
-// components
-import ComponentsListComponent from "@/components/ComponentsListComponent.vue";
-import ButtoneExpandComponent from "@/components/ButtonExpandComponent.vue";
-import IntroComponent from "@/components/IntroComponent.vue";
-import CardAlertComponent from "@/components/CardAlertComponent.vue";
-import CardExpandOptions from "@/components/CardExpandOptions.vue";
-import CardCodeDocPage from "@/components/CardCodeDocPage.vue";
-import ListComponent from "@/components/ListComponent.vue";
-import ActionSplitButtonComponent from "@/components/ActionSplitButtonComponent.vue";
-
-// controllers
-import TranslationComponent from "@/controllers/translationController";
-const translationComponent = new TranslationComponent();
-
-// vars
-const route = useRoute();
-const router = useRouter();
-const platform = isPlatform("ios") ? "ios" : "md";
-const popoverTranslate = reactive({ open: false, event: Event });
-const cardLanguajeExpanded = ref(false);
-// end vars
-
-// life
-onMounted(async () => {
-  if (route?.name == "ComponentsPage")
-    await router.replace({ name: "IntroComponent" });
-});
-
-const routeTitles = computed(() => ({
-  IntroComponent: getTranslation({ key: "pageTitles.introduction" }),
-  ButtonExpandComponent: "Button Expand",
-  CardAlertComponent: "Card Alert",
-  CardExpandOptions: "Card Expand Options",
-  CardCode: "Card Code",
-  ListComponent: "List / Todo",
-  ActionSplitButtonComponent: getTranslation({ key: "pageTitles.actionSplitButton" }),
-}));
-
-const pageTitle = computed(() => {
-  const currentRoute = route?.name;
-  if (!currentRoute || typeof currentRoute !== "string") return "";
-  if (currentRoute in routeTitles.value) {
-    return routeTitles.value[currentRoute as keyof typeof routeTitles.value];
-  }
-  return "";
-});
-// end life
-
-// functions
-function setLanguage(params: { lang: LanguajesType }) {
-  const { lang } = params;
-  translationComponent.setLanguage({ lang });
+interface PropsTableItem {
+  name: string
+  description: string
+  attribute: string
+  type: string
+  default: string
 }
 
-function getLanguage() {
-  return translationComponent.getLanguage();
+interface AnatomyItem {
+  attribute: string
+  description: string
+  name: string
 }
 
-function getTranslation(params: { key: string }) {
-  const { key } = params;
-  return translationComponent.getTranslation({ key });
+interface DocPropsMenuState {
+  props: PropsTableItem[]
+  anatomy: AnatomyItem[]
 }
+
+const menuState = reactive<DocPropsMenuState>({ props: [], anatomy: [] })
+provide("docPropsMenuState", menuState)
+
+const menuTab = ref("props")
+const hasMenuContent = computed(() => menuState.props.length > 0 || menuState.anatomy.length > 0)
 </script>
 
 <style scoped>
-#componentes-content {
-  width: 100%;
+ion-segment {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ion-background-color, #ffffff);
 }
 </style>

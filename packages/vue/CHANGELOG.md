@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.0 (2026-07-25)
+
+### Added
+
+- **ButtonAction**: new component for action-style buttons.
+
+### Fixed
+
+- **CardCode**: correctness fixes.
+
 ## 0.14.1 (2026-07-08)
 
 ### Chores

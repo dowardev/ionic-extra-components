@@ -1,5 +1,6 @@
 <template>
-  <ion-row>
+  <DocsPageLayout>
+    <ion-row>
     <ion-col>
       <p>
         <ion-text>{{ getTranslation({ key: "intro.description" }) }}</ion-text>
@@ -189,9 +190,11 @@
       </ion-row>
     </ion-col>
   </ion-row>
+</DocsPageLayout>
 </template>
 
 <script setup lang="ts">
+import DocsPageLayout from "./DocsPageLayout.vue"
 import { copyOutline } from "ionicons/icons";
 import { ref } from "vue";
 import {

@@ -607,5 +607,23 @@
     "listComponent": "List / Todo",
     "introduction": "Introduction",
     "actionSplitButton": "Action Split Button"
+  },
+  "docViewer": {
+    "play": "Play",
+    "docs": "Docs",
+    "props": "Props"
+  },
+  "componentPlayground": {
+    "title": "Interactive Playground",
+    "controlsTitle": "Controls",
+    "controlsSubtitle": "Modify props in real-time to test the component",
+    "previewTitle": "Live Preview",
+    "liveBadge": "LIVE",
+    "exampleCodeTitle": "Example Code",
+    "propsDocTitle": "Props Documentation",
+    "propLabel": "Prop",
+    "typeLabel": "Type",
+    "defaultLabel": "Default",
+    "descriptionLabel": "Description"
   }
 }
