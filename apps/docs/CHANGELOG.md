@@ -2,25 +2,41 @@
 
 <!-- markdownlint-disable MD024 -->
 
-## [Unreleased]
+## 0.7.0 (2026-07-25)
 
 ### Added
 
-- Migrado a pnpm monorepo: `packages/{vue,react,angular}` y `apps/vue-demo`
-- Placeholders `@ionic-extra/react` y `@ionic-extra/angular` reservados en scope npm
-- `vite-plugin-dts` para generar archivos `.d.ts` en el build de la librería
-- Scripts raíz orquestan via `pnpm --filter` / `pnpm -r`
+- Migrated to pnpm monorepo: `packages/{vue,react,angular}` and `apps/docs`
+- Reserved `@ionic-extra/react` and `@ionic-extra/angular` placeholders on npm scope
+- `vite-plugin-dts` to generate `.d.ts` files during library build
+- Root scripts orchestrate via `pnpm --filter` / `pnpm -r`
+- Interactive component playground embedded into the docs site
+- Header toggle to switch between Playground and Docs views
+- Playground controls and preview area stacked vertically
+- Sticky Play/Props buttons and sticky segment control
+- Docs and demo run in parallel via `concurrently`
+- Props menu registered on `ComponentsPage`
 
 ### Changed
 
-- Paquete Vue renombrado: `ionic-extra-components` → `@ionic-extra/vue`
-- `README.md`, `AGENTS.md` y `cypress.config.ts` actualizados a la nueva estructura
-- `packages/react` y `packages/angular` marcados como `private: true`
+- Vue package renamed: `ionic-extra-components` → `@dowar/ionic-extra-vue`
+- `README.md`, `AGENTS.md`, and `cypress.config.ts` updated to the monorepo structure
+- `packages/react` and `packages/angular` marked as `private: true`
+- `ComponentsPage` refactored: replaced `v-if` routing with nested `ion-router-outlet`
+- `DocsPageLayout` content centered with `max-width: 920px` for better readability
+- `docs-main` widened to 860px, sidebar sticky top aligned with toolbar
+- Dual-scroll column layout with hidden scrollbar
 
 ### Removed
 
-- `.superpowers/brainstorm/` eliminado del tracking (artefactos de runtime de otro proyecto)
-- `packages/vue/tests/unit/example.spec.ts` eliminado (testeaba la demo app, no la librería)
+- Standalone `vue-demo` app replaced by embedded playground
+- `.superpowers/brainstorm/` removed from version tracking
+- `packages/vue/tests/unit/example.spec.ts` removed (tested the demo app, not the library)
+
+### Fixed
+
+- `ComponentDocs` centers only the main content, keeps sidebar at viewport right edge
+- Scroll clipping in `ComponentsPage` by removing the `div` wrapper from `ion-split-pane`
 
 ## 0.10.2 - 2026-06-29
 
