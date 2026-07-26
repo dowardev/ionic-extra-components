@@ -52,7 +52,8 @@ const i18n = createI18n({
 });
 export default i18n;
 
-import TranslationComponent from "@/controllers/translationController";
+import TranslationComponent, { provideI18n } from "@/controllers/translationController";
+provideI18n(i18n);
 const translationComponent = new TranslationComponent();
 const languageSelected = translationComponent.getLanguage();
 translationComponent.setLanguage({ lang: languageSelected });

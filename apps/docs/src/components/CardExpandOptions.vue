@@ -1,4 +1,5 @@
 <template>
+  <DocsPageLayout>
   <ComponentDocs :props="props" :anatomy="anatomy">
     <template #introduction>
       <ion-row>
@@ -32,16 +33,16 @@
         </ion-row>
 
         <!-- basic -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>{{
-                  getTranslation({ key: "cardExpandOptions.examples.default" })
-                }}</ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{
+                getTranslation({ key: "cardExpandOptions.examples.default" })
+              }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
@@ -135,24 +136,23 @@
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
                 </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+            </ion-col>
+          </ion-row>
+        </section>
 
         <!-- border -->
-        <ion-row>
-          <ion-col>
-            <ion-card class="no-shadow">
-              <ion-card-header>
-                <ion-card-title>{{
-                  getTranslation({
-                    key: "cardExpandOptions.examples.border.title",
-                  })
-                }}</ion-card-title>
-              </ion-card-header>
-
-              <ion-card-content>
+        <section class="example-section">
+          <ion-row>
+            <ion-col>
+              <h3>{{
+                getTranslation({
+                  key: "cardExpandOptions.examples.border.title",
+                })
+              }}</h3>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
@@ -270,23 +270,92 @@
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
                 </CardCode>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
+            </ion-col>
+          </ion-row>
+        </section>
       </section>
     </template>
+    <template #playground>
+      <ComponentPlayground
+        component-name="CardOptionsExpand"
+        :example-code="playgroundCode"
+      >
+        <template #controls>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardExpandOptions.props.expanded.name' }) }}</ion-label>
+                  <ion-toggle v-model="playgroundState.expanded" checked-color="success" />
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">{{ getTranslation({ key: 'cardExpandOptions.props.border.name' })}}
+                    (active)</ion-label>
+                  <ion-toggle v-model="playgroundState.borderActive" checked-color="success" />
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">Border type</ion-label>
+                  <ion-select v-model="playgroundState.borderType" interface="popover">
+                    <ion-select-option value="solid">Solid</ion-select-option>
+                    <ion-select-option value="animated">Animated</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item>
+                  <ion-label position="stacked">Border color</ion-label>
+                  <ion-select v-model="playgroundState.borderColor" interface="popover">
+                    <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </template>
+
+        <template #preview>
+          <CardOptionsExpand
+            :expanded="playgroundState.expanded"
+            :border="{ active: playgroundState.borderActive, type: playgroundState.borderType, color: playgroundState.borderColor }"
+          >
+            <template #header>
+              <ion-item button @click="playgroundState.expanded = !playgroundState.expanded">
+                <ion-label>Opciones</ion-label>
+                <ion-icon :icon="playgroundState.expanded ? chevronUpOutline : chevronDownOutline" slot="end" />
+              </ion-item>
+            </template>
+            <template #content>
+              <ion-item button>
+                <ion-label>Opción 1</ion-label>
+              </ion-item>
+              <ion-item button>
+                <ion-label>Opción 2</ion-label>
+              </ion-item>
+            </template>
+          </CardOptionsExpand>
+        </template>
+      </ComponentPlayground>
+    </template>
   </ComponentDocs>
+</DocsPageLayout>
 </template>
 
 <script setup lang="ts">
-import { IonRow, IonCol, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem, IonCheckbox, IonLabel } from "@ionic/vue";
-import { computed, ref } from "vue";
+import DocsPageLayout from "./DocsPageLayout.vue"
+import { IonRow, IonCol, IonText, IonItem, IonCheckbox, IonLabel, IonToggle, IonSelect, IonSelectOption, IonGrid, IonIcon } from "@ionic/vue";
+import { computed, reactive, ref } from "vue";
 
 // components
 import { CardOptionsExpand, CardCode } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
-import { logoVue } from "ionicons/icons";
+import ComponentPlayground from "./ComponentPlayground.vue";
+import { logoVue, chevronUpOutline, chevronDownOutline } from "ionicons/icons";
 import snippetBasic from "./snippets/card-expand-border-basic.vue?raw"
 import snippetAnimated from "./snippets/card-expand-border-animated.vue?raw"
 // end components
@@ -308,6 +377,34 @@ const basicTasks = ref([
 const cardBorderSolidExpanded = ref(false);
 const cardBorderAnimatedExpanded = ref(false);
 
+// playground state
+const playgroundState = reactive({
+  expanded: false,
+  borderActive: false,
+  borderType: 'solid' as const,
+  borderColor: 'primary' as const,
+});
+const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
+const playgroundCode = `<template>
+  <CardOptionsExpand>
+    <template #header>
+      <ion-item button>
+        <ion-label>Opciones</ion-label>
+        <ion-icon :icon="chevronDownOutline" slot="end" />
+      </ion-item>
+    </template>
+    <template #content>
+      <ion-item button>
+        <ion-label>Opci\u00f3n 1</ion-label>
+      </ion-item>
+    </template>
+  </CardOptionsExpand>
+</template>
+
+<script setup lang="ts">
+import { CardOptionsExpand } from '@dowar/ionic-extra-vue'
+import { chevronDownOutline } from 'ionicons/icons'
+<\/script>`;
 // life
 const props = computed(() => [
   {
@@ -362,5 +459,9 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .sect-component-description {
   margin-bottom: 16px;
+}
+
+.example-section {
+  margin-bottom: 32px;
 }
 </style>

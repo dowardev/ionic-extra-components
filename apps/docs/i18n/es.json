@@ -607,5 +607,23 @@
     "listComponent": "Lista / Tareas",
     "introduction": "Introducción",
     "actionSplitButton": "Action Split Button"
+  },
+  "docViewer": {
+    "play": "Play",
+    "docs": "Docs",
+    "props": "Props"
+  },
+  "componentPlayground": {
+    "title": "Playground Interactivo",
+    "controlsTitle": "Controles",
+    "controlsSubtitle": "Modifica las props en tiempo real para probar el componente",
+    "previewTitle": "Vista Previa en Vivo",
+    "liveBadge": "EN VIVO",
+    "exampleCodeTitle": "Código de Ejemplo",
+    "propsDocTitle": "Documentación de Props",
+    "propLabel": "Prop",
+    "typeLabel": "Tipo",
+    "defaultLabel": "Default",
+    "descriptionLabel": "Descripción"
   }
 }

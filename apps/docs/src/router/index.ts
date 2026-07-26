@@ -22,6 +22,7 @@ const routes: Array<RouteRecordRaw> = [
   },
   {
     path: "/components",
+    redirect: { name: "IntroComponent" },
     name: "ComponentsPage",
     component: ComponentsPage,
     children: [
