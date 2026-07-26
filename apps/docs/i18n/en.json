@@ -608,6 +608,11 @@
     "introduction": "Introduction",
     "actionSplitButton": "Action Split Button"
   },
+  "docViewer": {
+    "play": "Play",
+    "docs": "Docs",
+    "props": "Props"
+  },
   "componentPlayground": {
     "title": "Interactive Playground",
     "controlsTitle": "Controls",

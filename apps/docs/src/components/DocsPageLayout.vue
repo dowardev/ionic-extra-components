@@ -95,7 +95,7 @@ import { CardOptionsExpand } from "@dowar/ionic-extra-vue"
 import { ref } from "vue"
 import { useDocsPage } from "@/composables/useDocsPage"
 
-const { pageTitle, platform, getLanguage, setLanguage } = useDocsPage()
+const { pageTitle, platform, getLanguage, setLanguage, getTranslation } = useDocsPage()
 
 const cardLanguajeExpanded = ref(false)
 </script>
