@@ -1,11 +1,12 @@
 {
   "name": "@ionic-extra/docs",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build",
+    "build": "node scripts/fetch-package-versions.mjs && vue-tsc && vite build",
+    "prepare": "node scripts/fetch-package-versions.mjs",
     "preview": "vite preview",
     "test:e2e": "cypress run",
     "test:unit": "vitest",

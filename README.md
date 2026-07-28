@@ -11,6 +11,10 @@
 > to `@dowar/ionic-extra-vue`. See [MIGRATING.md](packages/vue/MIGRATING.md) for
 > migration instructions.
 
+> **Beta notice** — This library is in pre-1.0 development. Components and
+> APIs may change between minor versions. Use in production at your own
+> discretion.
+
 ---
 
 ## 📦 Installation as a library

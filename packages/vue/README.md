@@ -2,6 +2,10 @@
 
 > Set of reusable Vue 3 components for Ionic Framework 8.
 
+> **Beta notice** — This package is in pre-1.0 development. Components and
+> APIs may change between minor versions. Use in production at your own
+> discretion.
+
 ## Installation
 
 ```bash
