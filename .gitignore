@@ -50,6 +50,9 @@ findings.md
 progress.md
 task_plan.md
 
+# Generated package versions data
+apps/docs/src/data/package-versions.generated.json
+
 # Vite timestamp artifacts
 *.timestamp-*.mjs
 

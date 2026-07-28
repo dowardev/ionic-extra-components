@@ -17,6 +17,8 @@
     </ion-col>
   </ion-row>
 
+  <PackageVersionSelector />
+
   <ion-row>
     <ion-col>
       <!-- introduction -->
@@ -139,6 +141,9 @@ import {
   IonSelectOption,
 } from "@ionic/vue";
 // Removed unused "useI18n" import
+
+// 3. Child components
+import PackageVersionSelector from "@/components/PackageVersionSelector.vue"
 
 // controllers
 import TranslationComponent from "@/controllers/translationController";

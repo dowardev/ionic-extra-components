@@ -2,6 +2,23 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## 0.8.0 (2026-07-27)
+
+### Added
+
+- **VersionIndicator**: new version indicator component with 4-phase detection (alfa/beta/rc/stable) based on SemVer prerelease tags
+- **PackageVersionModal**: version selector modal with segment filter (alfa/beta/rc/stable) and colored phase chips
+- **PackageVersionSelector**: trigger chip showing current major version with phase color
+- **usePackageStatus**: composable to read version state from generated JSON at build time
+- **fetch-package-versions.mjs**: script generating `package-versions.generated.json` with phases and Ionic colors
+- ES/EN i18n for version selector texts
+- Unit tests for `getPhase` and `compareVersions`
+
+### Fixed
+
+- Correct prerelease ordering (stable > rc > beta > alfa) and short tag equivalence (a=alpha, b=beta)
+- Dev-server JSON handling for `package-versions.generated.json`
+
 ## 0.7.0 (2026-07-25)
 
 ### Added

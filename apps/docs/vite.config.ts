@@ -4,10 +4,24 @@ import legacy from "@vitejs/plugin-legacy";
 import vue from "@vitejs/plugin-vue";
 import path from "path";
 import { defineConfig } from "vite";
+import { fetchPackageVersions, writePackageVersions } from "./scripts/fetch-package-versions.mjs";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ command }) => ({
-  plugins: [vue()],
+export default defineConfig(async ({ command }) => ({
+  plugins: [
+    vue(),
+    {
+      name: "package-versions",
+      async buildStart() {
+        const result = await fetchPackageVersions();
+        writePackageVersions(result);
+      },
+      async configureServer() {
+        const result = await fetchPackageVersions();
+        writePackageVersions(result);
+      },
+    },
+  ],
   optimizeDeps: {
     exclude: ["prettier/standalone"],
   },

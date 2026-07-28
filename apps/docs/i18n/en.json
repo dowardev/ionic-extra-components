@@ -625,5 +625,23 @@
     "typeLabel": "Type",
     "defaultLabel": "Default",
     "descriptionLabel": "Description"
+  },
+  "packageVersion": {
+    "selector": {
+      "label": "Version"
+    },
+    "modal": {
+      "title": "Select version"
+    },
+    "phases": {
+      "all": "All",
+      "alfa": "Alpha",
+      "beta": "Beta",
+      "rc": "RC",
+      "stable": "Stable"
+    }
+  },
+  "common": {
+    "close": "Close"
   }
 }

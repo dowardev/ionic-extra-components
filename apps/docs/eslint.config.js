@@ -1,5 +1,6 @@
 import pluginVue from "eslint-plugin-vue";
 import eslintConfigPrettier from "eslint-config-prettier";
+import globals from "globals";
 import js from "@eslint/js";
 import ts from "typescript-eslint";
 
@@ -13,6 +14,14 @@ export default [
     languageOptions: {
       parserOptions: {
         parser: "@typescript-eslint/parser",
+      },
+    },
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
       },
     },
   },

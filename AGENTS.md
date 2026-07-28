@@ -59,6 +59,29 @@ Components **must** follow this order, with numbered comments:
 
 ---
 
+## Version phase conventions
+
+Package phase (`alfa` | `beta` | `rc` | `stable`) is determined by SemVer prerelease tags:
+
+| Prerelease tag | Phase | Example version |
+|---|---|---|
+| `-alpha` or `-a` | alfa | `1.0.0-alpha.2`, `0.16.0-a.1` |
+| `-beta` or `-b` | beta | `1.0.0-beta.1`, `0.15.0` (major<1) |
+| `-rc`, `-pre`, `-next`, `-dev` | rc | `1.0.0-rc.3`, `3.0.0-dev.1` |
+| No tag, major ≥ 1 | stable | `1.0.0`, `2.5.3` |
+| No tag, major < 1 | beta | `0.15.0` |
+
+Detection lives in `apps/docs/scripts/fetch-package-versions.mjs` (`getPhase`).
+The UI reflects this in `PackageVersionSelector.vue` (trigger chip) and `PackageVersionModal.vue` (list + segment filter).
+
+Phase colors (Ionic colors):
+- `danger` → Alfa
+- `warning` → Beta
+- `success` → RC
+- `primary` → Stable
+
+---
+
 ## File index
 
 > Which file to edit for each common task.
