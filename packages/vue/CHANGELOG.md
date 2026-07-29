@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- License changed from GPL-3.0 to GPL-3.0-or-later
+- Added LICENSE file to package distribution
+
 ## 0.15.0 (2026-07-25)
 
 ### Added
