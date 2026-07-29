@@ -104,6 +104,13 @@ Phase colors (Ionic colors):
 
 ---
 
+## Code style
+
+- **No añadir comentarios innecesarios** (explicativos, "this function does X", etc.)
+- **Excepción**: headers de licencia/copyright (SPDX, GPL, MIT, etc.) en archivos fuente (`.vue`, `.ts`, `.js`, etc.) — se permiten y recomiendan según la licencia del proyecto
+
+---
+
 ## Agent workflow
 
 1. Receive task from user.

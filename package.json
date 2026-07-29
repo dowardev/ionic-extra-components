@@ -7,8 +7,8 @@
     "type": "git",
     "url": "https://gitlab.com/dowardev/ionic-extra-components"
   },
-  "version": "0.15.0",
-  "license": "GPL-3.0",
+  "version": "0.16.0",
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @ionic-extra/docs dev",
