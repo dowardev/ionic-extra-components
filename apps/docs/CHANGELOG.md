@@ -2,6 +2,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## 0.8.1 (2026-07-29)
+
+### Fixed
+
+- Missing `globals` devDependency causing ESLint to fail (ERR_MODULE_NOT_FOUND)
+
 ## 0.8.0 (2026-07-27)
 
 ### Added

@@ -6,30 +6,52 @@
 
 ## 🟢 Executive summary
 
-- **Website** → every `push` to `master` triggers an automated GitLab pipeline
-  that builds, packages and uploads files to the server.
+- **Website** → pushing a **semver tag** (e.g. `v0.8.1`, `v1.0.0-rc.1`)
+  triggers an automated GitLab pipeline that builds, packages and uploads
+  files to the server.
 - **npm packages** → published **manually** from your local terminal
   (independent from the website deploy).
 
 ```
-Push to master
-     │
-     ▼
-  ┌──────┐   ┌─────────┐   ┌────────┐
-  │ build │ → │ package │ → │ deploy │ → Server
-  └──────┘   └─────────┘   └────────┘
-                                    ↘ User visits ionic-components.dowar.xyz
+git tag v0.8.1 && git push origin v0.8.1
+                │
+                ▼
+          ┌──────────┐
+          │ pipeline │
+          └────┬─────┘
+               │
+        ┌──────┴──────┐
+        ▼              ▼
+  ┌─────────┐   ┌──────────┐
+  │  build  │ → │ package  │
+  └─────────┘   └────┬─────┘
+                     ▼
+                ┌────────┐
+                │ deploy │ → Server
+                └────────┘
+                          ↘ User visits ionic-components.dowar.xyz
 ```
 
 ---
 
 ## 🔵 Prerequisites
 
-### Human
+### GitLab CI/CD variables
+
+| Variable | Value | Purpose |
+|---|---|---|
+| `SSH_PRIVATE_KEY` | Private SSH key | Auth to deploy server |
+| `DEPLOY_HOST` | `195.179.236.189` | Server hostname or IP |
+| `DEPLOY_PORT` | `65002` | SSH port |
+| `DEPLOY_USER` | `u902881280` | SSH user |
+| `DEPLOY_PATH` | `/home/u902881280/public_html/subdomains/ionic-components` | Remote path for site files |
+
+All variables must be configured in **GitLab → Settings → CI/CD → Variables**.
+
+### npm
 
 | Requirement | Where to configure |
 |---|---|
-| Server private SSH key | GitLab → Settings → CI/CD → Variables (`SSH_PRIVATE_KEY`) |
 | npm account with publish access on `@dowar` | [npmjs.com](https://npmjs.com) |
 
 ### Local tools
@@ -52,22 +74,23 @@ Push to master
 
 ## 🔵 Automated deploy (CI/CD)
 
-Every push to `master` runs the pipeline defined in
+Pushing a **semver tag** (`v<major>.<minor>.<patch>`, optionally with
+`-alpha.N`, `-beta.N`, or `-rc.N`) runs the pipeline defined in
 [`.gitlab-ci.yml`](.gitlab-ci.yml).
 
 ### Stages
 
 | Stage | What it does | Approximate duration |
-|---|---|---|
-| **build** | `pnpm install`, compiles Vue package and docs app | 1–2 min |
-| **package** | Compresses `apps/docs/dist/` into `dist.tar.gz` | < 10 s |
-| **deploy** | Sends `.tar.gz` to the server and extracts it | < 15 s |
+|---|---|---|---|
+| **build_docs** | `pnpm install`, compiles Vue package + docs app | 1–2 min |
+| **package_docs** | Compresses `apps/docs/dist/` into `dist.tar.gz` | < 10 s |
+| **deploy_docs** | Sends `.tar.gz` to the server and extracts it | < 15 s |
 
-### How to follow
+### How to trigger and follow
 
-1. Go to GitLab → **CI/CD → Pipelines**.
-2. Select the latest pipeline.
-3. Each job should be green ✅.
+1. Create and push a tag: `git tag v0.8.1 && git push origin v0.8.1`
+2. Go to GitLab → **CI/CD → Pipelines** (a new pipeline appears).
+3. Select the pipeline; each job should be green ✅.
 4. Visit <https://ionic-components.dowar.xyz/> to confirm changes.
 
 ---
@@ -98,36 +121,41 @@ npm view ionic-extra-components
 
 Useful when CI fails or you need to restore a previous version.
 
-Get the connection values from [`.gitlab-ci.yml`](.gitlab-ci.yml)
-(not included here for security).
-
-### Steps
+Get the connection values from the GitLab CI/CD variables
+(`DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`).
 
 ```bash
 # 1. Install dependencies (monorepo root)
 pnpm install --frozen-lockfile
 
-# 2. Build Vue package + docs
+# 2. Build Vue package + docs (docs importa la lib desde el workspace, necesita los tipos)
 pnpm -r build
 
 # 3. Compress the docs build
 cd apps/docs && tar czvf ../../dist.tar.gz -C dist .
 cd ../..
 
-# 4. Upload to server
-scp -P <PORT> dist.tar.gz <USER>@<HOST>:<DEST_PATH_TMP>
+# 4. Set connection variables (replace with GitLab values)
+DEPLOY_PORT=<port>
+DEPLOY_USER=<user>
+DEPLOY_HOST=<host>
+DEPLOY_PATH=<path>
 
-# 5. Extract on server
-ssh -p <PORT> <USER>@<HOST> \
-  'cd <DEST_PATH> && tar xzvf <DEST_PATH_TMP>/dist.tar.gz'
+# 5. Upload to server
+scp -P "$DEPLOY_PORT" dist.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
 
-# 6. Clean up
+# 6. Extract on server
+ssh -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
+  "cd $DEPLOY_PATH && tar xzvf dist.tar.gz"
+
+# 7. Clean up
 rm dist.tar.gz
 ```
 
 ### Manual deploy checklist
 
-- [ ] SSH access to server verified (`ssh -p <PORT> <USER>@<HOST>`).
+- [ ] Connection variables (`DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`) obtained from GitLab CI/CD settings.
+- [ ] SSH access to server verified (`ssh -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST"`).
 - [ ] `pnpm install --frozen-lockfile` runs without errors.
 - [ ] `pnpm -r build` finishes without errors.
 - [ ] `dist.tar.gz` was generated.
@@ -196,6 +224,7 @@ pnpm --filter @dowar/ionic-extra-<framework> publish
 | 🔴 | Problem | Likely cause | Solution |
 |---|---|---|---|
 | 🔴 | `Permission denied (publickey)` during deploy | `SSH_PRIVATE_KEY` invalid or expired | Regenerate key, update in GitLab → Settings → CI/CD → Variables |
+| 🔴 | Deploy step uses `DEPLOY_HOST`, `DEPLOY_PORT`, etc. but job fails with empty values | GitLab CI/CD variables not configured | Go to Settings → CI/CD → Variables and add all variables listed in [Prerequisites](#gitlab-ci-cd-variables) |
 | 🔴 | `No space left on device` on server | Disk full | SSH into server and clean temp files |
 | 🟠 | `tsconfig include` empty during build | Merge conflict in `tsconfig.json` | Restore with `include: ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]` |
 | 🟠 | `@ionic/vue peer dep mismatch` | Outdated Ionic version | Align `apps/docs/package.json` to `^8.8.12` |

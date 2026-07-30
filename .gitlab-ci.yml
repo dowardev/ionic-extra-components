@@ -1,21 +1,27 @@
 image: node:lts
 
+# Pipeline: deploy automatizado del docs site SOLO en tags semver.
+# La publicacion del paquete npm (@dowar/ionic-extra-vue) es MANUAL — ver DEPLOY.md.
 stages:
   - build
   - package
   - deploy
 
-.default_before_script: &before_master
+# Solo corre en tags vX.Y.Z con prerelease opcional (-alpha.N | -beta.N | -rc.N)
+.rules_tag:
   rules:
-    - if: '$CI_COMMIT_BRANCH == "master"'
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+(-(alpha|beta|rc)\.\d+)?$/
+
+# Setup SSH comun a los jobs que tocan el server
+.ssh_setup: &ssh_setup
   before_script:
     - apt-get update -qq && apt-get install -yqq openssh-client
     - npm install -g pnpm@latest
-    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -p 65002 195.179.236.189 >> ~/.ssh/known_hosts
+    - mkdir -p ~/.ssh && echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -p "$DEPLOY_PORT" "$DEPLOY_HOST" >> ~/.ssh/known_hosts
 
-build:
-  <<: *before_master
+build_docs:
+  extends: .rules_tag
   stage: build
   script:
     - corepack enable
@@ -26,8 +32,8 @@ build:
     paths:
       - apps/docs/dist
 
-package:
-  <<: *before_master
+package_docs:
+  extends: .rules_tag
   stage: package
   script:
     - cd apps/docs && tar czvf ../../dist.tar.gz -C dist .
@@ -35,9 +41,10 @@ package:
     paths:
       - dist.tar.gz
 
-deploy:
-  <<: *before_master
+deploy_docs:
+  extends: .rules_tag
   stage: deploy
+  <<: *ssh_setup
   script:
-    - scp -P 65002 dist.tar.gz u902881280@195.179.236.189:/home/u902881280/public_html/subdomains/ionic-components
-    - ssh -p 65002 u902881280@195.179.236.189 'cd /home/u902881280/public_html/subdomains/ionic-components && tar xzvf dist.tar.gz'
+    - scp -P "$DEPLOY_PORT" dist.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
+    - ssh -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" "cd $DEPLOY_PATH && tar xzvf dist.tar.gz"
