@@ -91,7 +91,7 @@ import {
   IonIcon,
   menuController,
 } from "@ionic/vue"
-import { withDefaults, defineProps, ref, computed, watch, inject } from "vue"
+import { withDefaults, defineProps, computed, watch, inject } from "vue"
 import { playOutline, closeOutline, listOutline } from "ionicons/icons"
 
 import TranslationComponent from "@/controllers/translationController"

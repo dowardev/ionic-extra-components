@@ -516,7 +516,7 @@ const playgroundCode = `<template>
 <script setup lang="ts">
 import { CardAlert } from '@dowar/ionic-extra-vue'
 import { informationOutline } from 'ionicons/icons'
-<\/script>`;
+<\u002Fscript>`;
 
 // life
 const props = computed(() => [

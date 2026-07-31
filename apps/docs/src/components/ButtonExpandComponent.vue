@@ -536,7 +536,7 @@ async function handleClick() {
   await new Promise(r => setTimeout(r, 2000))
   isLoading.value = false
 }
-<\/script>`;
+<\u002Fscript>`;
 
 // computed props
 const props = computed(() => [

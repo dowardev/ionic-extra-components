@@ -524,10 +524,8 @@ import {
   IonRow,
   IonCol,
   IonText,
-  IonCard,
   IonCardHeader,
   IonCardTitle,
-  IonCardContent,
   IonIcon,
   IonToggle,
   IonSelect,
@@ -563,14 +561,14 @@ const translationComponent = new TranslationComponent();
 const codeInlineExample = '<CardCode :code="`Hola mundo`" language="text" />'
 const codeConstExample = `<script setup lang="ts">
 const saludo = "Hola mundo"
-<\/script>
+<\u002Fscript>
 
 <template>
   <CardCode :code="saludo" language="text" />
 </template>`
 const codeRawExample = `<script setup lang="ts">
 import snippet from "./snippets/mi-snippet.vue?raw"
-<\/script>
+<\u002Fscript>
 
 <template>
   <CardCode :code="snippet" language="vue" />
@@ -583,7 +581,7 @@ const count = ref(0)
 const code = computed(() => {
   return '<div>' + count.value + '</div>'
 })
-<\/script>
+<\u002Fscript>
 
 <template>
   <CardCode :code="code" language="html" />
@@ -610,7 +608,7 @@ const playgroundCode = `<template>
     language="html"
     color="primary"
     :border="true"
-    code="&lt;b&gt;Hola mundo&lt;\/b&gt;"
+    code="&lt;b&gt;Hola mundo&lt;/b&gt;"
   >
     <template #icon>
       <ion-icon :icon="logoHtml5" />
@@ -621,7 +619,7 @@ const playgroundCode = `<template>
 <script setup lang="ts">
 import { CardCode } from '@dowar/ionic-extra-vue'
 import { logoHtml5 } from 'ionicons/icons'
-<\/script>`;
+<\u002Fscript>`;
 // life
 const props = computed(() => [
   {

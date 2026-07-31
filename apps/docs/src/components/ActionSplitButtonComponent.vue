@@ -409,7 +409,7 @@ import { ActionSplitButton } from '@dowar/ionic-extra-vue'
 function handleClick() {
   console.log('clicked')
 }
-<\/script>`;
+<\u002Fscript>`;
 const props = computed(() => [
   {
     name: getTranslation({ key: "actionSplitButton.props.label.name" }),

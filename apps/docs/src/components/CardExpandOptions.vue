@@ -404,7 +404,7 @@ const playgroundCode = `<template>
 <script setup lang="ts">
 import { CardOptionsExpand } from '@dowar/ionic-extra-vue'
 import { chevronDownOutline } from 'ionicons/icons'
-<\/script>`;
+<\u002Fscript>`;
 // life
 const props = computed(() => [
   {

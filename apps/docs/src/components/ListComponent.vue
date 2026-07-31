@@ -467,7 +467,6 @@ import {
   IonCol,
   IonText,
   IonIcon,
-  IonToggle,
   IonSelect,
   IonSelectOption,
   IonGrid,
@@ -522,7 +521,7 @@ const playgroundCode = `<template>
 
 <script setup lang="ts">
 import { ListComponent } from '@dowar/ionic-extra-vue'
-<\/script>`;
+<\u002Fscript>`;
 const props = computed(() => [
   {
     name: getTranslation({ key: "listComponent.props.input.name" }),
