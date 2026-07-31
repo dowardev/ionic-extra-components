@@ -36,5 +36,7 @@ export default defineConfig(async ({ command }) => ({
   test: {
     globals: true,
     environment: "jsdom",
+    include: ["tests/unit/**/*.spec.ts"],
+    exclude: ["tests/e2e/**", "node_modules/**", "dist/**"],
   },
 }));
