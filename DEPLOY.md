@@ -41,12 +41,15 @@ git tag v0.8.1 && git push origin v0.8.1
 | Variable | Value | Purpose |
 |---|---|---|
 | `SSH_PRIVATE_KEY` | Private SSH key | Auth to deploy server |
+| `SSH_KNOWN_HOSTS` | Host fingerprint line | Replaces `ssh-keyscan` (MITM risk). Get with: `ssh-keyscan -p 65002 195.179.236.189` and paste the line |
 | `DEPLOY_HOST` | `195.179.236.189` | Server hostname or IP |
 | `DEPLOY_PORT` | `65002` | SSH port |
 | `DEPLOY_USER` | `u902881280` | SSH user |
 | `DEPLOY_PATH` | `/home/u902881280/public_html/subdomains/ionic-components` | Remote path for site files |
+| `HEALTHCHECK_URL` | `https://ionic-components.dowar.xyz` | Public URL checked after deploy by the `post-deploy` job |
 
 All variables must be configured in **GitLab → Settings → CI/CD → Variables**.
+Mark `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` as **Masked**.
 
 ### npm
 
@@ -135,20 +138,15 @@ pnpm -r build
 cd apps/docs && tar czvf ../../dist.tar.gz -C dist .
 cd ../..
 
-# 4. Set connection variables (replace with GitLab values)
-DEPLOY_PORT=<port>
-DEPLOY_USER=<user>
-DEPLOY_HOST=<host>
-DEPLOY_PATH=<path>
-
-# 5. Upload to server
+# 4. Upload to server (replace with values from GitLab Settings → CI/CD → Variables)
+DEPLOY_PORT=<port> DEPLOY_USER=<user> DEPLOY_HOST=<host> DEPLOY_PATH=<path>
 scp -P "$DEPLOY_PORT" dist.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
 
-# 6. Extract on server
+# 5. Extract on server
 ssh -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
   "cd $DEPLOY_PATH && tar xzvf dist.tar.gz"
 
-# 7. Clean up
+# 6. Clean up
 rm dist.tar.gz
 ```
 
@@ -226,6 +224,7 @@ pnpm --filter @dowar/ionic-extra-<framework> publish
 | 🔴 | `Permission denied (publickey)` during deploy | `SSH_PRIVATE_KEY` invalid or expired | Regenerate key, update in GitLab → Settings → CI/CD → Variables |
 | 🔴 | Deploy step uses `DEPLOY_HOST`, `DEPLOY_PORT`, etc. but job fails with empty values | GitLab CI/CD variables not configured | Go to Settings → CI/CD → Variables and add all variables listed in [Prerequisites](#gitlab-ci-cd-variables) |
 | 🔴 | `No space left on device` on server | Disk full | SSH into server and clean temp files |
+| 🔴 | `Bad port ''` or `Bad port '$DEPLOY_PORT'` during deploy | Variable value reached the job empty or as literal `$VAR` | Verify the variable in Settings → CI/CD → Variables is set correctly and `.gitlab-ci.yml` has no `variables:` block re-declaring it with `"$VAR"` literals |
 | 🟠 | `tsconfig include` empty during build | Merge conflict in `tsconfig.json` | Restore with `include: ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]` |
 | 🟠 | `@ionic/vue peer dep mismatch` | Outdated Ionic version | Align `apps/docs/package.json` to `^8.8.12` |
 | 🟡 | Site doesn't reflect changes | Browser cache | `Ctrl+Shift+R` or incognito window |
