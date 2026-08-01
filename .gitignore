@@ -66,3 +66,7 @@ capacitor/
 android/
 ios/
 i18n.cache
+
+# Local AI runtime state
+.atl/
+.codegraph/
