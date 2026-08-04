@@ -1,34 +1,20 @@
 <template>
   <DocsPageLayout>
-  <ComponentDocs :props="props" :anatomy="anatomy">
-    <template #introduction>
-      <ion-row>
-        <ion-col>
-          <p>
-            <ion-text>
-              <b>{{ getTranslation({ key: "listComponent.introduction.title" }) }}</b>
-              {{ getTranslation({ key: "listComponent.introduction.description" }) }}
-            </ion-text>
-          </p>
-        </ion-col>
-      </ion-row>
-    </template>
+  <ComponentDocs
+    :props="props"
+    :anatomy="anatomy"
+    :title="getTranslation({ key: 'listComponent.introduction.title' })"
+    :description="getTranslation({ key: 'listComponent.introduction.description' })"
+  >
 
     <template #examples>
       <section>
-        <ion-row>
-          <ion-col>
-            <h2>{{ getTranslation({ key: "listComponent.examples.usage" }) }}</h2>
-          </ion-col>
-        </ion-row>
+        <h2>{{ getTranslation({ key: "listComponent.examples.usage" }) }}</h2>
 
         <!-- List: Default -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.list.default" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.list.default" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -45,7 +31,7 @@
                 :elements="['Item 1', 'Item 2', 'Item 3']"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetDefault"
@@ -60,11 +46,8 @@
 
         <!-- Input: Fill -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.input.fill.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.input.fill.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -87,7 +70,7 @@
                 :elements="['Item 1', 'Item 2']"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetInputFill"
@@ -102,11 +85,8 @@
 
         <!-- Input: Label -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.input.label.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.input.label.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -123,7 +103,7 @@
                 :elements="['Item 1', 'Item 2']"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetInputLabel"
@@ -138,11 +118,8 @@
 
         <!-- Input: Mode -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.input.mode.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.input.mode.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -165,7 +142,7 @@
                 :elements="['Item 1', 'Item 2']"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetInputMode"
@@ -180,11 +157,8 @@
 
         <!-- Button: Color -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.button.color.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.button.color.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -193,8 +167,8 @@
                     {{ getTranslation({ key: "listComponent.examples.button.color.description" }) }}
                   </ion-text>
                 </p>
-                <a href="https://ionicframework.com/docs/theming/colors" target="_blank">
-                  <p>{{ getTranslation({ key: "buttonExpand.examples.color.documentation" }) }}</p>
+                <a href="https://ionicframework.com/docs/theming/colors" target="_blank" rel="noopener noreferrer">
+                  <p>{{ getTranslation({ key: "listComponent.examples.button.color.documentation" }) }}</p>
                 </a>
               </section>
 
@@ -228,7 +202,7 @@
                 :elements="['Item 1', 'Item 2']"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetButtonColor"
@@ -243,11 +217,8 @@
 
         <!-- Button: Fill -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.button.fill.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.button.fill.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -276,7 +247,7 @@
                 :elements="['Item 1', 'Item 2']"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetButtonFill"
@@ -291,11 +262,8 @@
 
         <!-- Button: Icon -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.button.icon.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.button.icon.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -324,7 +292,7 @@ text: 'Agregar', fill: 'solid', color: 'primary',
                 :elements="['Item 1']"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetButtonIcon"
@@ -339,11 +307,8 @@ text: 'Agregar', fill: 'solid', color: 'primary',
 
         <!-- Todo: Default -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "listComponent.examples.todo.default" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "listComponent.examples.todo.default" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -365,7 +330,7 @@ text: 'Agregar', fill: 'solid', color: 'primary',
                 ]"
               />
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetTodoDefault"
@@ -433,12 +398,12 @@ text: 'Agregar', fill: 'solid', color: 'primary',
             <ion-item>
               <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.button.name' })}}
                 text</ion-label>
-              <ion-input v-model="playgroundState.buttonText" placeholder="Agregar" />
+              <ion-input v-model="playgroundState.buttonText" :placeholder="getTranslation({ key: 'listComponent.playground.buttonTextPlaceholder' })" autocomplete="off" />
             </ion-item>
             <ion-item>
               <ion-label position="stacked">{{ getTranslation({ key: 'listComponent.props.input.name' })}}
                 placeholder</ion-label>
-              <ion-input v-model="playgroundState.inputPlaceholder" placeholder="Escribe algo..." />
+              <ion-input v-model="playgroundState.inputPlaceholder" :placeholder="getTranslation({ key: 'listComponent.playground.inputPlaceholder' })" autocomplete="off" />
             </ion-item>
           </ion-grid>
         </template>
@@ -465,7 +430,6 @@ import { addOutline, logoVue } from "ionicons/icons";
 import {
   IonRow,
   IonCol,
-  IonText,
   IonIcon,
   IonSelect,
   IonSelectOption,

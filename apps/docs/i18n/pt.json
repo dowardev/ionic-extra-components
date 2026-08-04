@@ -1,0 +1,657 @@
+{
+  "intro": {
+    "description": "Estes componentes foram criados com atenção para ampliar e melhorar as funcionalidades dos seus projetos Ionic Framework, facilitando uma integração sem alterar o design original das suas aplicações. Adaptam-se naturalmente aos estilos definidos no seu arquivo variables.css, proporcionando uma experiência visual e técnica de qualidade.",
+    "installation": {
+      "title": "Instalação",
+      "description": "Use o gestor de pacotes de sua preferência",
+      "commands": {
+        "pnpm": "pnpm i ionic-extra-components",
+        "npm": "npm i ionic-extra-components",
+        "yarn": "yarn add ionic-extra-components"
+      }
+    },
+    "compatibility": {
+      "title": "Compatibilidade",
+      "ionicVue": "Ionic/Vue",
+      "ionicAngular": "Ionic/Angular",
+      "ionicReact": "Ionic/React",
+      "enabled": "Habilitado",
+      "comingSoon": "Em breve"
+    },
+    "contribute": {
+      "title": "Contribuir",
+      "description": "Este projeto é direcionado a toda a comunidade do Ionic Framework. Convido você a participar e tornar este projeto ainda maior.",
+      "share": "Compartilhe",
+      "createComponents": "Crie seus componentes",
+      "sendIdeas": "Envie-me suas ideias"
+    }
+  },
+  "buttonExpand": {
+    "introduction": {
+      "title": "Botão expandir",
+      "description": "Estende `ion-button` para revelar conteúdo sob demanda. Combina um botão principal com uma área expansível, ideal para filtros, menus secundários ou informações complementares."
+    },
+    "examples": {
+      "usage": "Uso",
+      "default": "Padrão",
+      "color": {
+        "title": "Cor",
+        "description": "Especifica o esquema de cores do componente.",
+        "documentation": "Documentação do Ionic Framework."
+      },
+      "mode": {
+        "title": "Modo",
+        "description": "Define o modo de design visual do componente. Por padrão, adapta-se automaticamente de acordo com a plataforma do dispositivo (Material Design para Android ou Cupertino para iOS). Esta propriedade permite substituir o comportamento padrão e forçar um estilo específico."
+      },
+      "disabled": {
+        "title": "Desabilitar",
+        "description": "Controla o estado de ativação do botão. Quando habilitado, o botão é renderizado em estado inativo, impedindo a interação do usuário e aplicando os estilos visuais correspondentes."
+      },
+      "fill": {
+        "title": "Preenchimento",
+        "description": "Define o estilo visual do botão através de três variantes disponíveis: 'solid' (preenchimento sólido), 'clear' (transparente) e 'outline' (contorno). Cada variante adapta-se a diferentes contextos de interface e níveis de ênfase visual."
+      }
+    },
+    "props": {
+      "color": {
+        "name": "Cor",
+        "description": "Especifica o esquema de cores do componente.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "primary"
+      },
+      "disabled": {
+        "name": "Desabilitar",
+        "description": "Controla o estado de ativação do botão. Quando habilitado, o botão é renderizado em estado inativo, impedindo a interação do usuário e aplicando os estilos visuais correspondentes.",
+        "attribute": "disabled",
+        "type": "boolean",
+        "default": "false"
+      },
+      "mode": {
+        "name": "Modo",
+        "description": "Define o modo de design visual do componente. Por padrão, adapta-se automaticamente de acordo com a plataforma do dispositivo (Material Design para Android ou Cupertino para iOS). Esta propriedade permite substituir o comportamento padrão e forçar um estilo específico.",
+        "attribute": "mode",
+        "type": "\"ios\" ｜ \"md\"",
+        "default": "md"
+      },
+      "fill": {
+        "name": "Preenchimento",
+        "description": "Define o estilo visual do botão através de três variantes disponíveis: 'solid' (preenchimento sólido), 'clear' (transparente) e 'outline' (contorno). Cada variante adapta-se a diferentes contextos de interface e níveis de ênfase visual.",
+        "attribute": "fill",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "solid"
+      }
+    },
+    "anatomy": {
+      "iconStart": {
+        "attribute": "icon-start",
+        "description": "Permite adicionar um ícone no início do botão.",
+        "name": "Ícone no início"
+      },
+      "iconEnd": {
+        "attribute": "icon-end",
+        "description": "Permite adicionar um ícone no final do botão.",
+        "name": "Ícone no final"
+      },
+      "message": {
+        "attribute": "message",
+        "description": "Esta é a mensagem que será exibida ao clicar no botão.",
+        "name": "Mensagem"
+      }
+    }
+  },
+  "cardAlert": {
+    "introduction": {
+      "title": "Card alert",
+      "description": "Adaptação de `ion-card` para alertas. Exibe mensagens contextuais com título, subtítulo, conteúdo e ícone opcional, com suporte a cores semânticas e modos iOS/Material."
+    },
+    "examples": {
+      "usage": "Uso",
+      "default": "Básico",
+      "border": {
+        "title": "Borda",
+        "description": "Define a visibilidade da borda do componente. A borda será visível somente quando uma cor válida for especificada.",
+        "documentation": "Documentação do Ionic Framework."
+      },
+      "color": {
+        "title": "Cor",
+        "description": "Especifica o esquema de cores do componente.",
+        "documentation": "Documentação do Ionic Framework."
+      },
+      "mode": {
+        "title": "Modo",
+        "description": "Define o modo de design visual do componente. Por padrão, adapta-se automaticamente de acordo com a plataforma do dispositivo (Material Design para Android ou Cupertino para iOS). Esta propriedade permite sobrescrever o comportamento padrão e forçar um estilo específico."
+      }
+    },
+    "props": {
+      "border": {
+        "name": "Borda",
+        "description": "Define a visibilidade da borda do componente. A borda será visível somente quando uma cor válida for especificada.",
+        "attribute": "border",
+        "type": "boolean",
+        "default": "false"
+      },
+      "background": {
+        "name": "Fundo",
+        "description": "Controla se o alerta exibe um fundo colorido."
+      },
+      "color": {
+        "name": "Cor",
+        "description": "Especifica o esquema de cores do componente.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "primary"
+      },
+      "content": {
+        "name": "Conteúdo",
+        "description": "Permite definir o conteúdo principal que será exibido dentro do componente de alerta."
+      },
+      "icon": {
+        "name": "Ícone",
+        "description": "Especifica o identificador do ícone que será exibido no alerta, seguindo a nomenclatura padrão do Ionic."
+      },
+      "mode": {
+        "name": "Modo",
+        "description": "Define o modo de design visual do componente. Por padrão, adapta-se automaticamente de acordo com a plataforma do dispositivo (Material Design para Android ou Cupertino para iOS). Esta propriedade permite sobrescrever o comportamento padrão e forçar um estilo específico.",
+        "attribute": "mode",
+        "type": "\"ios\" ｜ \"md\"",
+        "default": "md"
+      },
+      "title": {
+        "name": "Título",
+        "description": "Define o texto principal que será exibido como cabeçalho do alerta, fornecendo contexto à mensagem."
+      },
+      "subtitle": {
+        "name": "Subtítulo",
+        "description": "Define um texto secundário que complementa o título, permitindo fornecer informações adicionais."
+      }
+    },
+    "anatomy": {
+      "icon": {
+        "attribute": "icon",
+        "description": "Permite adicionar um ícone.",
+        "name": "Ícone"
+      },
+      "title": {
+        "attribute": "title",
+        "description": "Define o título do alerta.",
+        "name": "Título"
+      },
+      "content": {
+        "attribute": "content",
+        "description": "Define o conteúdo do alerta.",
+        "name": "Conteúdo"
+      }
+    }
+  },
+  "cardExpandOptions": {
+    "introduction": {
+      "title": "Card Options Expand",
+      "description": "Cartão com opções expansíveis. Agrupa configurações alternativas em um contêiner colapsável preservando a hierarquia visual."
+    },
+    "examples": {
+      "usage": "Uso",
+      "default": "Básico",
+      "defaultDescription": "Esta é uma descrição básica.",
+      "border": {
+        "title": "Borda",
+        "description": "Define a visibilidade da borda do componente. A borda será visível apenas quando uma cor válida for especificada.",
+        "documentation": "Documentação do Ionic Framework."
+      }
+    },
+    "props": {
+      "border": {
+        "name": "Borda",
+        "description": "Define a visibilidade da borda do componente. A borda será visível apenas quando uma cor válida for especificada.",
+        "attribute": "border",
+        "type": "object",
+        "default": "{\"active\": false, \"type\": \"solid\", \"color\": \"primary\"}"
+      },
+      "expanded": {
+        "name": "Expandido",
+        "description": "Define se o componente está expandido por padrão.",
+        "attribute": "expanded",
+        "type": "boolean",
+        "default": "false"
+      }
+    },
+    "anatomy": {
+      "header": {
+        "attribute": "header",
+        "description": "Define o conteúdo do cabeçalho do componente.",
+        "name": "Cabeçalho"
+      },
+      "content": {
+        "attribute": "content",
+        "description": "Define o conteúdo do componente.",
+        "name": "Conteúdo"
+      }
+    }
+  },
+  "cardCode": {
+    "introduction": {
+      "title": "Card Code",
+      "description": "Bloco de código com destaque de sintaxe e formatação otimizada com Prettier. Suporta várias linguagens, números de linha e diversos métodos de apresentação."
+    },
+    "examples": {
+      "usage": "Uso",
+      "default": "Padrão",
+      "border": {
+        "title": "Borda",
+        "description": "Define a visibilidade da borda do componente. A borda será visível apenas quando for especificada uma cor válida.",
+        "documentation": "Documentação do Ionic Framework."
+      },
+      "code": {
+        "title": "Código",
+        "description": "Permite definir o conteúdo do código a ser exibido através de um atributo. Esta é uma das duas formas disponíveis para fornecer código ao componente.",
+        "note": {
+          "title": "Nota",
+          "content": [
+            "Se optar por utilizar o slot, é necessário que o conteúdo seja devidamente escapado.",
+            "Se optar por utilizar o slot sem definir uma linguagem específica, o conteúdo deve ser incluído dentro de uma tag code."
+          ]
+        }
+      },
+      "shadow": {
+        "title": "Sombra",
+        "description": "Controla a visualização do efeito de elevação através de uma sombra ao redor do componente. Este elemento visual ajuda a estabelecer a hierarquia e profundidade na interface."
+      },
+      "codePassMethods": {
+        "title": "Como passar código",
+        "description": "A prop code aceita qualquer string. O método que escolher depende do tamanho e reutilização do código.",
+        "inline": {
+          "title": "Inline (backtick)",
+          "description": "Ideal para snippets de uma linha como exemplos rápidos ou código curto."
+        },
+        "const": {
+          "title": "Constante em script setup",
+          "description": "Recomendado para snippets de 2 a 20 linhas. O código fica na seção script do componente, mantendo o template limpo."
+        },
+        "raw": {
+          "title": "Import ?raw",
+          "description": "A melhor opção para snippets longos (+20 linhas), arquivos completos ou código reutilizável entre páginas. O código é importado como string de um arquivo externo usando o sufixo ?raw."
+        },
+        "computed": {
+          "title": "Computed / reativo",
+          "description": "Quando o código é gerado dinamicamente de acordo com o estado do componente (props, refs, etc.)."
+        }
+      },
+      "syntaxHighlighting": {
+        "title": "Destaque de sintaxe",
+        "note": {
+          "title": "Configuração obrigatória",
+          "description": "CardCode usa highlight.js para colorir o código. Você deve importar um tema no arquivo de entrada do seu projeto (src/main.ts ou equivalente).",
+          "installCode": "import 'highlight.js/styles/github.css'",
+          "installComment": "// ou o tema de sua preferência",
+          "themesUrl": "https://github.com/highlightjs/cdn-release/tree/main/build/styles",
+          "themesLabel": "Ver lista de temas disponíveis"
+        }
+      },
+      "background": {
+        "title": "Fundo",
+        "description": "Quando a propriedade background está habilitada, a área do bloco de código obtém um fundo matizado usando o esquema de cor do cartão.",
+        "documentation": "Documentação do Ionic Framework."
+      }
+    },
+    "props": {
+      "border": {
+        "name": "Borda",
+        "description": "Define a visibilidade da borda do componente. A borda será visível apenas quando uma cor válida for especificada.",
+        "attribute": "border",
+        "type": "boolean",
+        "default": "false"
+      },
+      "background": {
+        "name": "Fundo",
+        "description": "Quando habilitado, aplica um fundo matizado à área do bloco de código usando o esquema de cor do cartão.",
+        "attribute": "background",
+        "type": "boolean",
+        "default": "false"
+      },
+      "borderColor": {
+        "name": "Cor da borda",
+        "description": "Define a cor da borda independentemente da cor de fundo. Usa a cor do cartão se não for especificada.",
+        "attribute": "border-color",
+        "type": "string",
+        "default": "undefined"
+      },
+      "code": {
+        "name": "Code",
+        "description": "Permite definir o conteúdo do código a ser exibido através de um atributo. Esta é uma das duas formas disponíveis para fornecer código ao componente.",
+        "attribute": "code",
+        "type": "string",
+        "default": "undefined"
+      },
+      "color": {
+        "name": "Cor",
+        "description": "Especifica o esquema de cores do componente.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "undefined"
+      },
+      "language": {
+        "name": "Language",
+        "description": "Define a linguagem de programação do código para aplicar o destaque de sintaxe correspondente. A especificação correta da linguagem garante uma visualização ideal do código.",
+        "attribute": "language",
+        "type": "\"css\" ｜ \"default\" ｜ \"html\" ｜ \"javascript\" ｜ \"json\" ｜ \"php\" ｜ \"typescript\" ｜ \"vue\"",
+        "default": "default"
+      },
+      "lineNumbers": {
+        "name": "Números de linha",
+        "description": "Exibe os números de linha no bloco de código."
+      },
+      "prettierFormat": {
+        "name": "Prettier Format",
+        "description": "Ativa ou desativa o formatador automático Prettier para o código inserido. Quando ativo, aplica as regras de formatação padrão para melhorar a legibilidade do código.",
+        "attribute": "prettierFormat",
+        "type": "boolean",
+        "default": "false"
+      },
+      "shadow": {
+        "name": "Shadow",
+        "description": "Controla a exibição do efeito de elevação através de uma sombra ao redor do componente. Este elemento visual ajuda a estabelecer a hierarquia e profundidade na interface.",
+        "attribute": "shadow",
+        "type": "boolean",
+        "default": "true"
+      }
+    },
+    "anatomy": {
+      "icon": {
+        "attribute": "icon",
+        "description": "Indica o ícone a ser exibido no cabeçalho do componente. Se não for fornecido, será usado o ícone padrão.",
+        "name": "Ícone"
+      },
+      "code": {
+        "attribute": "code",
+        "description": "Este campo exibirá o código que o componente deve renderizar. Se não for fornecido, o componente permanecerá vazio. É necessário que o conteúdo esteja escapado.",
+        "name": "Código"
+      }
+    }
+  },
+  "listComponent": {
+    "introduction": {
+      "title": "Lista / Tarefas",
+      "description": "Lista interativa com dois modos: lista simples (padrão) e lista de tarefas com checkboxes (`mode='todo'`). Suporta ações por item e configuração flexível de inputs e botões."
+    },
+    "examples": {
+      "usage": "Uso",
+      "list": {
+        "default": "Lista simples",
+        "description": "Lista simples onde é possível adicionar, editar e excluir elementos de texto."
+      },
+      "button": {
+        "color": {
+          "title": "Cor do botão",
+          "description": "Especifica o esquema de cores do botão através da propriedade color."
+        },
+        "fill": {
+          "title": "Preenchimento do botão",
+          "description": "Define o estilo visual do botão: solid (preenchido), outline (contorno) ou clear (transparente)."
+        },
+        "icon": {
+          "title": "Ícone do botão",
+          "description": "Permite adicionar um ícone ao botão. Exemplo com texto e apenas ícone."
+        }
+      },
+      "input": {
+        "fill": {
+          "title": "Preenchimento do campo de entrada",
+          "description": "Define o estilo visual do campo de texto: solid (preenchido) ou outline (contorno)."
+        },
+        "label": {
+          "title": "Rótulo do campo de entrada",
+          "description": "Permite adicionar um rótulo flutuante ao campo de texto através da propriedade label."
+        },
+        "mode": {
+          "title": "Modo do input",
+          "description": "Define o modo de design do input: md (Material Design) ou ios (Cupertino)."
+        }
+      },
+      "todo": {
+        "default": "Tarefas",
+        "description": "Lista de tarefas com checkboxes para marcar itens como concluídos."
+      }
+    },
+    "props": {
+      "input": {
+        "name": "Input",
+        "description": "Configuração do campo de entrada: placeholder e mode.",
+        "attribute": "input",
+        "type": "object",
+        "default": "{ placeholder: \"Insira texto\" }"
+      },
+      "button": {
+        "name": "Botão",
+        "description": "Configuração do botão para adicionar elementos: text, icon, fill, color.",
+        "attribute": "button",
+        "type": "object",
+        "default": "{ text: \"Adicionar\", fill: \"solid\", color: \"primary\" }"
+      },
+      "elements": {
+        "name": "Elementos",
+        "description": "Array de elementos de texto.",
+        "attribute": "elements",
+        "type": "string[]",
+        "default": "[]"
+      }
+    },
+    "anatomy": {
+      "input": {
+        "attribute": "input",
+        "description": "Campo de entrada para adicionar novos elementos.",
+        "name": "Campo de texto"
+      },
+      "button": {
+        "attribute": "button",
+        "description": "Botão para adicionar o elemento digitado.",
+        "name": "Botão adicionar"
+      },
+      "list": {
+        "attribute": "list",
+        "description": "Lista de elementos com opções de editar e eliminar.",
+        "name": "Lista de elementos"
+      }
+    }
+  },
+  "componentDocs": {
+    "introduction": "Introdução",
+    "examples": "Exemplos",
+    "anatomy": "Anatomia",
+    "attribute": "Atributo",
+    "description": "Descrição",
+    "properties": "Propriedades",
+    "type": "Tipo",
+    "default": "Padrão"
+  },
+  "menu": {
+    "introduccion": "Introdução",
+    "framework-selector": {
+      "main-label": "Variante"
+    }
+  },
+  "home": {
+    "intro": {
+      "description": "Componentes para os seus projetos de Ionic Framework",
+      "installation": {
+        "title": "Instalação",
+        "description": "Adicione mais funcionalidades aos seus projetos de Ionic Framework com estes novos componentes"
+      },
+      "compatibility": {
+        "title": "Compatibilidade",
+        "ionicVue": "Ionic/Vue",
+        "ionicAngular": "Ionic/Angular",
+        "ionicReact": "Ionic/React",
+        "enabled": "Ativado",
+        "comingSoon": "Em breve"
+      }
+    },
+    "buttonExpand": {
+      "docs": "Docs"
+    }
+  },
+  "actionSplitButton": {
+    "introduction": {
+      "title": "Action Split Button",
+      "description": "Botão dividido com menu suspenso. Combina uma ação principal com um popover de opções adicionais, útil quando uma tarefa tem variantes."
+    },
+    "examples": {
+      "usage": "Uso",
+      "default": "Padrão",
+      "defaultOptions": {
+        "save": "Salvar",
+        "saveAs": "Salvar como",
+        "export": "Exportar",
+        "option": "Opção"
+      },
+      "disabledLabel": "Desabilitado",
+      "color": {
+        "title": "Cor",
+        "description": "Especifica o esquema de cores do componente.",
+        "documentation": "Documentação do Ionic Framework."
+      },
+      "fill": {
+        "title": "Preenchimento",
+        "description": "O botão principal usa 'solid' por padrão, o botão secundário usa 'clear'. Esta propriedade personaliza o preenchimento do botão principal."
+      },
+      "disabled": {
+        "title": "Desabilitar",
+        "description": "Controla o estado de ativação do botão dividido. Quando desabilitado, ambos os botões são renderizados inativos."
+      }
+    },
+    "props": {
+      "label": {
+        "name": "Rótulo",
+        "description": "Texto exibido no botão principal.",
+        "attribute": "label",
+        "type": "string",
+        "default": "''"
+      },
+      "color": {
+        "name": "Cor",
+        "description": "Especifica o esquema de cores do componente.",
+        "attribute": "color",
+        "type": "\"danger\" ｜ \"dark\" ｜ \"light\" ｜ \"medium\" ｜ \"primary\" ｜ \"secondary\" ｜ \"success\" ｜ \"tertiary\" ｜ \"warning\" ｜ string ｜ undefined",
+        "default": "primary"
+      },
+      "disabled": {
+        "name": "Desabilitar",
+        "description": "Controla o estado de ativação do botão dividido. Quando desabilitado, ambos os botões são renderizados inativos.",
+        "attribute": "disabled",
+        "type": "boolean",
+        "default": "false"
+      },
+      "size": {
+        "name": "Tamanho",
+        "description": "Define o tamanho do botão.",
+        "attribute": "size",
+        "type": "\"default\" ｜ \"large\" ｜ \"small\"",
+        "default": "default"
+      },
+      "mode": {
+        "name": "Modo",
+        "description": "Define o modo de design visual do componente.",
+        "attribute": "mode",
+        "type": "\"ios\" ｜ \"md\"",
+        "default": "md"
+      },
+      "fill": {
+        "name": "Preenchimento (principal)",
+        "description": "Define o estilo visual do botão principal.",
+        "attribute": "fill",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "solid"
+      },
+      "fillSecondary": {
+        "name": "Preenchimento (secundário)",
+        "description": "Define o estilo visual do botão secundário (seta).",
+        "attribute": "fill-secondary",
+        "type": "\"clear\" ｜ \"default\" ｜ \"outline\" ｜ \"solid\" ｜ undefined",
+        "default": "clear"
+      },
+      "icon": {
+        "name": "Ícone",
+        "description": "Ícone exibido no botão principal.",
+        "attribute": "icon",
+        "type": "string ｜ undefined",
+        "default": "undefined"
+      },
+      "iconSecondary": {
+        "name": "Ícone secundário",
+        "description": "Ícone do botão secundário (seta).",
+        "attribute": "icon-secondary",
+        "type": "string ｜ undefined",
+        "default": "chevron-down-outline"
+      }
+    },
+    "anatomy": {
+      "defaultSlot": {
+        "attribute": "default",
+        "description": "Conteúdo personalizado dentro do botão principal, substitui a prop label.",
+        "name": "Conteúdo do botão"
+      },
+      "iconStart": {
+        "attribute": "icon-start",
+        "description": "Permite adicionar um ícone no início do botão principal.",
+        "name": "Ícone no início"
+      },
+      "iconEnd": {
+        "attribute": "icon-end",
+        "description": "Permite adicionar um ícone no final do botão principal.",
+        "name": "Ícone no final"
+      },
+      "popoverContent": {
+        "attribute": "popover-content",
+        "description": "Conteúdo do popover expansível ao clicar no botão secundário.",
+        "name": "Conteúdo do popover"
+      }
+    }
+  },
+  "pageTitles": {
+    "home": "Início",
+    "buttonExpand": "Button Expand",
+    "cardAlert": "Card Alert",
+    "cardExpandOptions": "Card Expand Options",
+    "cardCode": "Código do cartão",
+    "listComponent": "Lista / Tarefas",
+    "introduction": "Introdução",
+    "actionSplitButton": "Action Split Button"
+  },
+  "docViewer": {
+    "play": "Reproduzir",
+    "docs": "Documentação",
+    "props": "Props"
+  },
+  "componentPlayground": {
+    "title": "Playground Interativo",
+    "controlsTitle": "Controles",
+    "controlsSubtitle": "Modifique as props em tempo real para testar o componente",
+    "previewTitle": "Visualização ao Vivo",
+    "liveBadge": "AO VIVO",
+    "exampleCodeTitle": "Código de Exemplo",
+    "propsDocTitle": "Documentação de Props",
+    "propLabel": "Prop",
+    "typeLabel": "Tipo",
+    "defaultLabel": "Padrão",
+    "descriptionLabel": "Descrição"
+  },
+  "packageVersion": {
+    "selector": {
+      "label": "Versão"
+    },
+    "modal": {
+      "title": "Selecionar versão"
+    },
+    "phases": {
+      "all": "Tudo",
+      "alfa": "Alfa",
+      "beta": "Beta",
+      "rc": "RC",
+      "stable": "Estável"
+    }
+  },
+  "common": {
+    "close": "Fechar",
+    "language": "Idioma",
+    "copied": "Copiado para a área de transferência"
+  }
+}

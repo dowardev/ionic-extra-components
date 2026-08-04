@@ -29,7 +29,7 @@ export function useDocsPage() {
     return translationComponent.getTranslation(params)
   }
 
-  function setLanguage(params: { lang: "es" | "en" }) {
+  function setLanguage(params: { lang: "es" | "en" | "pt" }) {
     translationComponent.setLanguage(params)
   }
 

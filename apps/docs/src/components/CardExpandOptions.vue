@@ -1,48 +1,25 @@
 <template>
   <DocsPageLayout>
-  <ComponentDocs :props="props" :anatomy="anatomy">
-    <template #introduction>
-      <ion-row>
-        <ion-col>
-          <p>
-            <ion-text>
-              <b>{{
-                getTranslation({ key: "cardExpandOptions.introduction.title" })
-              }}</b>
-              {{
-                getTranslation({
-                  key: "cardExpandOptions.introduction.description",
-                })
-              }}
-            </ion-text>
-          </p>
-        </ion-col>
-      </ion-row>
-    </template>
+    <ComponentDocs
+      :props="props"
+      :anatomy="anatomy"
+      :title="getTranslation({ key: 'cardExpandOptions.introduction.title' })"
+      :description="getTranslation({ key: 'cardExpandOptions.introduction.description' })"
+    >
+      <template #examples>
+        <!-- example -->
+        <section>
+          <!-- use -->
+          <h2>
+            {{ getTranslation({ key: "cardExpandOptions.examples.usage" }) }}
+          </h2>
 
-    <template #examples>
-      <!-- example -->
-      <section>
-        <!-- use -->
-        <ion-row>
-          <ion-col>
-            <h2>
-              {{ getTranslation({ key: "cardExpandOptions.examples.usage" }) }}
-            </h2>
-          </ion-col>
-        </ion-row>
+          <!-- basic -->
+          <section class="example-section">
+            <h3>{{ getTranslation({ key: "cardExpandOptions.examples.default" }) }}</h3>
 
-        <!-- basic -->
-        <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{
-                getTranslation({ key: "cardExpandOptions.examples.default" })
-              }}</h3>
-            </ion-col>
-          </ion-row>
-          <ion-row>
-            <ion-col>
+            <ion-row>
+              <ion-col>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
@@ -59,15 +36,20 @@
                   <ion-col>
                     <CardOptionsExpand :expanded="basicPhraseExpanded">
                       <template #header>
-                        <ion-row
-                          style="cursor: pointer"
-                          class="ion-padding"
+                        <ion-item
+                          button
+                          :aria-expanded="basicPhraseExpanded"
+                          lines="none"
                           @click="basicPhraseExpanded = !basicPhraseExpanded"
+                          @keydown.enter.space.prevent="basicPhraseExpanded = !basicPhraseExpanded"
                         >
-                          <ion-col size="10"> Frase: </ion-col>
-
-                          <ion-col size="2"> {{ basicPhrase }} </ion-col>
-                        </ion-row>
+                          <ion-label>Frase: {{ basicPhrase }}</ion-label>
+                          <ion-icon
+                            slot="end"
+                            :icon="basicPhraseExpanded ? chevronUpOutline : chevronDownOutline"
+                            aria-hidden="true"
+                          />
+                        </ion-item>
                       </template>
 
                       <template #content>
@@ -99,25 +81,32 @@
                   <ion-col>
                     <CardOptionsExpand :expanded="basicTasksExpanded">
                       <template #header>
-                        <ion-row
-                          style="cursor: pointer"
-                          class="ion-padding"
+                        <ion-item
+                          button
+                          :aria-expanded="basicTasksExpanded"
+                          lines="none"
                           @click="basicTasksExpanded = !basicTasksExpanded"
+                          @keydown.enter.space.prevent="basicTasksExpanded = !basicTasksExpanded"
                         >
-                          <ion-col size="10"> Tareas </ion-col>
-                        </ion-row>
+                          <ion-label>Tareas</ion-label>
+                          <ion-icon
+                            slot="end"
+                            :icon="basicTasksExpanded ? chevronUpOutline : chevronDownOutline"
+                            aria-hidden="true"
+                          />
+                        </ion-item>
                       </template>
 
                       <template #content>
                         <ion-item
                           v-for="(task, indexTask) in basicTasks"
                           :key="indexTask"
-                          button
-                          @click="task.checked = !task.checked"
+                          lines="none"
                         >
                           <ion-checkbox
                             slot="start"
                             :checked="task.checked"
+                            @ion-change="task.checked = $event.detail.checked"
                           ></ion-checkbox>
                           <ion-label>{{ task.task }}</ion-label>
                         </ion-item>
@@ -128,31 +117,31 @@
 
                 <!-- code -->
                 <CardCode
+                  :shadow="false"
                   language="vue"
                   :prettier-format="true"
-                  :code="snippetBasic">
+                  :code="snippetBasic"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
                 </CardCode>
-            </ion-col>
-          </ion-row>
-        </section>
+              </ion-col>
+            </ion-row>
+          </section>
 
-        <!-- border -->
-        <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{
+          <!-- border -->
+          <section class="example-section">
+            <h3>
+              {{
                 getTranslation({
                   key: "cardExpandOptions.examples.border.title",
                 })
-              }}</h3>
-            </ion-col>
-          </ion-row>
-          <ion-row>
-            <ion-col>
+              }}
+            </h3>
+
+            <ion-row>
+              <ion-col>
                 <section class="sect-component-description">
                   <p>
                     <ion-text>
@@ -167,6 +156,7 @@
                   <a
                     href="https://ionicframework.com/docs/theming/colors"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <p>
                       {{
@@ -189,27 +179,34 @@
                       :expanded="cardBorderSolidExpanded"
                     >
                       <template #header>
-                        <ion-row
-                          style="cursor: pointer"
-                          class="ion-padding"
-                          @click="
+                        <ion-item
+                          button
+                          :aria-expanded="cardBorderSolidExpanded"
+                          lines="none"
+                          @click="cardBorderSolidExpanded = !cardBorderSolidExpanded"
+                          @keydown.enter.space.prevent="
                             cardBorderSolidExpanded = !cardBorderSolidExpanded
                           "
                         >
-                          <ion-col size="10"> Tareas </ion-col>
-                        </ion-row>
+                          <ion-label>Tareas</ion-label>
+                          <ion-icon
+                            slot="end"
+                            :icon="cardBorderSolidExpanded ? chevronUpOutline : chevronDownOutline"
+                            aria-hidden="true"
+                          />
+                        </ion-item>
                       </template>
 
                       <template #content>
                         <ion-item
                           v-for="(task, indexTask) in basicTasks"
                           :key="indexTask"
-                          button
-                          @click="task.checked = !task.checked"
+                          lines="none"
                         >
                           <ion-checkbox
                             slot="start"
                             :checked="task.checked"
+                            @ion-change="task.checked = $event.detail.checked"
                           ></ion-checkbox>
                           <ion-label>{{ task.task }}</ion-label>
                         </ion-item>
@@ -231,28 +228,30 @@
                       <template #header>
                         <ion-item
                           button
+                          :aria-expanded="cardBorderAnimatedExpanded"
                           :lines="cardBorderAnimatedExpanded ? 'full' : 'none'"
-                          @click="
-                            cardBorderAnimatedExpanded =
-                              !cardBorderAnimatedExpanded
+                          @click="cardBorderAnimatedExpanded = !cardBorderAnimatedExpanded"
+                          @keydown.enter.space.prevent="
+                            cardBorderAnimatedExpanded = !cardBorderAnimatedExpanded
                           "
                         >
                           <ion-label>Continuar?</ion-label>
+                          <ion-icon
+                            slot="end"
+                            :icon="
+                              cardBorderAnimatedExpanded ? chevronUpOutline : chevronDownOutline
+                            "
+                            aria-hidden="true"
+                          />
                         </ion-item>
                       </template>
 
                       <template #content>
-                        <ion-item
-                          button
-                          @click="cardBorderAnimatedExpanded = false"
-                        >
+                        <ion-item button @click="cardBorderAnimatedExpanded = false">
                           <ion-label color="danger">Si</ion-label>
                         </ion-item>
 
-                        <ion-item
-                          button
-                          @click="cardBorderAnimatedExpanded = false"
-                        >
+                        <ion-item button @click="cardBorderAnimatedExpanded = false">
                           <ion-label>No</ion-label>
                         </ion-item>
                       </template>
@@ -262,93 +261,123 @@
 
                 <!-- code -->
                 <CardCode
+                  :shadow="false"
                   language="vue"
                   :prettier-format="true"
-                  :code="snippetAnimated">
+                  :code="snippetAnimated"
                 >
                   <template #icon>
                     <ion-icon :icon="logoVue"> </ion-icon>
                   </template>
                 </CardCode>
-            </ion-col>
-          </ion-row>
+              </ion-col>
+            </ion-row>
+          </section>
         </section>
-      </section>
-    </template>
-    <template #playground>
-      <ComponentPlayground
-        component-name="CardOptionsExpand"
-        :example-code="playgroundCode"
-      >
-        <template #controls>
-          <ion-grid>
-            <ion-row>
-              <ion-col size="12" size-md="6">
-                <ion-item>
-                  <ion-label position="stacked">{{ getTranslation({ key: 'cardExpandOptions.props.expanded.name' }) }}</ion-label>
-                  <ion-toggle v-model="playgroundState.expanded" checked-color="success" />
-                </ion-item>
-              </ion-col>
-              <ion-col size="12" size-md="6">
-                <ion-item>
-                  <ion-label position="stacked">{{ getTranslation({ key: 'cardExpandOptions.props.border.name' })}}
-                    (active)</ion-label>
-                  <ion-toggle v-model="playgroundState.borderActive" checked-color="success" />
-                </ion-item>
-              </ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col size="12" size-md="6">
-                <ion-item>
-                  <ion-label position="stacked">Border type</ion-label>
-                  <ion-select v-model="playgroundState.borderType" interface="popover">
-                    <ion-select-option value="solid">Solid</ion-select-option>
-                    <ion-select-option value="animated">Animated</ion-select-option>
-                  </ion-select>
-                </ion-item>
-              </ion-col>
-              <ion-col size="12" size-md="6">
-                <ion-item>
-                  <ion-label position="stacked">Border color</ion-label>
-                  <ion-select v-model="playgroundState.borderColor" interface="popover">
-                    <ion-select-option v-for="c in colors" :key="c" :value="c">{{ c }}</ion-select-option>
-                  </ion-select>
-                </ion-item>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-        </template>
+      </template>
 
-        <template #preview>
-          <CardOptionsExpand
-            :expanded="playgroundState.expanded"
-            :border="{ active: playgroundState.borderActive, type: playgroundState.borderType, color: playgroundState.borderColor }"
-          >
-            <template #header>
-              <ion-item button @click="playgroundState.expanded = !playgroundState.expanded">
-                <ion-label>Opciones</ion-label>
-                <ion-icon :icon="playgroundState.expanded ? chevronUpOutline : chevronDownOutline" slot="end" />
-              </ion-item>
-            </template>
-            <template #content>
-              <ion-item button>
-                <ion-label>Opción 1</ion-label>
-              </ion-item>
-              <ion-item button>
-                <ion-label>Opción 2</ion-label>
-              </ion-item>
-            </template>
-          </CardOptionsExpand>
-        </template>
-      </ComponentPlayground>
-    </template>
-  </ComponentDocs>
-</DocsPageLayout>
+      <template #playground>
+        <ComponentPlayground component-name="CardOptionsExpand" :example-code="playgroundCode">
+          <template #controls>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="12" size-md="6">
+                  <ion-item>
+                    <ion-label position="stacked">{{
+                      getTranslation({ key: "cardExpandOptions.props.expanded.name" })
+                    }}</ion-label>
+                    <ion-toggle v-model="playgroundState.expanded" />
+                  </ion-item>
+                </ion-col>
+
+                <ion-col size="12" size-md="6">
+                  <ion-item>
+                    <ion-label position="stacked"
+                      >{{
+                        getTranslation({ key: "cardExpandOptions.props.border.name" })
+                      }}
+                      (active)</ion-label
+                    >
+                    <ion-toggle v-model="playgroundState.borderActive" />
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col size="12" size-md="6">
+                  <ion-item>
+                    <ion-label position="stacked">Border type</ion-label>
+                    <ion-select v-model="playgroundState.borderType" interface="popover">
+                      <ion-select-option value="solid">Solid</ion-select-option>
+                      <ion-select-option value="animated">Animated</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </ion-col>
+
+                <ion-col size="12" size-md="6">
+                  <ion-item>
+                    <ion-label position="stacked">Border color</ion-label>
+                    <ion-select v-model="playgroundState.borderColor" interface="popover">
+                      <ion-select-option v-for="c in colors" :key="c" :value="c">{{
+                        c
+                      }}</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </template>
+
+          <template #preview>
+            <CardOptionsExpand
+              :expanded="playgroundState.expanded"
+              :border="{
+                active: playgroundState.borderActive,
+                type: playgroundState.borderType,
+                color: playgroundState.borderColor,
+              }"
+            >
+              <template #header>
+                <ion-item button @click="playgroundState.expanded = !playgroundState.expanded">
+                  <ion-label>Opciones</ion-label>
+                  <ion-icon
+                    slot="end"
+                    :icon="playgroundState.expanded ? chevronUpOutline : chevronDownOutline"
+                  />
+                </ion-item>
+              </template>
+
+              <template #content>
+                <ion-item button>
+                  <ion-label>Opción 1</ion-label>
+                </ion-item>
+
+                <ion-item button>
+                  <ion-label>Opción 2</ion-label>
+                </ion-item>
+              </template>
+            </CardOptionsExpand>
+          </template>
+        </ComponentPlayground>
+      </template>
+    </ComponentDocs>
+  </DocsPageLayout>
 </template>
 
 <script setup lang="ts">
-import DocsPageLayout from "./DocsPageLayout.vue"
-import { IonRow, IonCol, IonText, IonItem, IonCheckbox, IonLabel, IonToggle, IonSelect, IonSelectOption, IonGrid, IonIcon } from "@ionic/vue";
+import DocsPageLayout from "./DocsPageLayout.vue";
+import {
+  IonRow,
+  IonCol,
+  IonItem,
+  IonCheckbox,
+  IonLabel,
+  IonToggle,
+  IonSelect,
+  IonSelectOption,
+  IonGrid,
+  IonIcon,
+} from "@ionic/vue";
 import { computed, reactive, ref } from "vue";
 
 // components
@@ -356,8 +385,8 @@ import { CardOptionsExpand, CardCode } from "@dowar/ionic-extra-vue";
 import ComponentDocs from "./ComponentDocs.vue";
 import ComponentPlayground from "./ComponentPlayground.vue";
 import { logoVue, chevronUpOutline, chevronDownOutline } from "ionicons/icons";
-import snippetBasic from "./snippets/card-expand-border-basic.vue?raw"
-import snippetAnimated from "./snippets/card-expand-border-animated.vue?raw"
+import snippetBasic from "./snippets/card-expand-border-basic.vue?raw";
+import snippetAnimated from "./snippets/card-expand-border-animated.vue?raw";
 // end components
 
 // controllers
@@ -381,10 +410,20 @@ const cardBorderAnimatedExpanded = ref(false);
 const playgroundState = reactive({
   expanded: false,
   borderActive: false,
-  borderType: 'solid' as const,
-  borderColor: 'primary' as const,
+  borderType: "solid" as const,
+  borderColor: "primary" as const,
 });
-const colors = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'danger', 'light', 'medium', 'dark'];
+const colors = [
+  "primary",
+  "secondary",
+  "tertiary",
+  "success",
+  "warning",
+  "danger",
+  "light",
+  "medium",
+  "dark",
+];
 const playgroundCode = `<template>
   <CardOptionsExpand>
     <template #header>

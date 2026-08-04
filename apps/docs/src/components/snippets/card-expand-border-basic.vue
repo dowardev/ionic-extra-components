@@ -3,14 +3,22 @@
     <div>
       <ion-row>
         <ion-col>
-          <CardOptionsExpand
-            :expanded="phraseCardExpanded"
-          >
+          <CardOptionsExpand :expanded="phraseCardExpanded">
             <template #header>
-              <ion-row style="cursor: pointer" class="ion-padding" @click="phraseCardExpanded = !phraseCardExpanded">
-                <ion-col size="10"> Frase: </ion-col>
-                <ion-col size="2">{{ phraseSelected }}</ion-col>
-              </ion-row>
+              <ion-item
+                button
+                :aria-expanded="phraseCardExpanded"
+                lines="none"
+                @click="phraseCardExpanded = !phraseCardExpanded"
+                @keydown.enter.space.prevent="phraseCardExpanded = !phraseCardExpanded"
+              >
+                <ion-label>Frase: {{ phraseSelected }}</ion-label>
+                <ion-icon
+                  slot="end"
+                  :icon="phraseCardExpanded ? chevronUpOutline : chevronDownOutline"
+                  aria-hidden="true"
+                />
+              </ion-item>
             </template>
             <template #content>
               <ion-item button @click="phraseSelected = 'lorem'; phraseCardExpanded = false">
@@ -25,17 +33,34 @@
       </ion-row>
       <ion-row>
         <ion-col>
-          <CardOptionsExpand
-            :expanded="tasksCardExpanded"
-          >
+          <CardOptionsExpand :expanded="tasksCardExpanded">
             <template #header>
-              <ion-row style="cursor: pointer" class="ion-padding" @click="tasksCardExpanded = !tasksCardExpanded">
-                <ion-col size="10"> Tareas </ion-col>
-              </ion-row>
+              <ion-item
+                button
+                :aria-expanded="tasksCardExpanded"
+                lines="none"
+                @click="tasksCardExpanded = !tasksCardExpanded"
+                @keydown.enter.space.prevent="tasksCardExpanded = !tasksCardExpanded"
+              >
+                <ion-label>Tareas</ion-label>
+                <ion-icon
+                  slot="end"
+                  :icon="tasksCardExpanded ? chevronUpOutline : chevronDownOutline"
+                  aria-hidden="true"
+                />
+              </ion-item>
             </template>
             <template #content>
-              <ion-item v-for="(task, indexTask) in tasks" :key="indexTask" button @click="task.checked = !task.checked">
-                <ion-checkbox slot="start" :checked="task.checked"></ion-checkbox>
+              <ion-item
+                v-for="(task, indexTask) in tasks"
+                :key="indexTask"
+                lines="none"
+              >
+                <ion-checkbox
+                  slot="start"
+                  :checked="task.checked"
+                  @ion-change="task.checked = $event.detail.checked"
+                ></ion-checkbox>
                 <ion-label>{{ task.task }}</ion-label>
               </ion-item>
             </template>
@@ -47,7 +72,8 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonRow, IonCol, IonItem, IonLabel, IonCheckbox } from "@ionic/vue"
+import { IonPage, IonRow, IonCol, IonItem, IonLabel, IonCheckbox, IonIcon } from "@ionic/vue"
+import { chevronDownOutline, chevronUpOutline } from "ionicons/icons"
 import { CardOptionsExpand } from "@dowar/ionic-extra-vue"
 import { ref } from "vue"
 

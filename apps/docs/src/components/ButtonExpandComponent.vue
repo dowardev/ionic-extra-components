@@ -1,45 +1,26 @@
 <template>
   <DocsPageLayout>
-  <ComponentDocs :anatomy :props>
-    <template #introduction>
-      <ion-row>
-        <ion-col>
-          <p>
-            <ion-text>
-              <b>{{
-                getTranslation({ key: "buttonExpand.introduction.title" })
-              }}</b>
-              {{
-                getTranslation({ key: "buttonExpand.introduction.description" })
-              }}
-              expandirse
-            </ion-text>
-          </p>
-        </ion-col>
-      </ion-row>
-    </template>
+  <ComponentDocs
+    :anatomy
+    :props
+    :title="getTranslation({ key: 'buttonExpand.introduction.title' })"
+    :description="`${getTranslation({ key: 'buttonExpand.introduction.description' })} expandirse`"
+  >
 
     <template #examples>
       <!-- example -->
       <section>
         <!-- use -->
-        <ion-row>
-          <ion-col>
-            <h2>
-              {{ getTranslation({ key: "buttonExpand.examples.usage" }) }}
-            </h2>
-          </ion-col>
-        </ion-row>
+        <h2>
+          {{ getTranslation({ key: "buttonExpand.examples.usage" }) }}
+        </h2>
 
         <!-- basic -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{ getTranslation({ key: "buttonExpand.examples.default" }) }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{ getTranslation({ key: "buttonExpand.examples.default" }) }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <LoadButton
@@ -50,11 +31,11 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetDefault"
@@ -69,15 +50,12 @@
 
         <!-- color -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "buttonExpand.examples.color.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "buttonExpand.examples.color.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -93,6 +71,7 @@
                 <a
                   href="https://ionicframework.com/docs/theming/colors"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <p>
                     {{
@@ -113,7 +92,7 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <LoadButton
@@ -125,7 +104,7 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <LoadButton
@@ -137,11 +116,11 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetColor"
@@ -156,15 +135,12 @@
 
         <!-- mode -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "buttonExpand.examples.mode.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "buttonExpand.examples.mode.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -188,7 +164,7 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <LoadButton
@@ -200,11 +176,11 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetMode"
@@ -219,17 +195,14 @@
 
         <!-- disabled -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({
-                    key: "buttonExpand.examples.disabled.title",
-                  })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({
+                key: "buttonExpand.examples.disabled.title",
+              })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -249,11 +222,11 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetDisabled"
@@ -268,15 +241,12 @@
 
         <!-- fill -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "buttonExpand.examples.fill.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "buttonExpand.examples.fill.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -300,7 +270,7 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <LoadButton
@@ -312,7 +282,7 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <LoadButton
@@ -324,11 +294,11 @@
                   <ion-icon :icon="refreshOutline"></ion-icon>
                 </template>
 
-                <template #message>Hola mundo</template>
+                <template #message>{{ getTranslation({ key: "buttonExpand.examples.message" }) }}</template>
               </LoadButton>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetFill"
@@ -383,16 +353,21 @@
               </ion-col>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.shadow" checked-color="success">
-                    <ion-label>Shadow</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.shadow"
+                    label="Shadow"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.disabled" checked-color="danger">
-                    <ion-label>{{ getTranslation({ key: 'buttonExpand.props.disabled.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.disabled"
+                    checked-color="danger"
+                    :label="getTranslation({ key: 'buttonExpand.props.disabled.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -400,26 +375,28 @@
             <ion-row>
               <ion-col size="12" size-md="6">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.status" checked-color="success">
-                    <ion-label>Status (expandido)</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.status"
+                    :label="getTranslation({ key: 'buttonExpand.playground.statusExpanded' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
             </ion-row>
 
             <ion-item>
               <ion-label position="stacked">Slot icon-start</ion-label>
-              <ion-input v-model="playgroundState.iconStart" placeholder="refresh-outline" />
+              <ion-input v-model="playgroundState.iconStart" :placeholder="getTranslation({ key: 'buttonExpand.playground.iconStartPlaceholder' })" autocomplete="off" />
             </ion-item>
 
             <ion-item>
               <ion-label position="stacked">Slot message</ion-label>
-              <ion-input v-model="playgroundState.messageSlot" placeholder="Mensaje cuando está expandido" />
+              <ion-input v-model="playgroundState.messageSlot" :placeholder="getTranslation({ key: 'buttonExpand.playground.messageSlotPlaceholder' })" autocomplete="off" />
             </ion-item>
 
             <ion-item>
               <ion-label position="stacked">Slot icon-end</ion-label>
-              <ion-input v-model="playgroundState.iconEnd" placeholder="checkmark-outline" />
+              <ion-input v-model="playgroundState.iconEnd" :placeholder="getTranslation({ key: 'buttonExpand.playground.iconEndPlaceholder' })" autocomplete="off" />
             </ion-item>
           </ion-grid>
         </template>
@@ -455,7 +432,6 @@ import { computed, reactive, ref } from "vue";
 import {
   IonRow,
   IonCol,
-  IonText,
   IonIcon,
   IonItem,
   IonLabel,

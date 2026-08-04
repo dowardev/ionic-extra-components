@@ -1,5 +1,6 @@
 <template>
   <DocsPageLayout>
+    <div class="docs-main">
     <ion-row>
     <ion-col>
       <p>
@@ -20,7 +21,7 @@
 
       <ion-row>
         <ion-col>
-          <ion-card class="border-1">
+          <ion-card class="shadow1">
             <ion-card-content>
               <ion-segment
                 :value="instalationOptionSelected"
@@ -190,6 +191,7 @@
       </ion-row>
     </ion-col>
   </ion-row>
+  </div>
 </DocsPageLayout>
 </template>
 
@@ -250,3 +252,10 @@ function getTranslation(params: { key: string }) {
   return translationComponent.getTranslation({ key });
 }
 </script>
+
+<style scoped>
+.docs-main {
+  max-width: 860px;
+  margin: 0 auto;
+}
+</style>

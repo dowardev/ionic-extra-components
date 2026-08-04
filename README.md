@@ -110,6 +110,18 @@ pnpm lint
 
 See [DEPLOY.md](DEPLOY.md) for the full automated deployment and npm publishing process.
 
+### Translations (i18n)
+
+The docs site is translated with **lingo.dev** (AI-powered, source: `apps/docs/i18n/es.json`).
+Currently covered languages:
+
+- **es** — Spanish (source, always maintained in-repo)
+- **en** — English (auto-translated by lingo.dev to `apps/docs/i18n/en.json`)
+- **pt** — Portuguese (auto-translated by lingo.dev to `apps/docs/i18n/pt.json`)
+
+To sync strings after editing them, see the [i18n workflow](DEPLOY.md#i18n-workflow-lingodev)
+in DEPLOY.md (API key stored in a local `.env` as `LINGODOTDEV_API_KEY`).
+
 ---
 
 ## 📄 License

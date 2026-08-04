@@ -6,6 +6,7 @@
           <ion-menu-button
             menu="components-menu"
             :mode="platform"
+            aria-label="Abrir menú de componentes"
           ></ion-menu-button>
         </ion-buttons>
 
@@ -15,32 +16,37 @@
           <ion-button
             href="https://gitlab.com/dowardev/ionic-components-page"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Repositorio en GitLab"
           >
-            <ion-icon :icon="logoGitlab"></ion-icon>
+            <ion-icon :icon="logoGitlab" aria-hidden="true"></ion-icon>
           </ion-button>
 
-          <ion-button id="language-trigger">
-            <ion-icon :icon="languageOutline"></ion-icon>
+          <ion-button aria-label="Cambiar idioma" aria-haspopup="dialog" @click="openLanguagePopover">
+            <ion-icon :icon="languageOutline" aria-hidden="true"></ion-icon>
           </ion-button>
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
 
-    <ion-content class="ion-padding-horizontal">
+    <ion-content id="main-content" class="ion-padding-horizontal">
       <slot />
     </ion-content>
 
-    <ion-popover trigger="language-trigger">
-      <ion-content>
-        <CardOptionsExpand :expanded="cardLanguajeExpanded">
+    <ion-popover ref="languagePopoverRef" @did-dismiss="cardLanguageExpanded = false" aria-label="Selector de idioma">
+      <ion-content class="ion-no-padding">
+        <CardOptionsExpand :expanded="cardLanguageExpanded">
           <template #header>
             <ion-row
-              style="cursor: pointer"
-              class="ion-padding"
-              @click="cardLanguajeExpanded = !cardLanguajeExpanded"
+              class="ion-padding cursor-pointer"
+              role="button"
+              tabindex="0"
+              @click="cardLanguageExpanded = !cardLanguageExpanded"
+              @keydown.enter="cardLanguageExpanded = !cardLanguageExpanded"
+              @keydown.space.prevent="cardLanguageExpanded = !cardLanguageExpanded"
             >
-              <ion-col size="10"> Lenguaje: </ion-col>
-              <ion-col size="2"> {{ getLanguage() }}</ion-col>
+              <ion-col size="10">{{ getTranslation({ key: 'common.language' }) }}</ion-col>
+              <ion-col size="2">{{ getLanguage() }}</ion-col>
             </ion-row>
           </template>
 
@@ -48,23 +54,43 @@
             <ion-item
               :disabled="getLanguage() === 'es'"
               button
+              :aria-current="getLanguage() === 'es' ? 'page' : undefined"
               @click="
                 setLanguage({ lang: 'es' });
-                cardLanguajeExpanded = false;
+                cardLanguageExpanded = false;
+                dismissLanguagePopover();
               "
             >
               <ion-label>Español</ion-label>
+              <ion-icon v-if="getLanguage() === 'es'" slot="end" :icon="checkmarkOutline" color="success" aria-hidden="true"></ion-icon>
             </ion-item>
 
             <ion-item
               :disabled="getLanguage() === 'en'"
               button
+              :aria-current="getLanguage() === 'en' ? 'page' : undefined"
               @click="
                 setLanguage({ lang: 'en' });
-                cardLanguajeExpanded = false;
+                cardLanguageExpanded = false;
+                dismissLanguagePopover();
               "
             >
               <ion-label>English</ion-label>
+              <ion-icon v-if="getLanguage() === 'en'" slot="end" :icon="checkmarkOutline" color="success" aria-hidden="true"></ion-icon>
+            </ion-item>
+
+            <ion-item
+              :disabled="getLanguage() === 'pt'"
+              button
+              :aria-current="getLanguage() === 'pt' ? 'page' : undefined"
+              @click="
+                setLanguage({ lang: 'pt' });
+                cardLanguageExpanded = false;
+                dismissLanguagePopover();
+              "
+            >
+              <ion-label>Português</ion-label>
+              <ion-icon v-if="getLanguage() === 'pt'" slot="end" :icon="checkmarkOutline" color="success" aria-hidden="true"></ion-icon>
             </ion-item>
           </template>
         </CardOptionsExpand>
@@ -90,15 +116,41 @@ import {
   IonRow,
   IonCol,
 } from "@ionic/vue"
-import { logoGitlab, languageOutline } from "ionicons/icons"
+import { logoGitlab, languageOutline, checkmarkOutline } from "ionicons/icons"
 import { CardOptionsExpand } from "@dowar/ionic-extra-vue"
 import { ref } from "vue"
 import { useDocsPage } from "@/composables/useDocsPage"
 
 const { pageTitle, platform, getLanguage, setLanguage } = useDocsPage()
 
-const cardLanguajeExpanded = ref(false)
+const cardLanguageExpanded = ref(false)
+const languagePopoverRef = ref<InstanceType<typeof IonPopover> | null>(null)
+
+import TranslationComponent from "@/controllers/translationController"
+const translationComponent = new TranslationComponent()
+
+function getTranslation(params: { key: string }) {
+  const { key } = params
+  return translationComponent.getTranslation({ key })
+}
+
+async function openLanguagePopover(event: MouseEvent) {
+  await languagePopoverRef.value?.$el.present(event)
+}
+
+async function dismissLanguagePopover() {
+  await languagePopoverRef.value?.$el.dismiss()
+}
 </script>
 
+<style scoped>
+.cursor-pointer {
+  cursor: pointer;
+}
 
-
+.cursor-pointer:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+</style>

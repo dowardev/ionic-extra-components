@@ -29,11 +29,12 @@
   "buttonExpand": {
     "introduction": {
       "title": "Botón expandir",
-      "description": "agrega la funcionalidad a un ion-button para expandirse"
+      "description": "Extiende `ion-button` para revelar contenido bajo demanda. Combina un botón principal con un área expandible, ideal para filtros, menús secundarios o información complementaria."
     },
     "examples": {
       "usage": "Uso",
       "default": "Predeterminado",
+      "message": "Hola mundo",
       "color": {
         "title": "Color",
         "description": "Especifica el esquema de color del componente.",
@@ -98,16 +99,23 @@
         "description": "Este es el mensaje que se mostrará al hacer clic en el botón.",
         "name": "Mensaje"
       }
+    },
+    "playground": {
+      "statusExpanded": "Status (expandido)",
+      "iconStartPlaceholder": "refresh-outline",
+      "messageSlotPlaceholder": "Mensaje cuando está expandido",
+      "iconEndPlaceholder": "checkmark-outline"
     }
   },
   "cardAlert": {
     "introduction": {
       "title": "Card alert",
-      "description": "es una adaptación de una ion-card para diferentes tipos de alertas."
+      "description": "Adaptación de `ion-card` con propósito de alerta. Muestra mensajes contextuales con título, subtítulo, contenido e ícono opcional, soporta colores semánticos y los modos iOS/Material."
     },
     "examples": {
       "usage": "Uso",
       "default": "Básico",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
       "border": {
         "title": "Borde",
         "description": "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
@@ -130,6 +138,10 @@
         "attribute": "border",
         "type": "boolean",
         "default": "false"
+      },
+      "background": {
+        "name": "Fondo",
+        "description": "Controla si la alerta muestra un fondo de color."
       },
       "color": {
         "name": "Color",
@@ -178,12 +190,17 @@
         "description": "Establece el contenido de la alerta.",
         "name": "Contenido"
       }
+    },
+    "playground": {
+      "titlePlaceholder": "Título",
+      "subtitlePlaceholder": "Subtítulo",
+      "contentPlaceholder": "Contenido"
     }
   },
   "cardExpandOptions": {
     "introduction": {
       "title": "Card Options Expand",
-      "description": "permite crear tarjetas con opciones desplegables."
+      "description": "Tarjeta con opciones desplegables. Agrupa configuraciones alternativas dentro de un contenedor colapsable manteniendo la jerarquía visual."
     },
     "examples": {
       "usage": "Uso",
@@ -227,7 +244,7 @@
   "cardCode": {
     "introduction": {
       "title": "Card Code",
-      "description": "permite visualizar bloques de código con resaltado de sintaxis y formato optimizado mediante Prettier."
+      "description": "Bloque de código con resaltado de sintaxis y formato optimizado con Prettier. Soporta múltiples lenguajes, números de línea y varios métodos de presentación."
     },
     "examples": {
       "usage": "Uso",
@@ -332,6 +349,10 @@
         "type": "\"css\" ｜ \"default\" ｜ \"html\" ｜ \"javascript\" ｜ \"json\" ｜ \"php\" ｜ \"typescript\" ｜ \"vue\"",
         "default": "default"
       },
+      "lineNumbers": {
+        "name": "Números de línea",
+        "description": "Muestra los números de línea en el bloque de código."
+      },
       "prettierFormat": {
         "name": "Prettier Format",
         "description": "Habilita o deshabilita el formateador automático Prettier para el código ingresado. Cuando está activo, aplica las reglas de formato estándar para mejorar la legibilidad del código.",
@@ -358,12 +379,16 @@
         "description": "Este campo mostrará el código que debe renderizar el componente. Si no se proporciona, el componente permanecerá vacío. Es necesario que el contenido esté escapado.",
         "name": "Código"
       }
+    },
+    "playground": {
+      "codePlaceholder": "<b>Hola mundo</b>",
+      "languagePlaceholder": "html"
     }
   },
   "listComponent": {
     "introduction": {
       "title": "Lista / Tareas",
-      "description": "permite crear listas interactivas. Incluye modo lista simple (default) y modo tareas con checkboxes usando la prop mode='todo'."
+      "description": "Lista interactiva con dos modos: lista simple (por defecto) y lista de tareas con checkboxes (`mode='todo'`). Permite acciones por elemento y configuración flexible de inputs y botones."
     },
     "examples": {
       "usage": "Uso",
@@ -374,7 +399,8 @@
       "button": {
         "color": {
           "title": "Color del botón",
-          "description": "Especifica el esquema de color del botón mediante la propiedad color."
+          "description": "Especifica el esquema de color del botón mediante la propiedad color.",
+          "documentation": "Documentación de colores de botones de Ionic Framework"
         },
         "fill": {
           "title": "Relleno del botón",
@@ -443,6 +469,10 @@
         "description": "Lista de elementos con opciones de editar y eliminar.",
         "name": "Lista de elementos"
       }
+    },
+    "playground": {
+      "buttonTextPlaceholder": "Agregar",
+      "inputPlaceholder": "Escribe algo..."
     }
   },
   "componentDocs": {
@@ -484,7 +514,7 @@
   "actionSplitButton": {
     "introduction": {
       "title": "Action Split Button",
-      "description": "Botón dividido con menú desplegable: combinación de un botón principal y un botón secundario que abre un popover con opciones adicionales."
+      "description": "Botón dividido con menú desplegable. Combina una acción principal con un popover de opciones adicionales, útil cuando una tarea tiene variantes."
     },
     "examples": {
       "usage": "Uso",
@@ -596,6 +626,9 @@
         "description": "Contenido del popover desplegable al hacer clic en el botón secundario.",
         "name": "Contenido del popover"
       }
+    },
+    "playground": {
+      "labelPlaceholder": "Guardar"
     }
   },
   "pageTitles": {
@@ -642,6 +675,13 @@
     }
   },
   "common": {
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "language": "Idioma",
+    "copied": "Copiado al portapapeles",
+    "colorNames": {
+      "primary": "Primary",
+      "success": "Success",
+      "outline": "Outline"
+    }
   }
 }

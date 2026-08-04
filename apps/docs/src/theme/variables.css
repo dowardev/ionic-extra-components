@@ -1,6 +1,9 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
 
+@import './files/light.css';
+@import './files/dark.css';
+
 @font-face {
   font-family: "OpenSans-Regular";
   src: url("@/assets/fonts/open_sans/static/OpenSans/OpenSans-Regular.ttf");
@@ -18,23 +21,300 @@ http://ionicframework.com/docs/theming/ */
   src: url("@/assets/fonts/comfortaa/Comfortaa-Light.ttf");
 }
 
-/* cards */
+ 
+/* ============================================
+   COMPONENT: Docs Prop Cards
+   ============================================ */
+ion-card.docs-prop-card {
+  box-shadow:
+    var(--card-shadow-light) 0px 1px 3px 0px,
+    var(--card-shadow-heavy) 0px 0px 0px 1px;
+  background: var(--background-contrast);
+  border-radius: var(--border-radius-md);
+}
+
+/* Prop Table - Semantic <table> with natural column alignment
+   table-layout: auto lets browser size columns based on content.
+   th width: 1px + nowrap anchors the label column to its natural max-content width
+   so all cards share the same effective label width visually.
+*/
+.prop-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.prop-table th,
+.prop-table td {
+  vertical-align: text-top;
+  text-align: left;
+  line-height: 1.5;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  border-bottom: 1px solid var(--ion-background-color-step-150);
+}
+
+.prop-table th {
+  white-space: nowrap;
+  width: 1px;
+  padding: 0 12px 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: var(--ion-text-color-step-500);
+}
+
+.prop-table td {
+  padding: 0 0 8px 0;
+  word-break: break-word;
+  color: var(--ion-text-color);
+}
+
+.prop-table tr:last-child th,
+.prop-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Prop name header - full width with copy button */
+.prop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--ion-background-color-step-200);
+}
+
+.prop-header .prop-name,
+.prop-header ion-card-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ion-text-color);
+  margin: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Code inline styling */
+.prop-table code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  background: var(--ion-background-color-step-100);
+  padding: 2px 6px;
+  border-radius: var(--border-radius-sm);
+}
+
+.prop-type {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+/* Copy button - more visible */
+.prop-copy-btn {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  height: 28px;
+  min-width: 28px;
+  font-size: 0.75rem;
+  opacity: 0.5;
+  border-radius: var(--border-radius-sm);
+  transition: opacity var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.prop-copy-btn:hover {
+  opacity: 1;
+  background: var(--ion-background-color-step-200);
+}
+
+.prop-copy-btn:focus-visible {
+  opacity: 1;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ion-color-primary);
+  background: var(--ion-background-color-step-200);
+}
+
+.prop-copy-btn.ion-activated {
+  opacity: 1;
+  color: var(--ion-color-success);
+  background: rgba(var(--ion-color-success-rgb), 0.1);
+}
+
+/* Muted text */
+.text-muted {
+  color: var(--ion-text-color-step-400);
+  font-style: italic;
+}
+
+/* ============================================
+   RESPONSIVE: Mobile stack layout - convert <table> rows to stacked blocks
+   ============================================ */
+@media (max-width: 599px) {
+  .prop-table,
+  .prop-table tbody,
+  .prop-table tr,
+  .prop-table th,
+  .prop-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .prop-table th {
+    padding: 0;
+    margin-top: var(--space-xs);
+    white-space: normal;
+  }
+
+  .prop-table td {
+    padding: 2px 0 var(--space-xs) 0;
+  }
+
+  .prop-table tr {
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--ion-background-color-step-150);
+  }
+
+  .prop-table tr:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .prop-header {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ============================================
+   UTILITIES (from oneSpend)
+   ============================================ */
+
+/* Card variants */
 ion-card.no-shadow {
   box-shadow: none;
 }
-ion-card.border-1 {
+
+ion-card.shadow1 {
   box-shadow:
-    rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+    var(--card-shadow-light) 0px 1px 3px 0px,
+    var(--card-shadow-heavy) 0px 0px 0px 1px;
+  background: var(--background-contrast) !important;
 }
 
-/* ion-items */
+ion-card.shadow2 {
+  box-shadow: var(--card-shadow-subtle) 0px 0px 0px 1px;
+  background: var(--background-contrast) !important;
+}
+
+/* Ion-item utilities */
 ion-item {
-  border-radius: 4px;
+  border-radius: var(--border-radius-sm);
+}
+
+ion-item.transparent,
+ion-item-divider.transparent {
+  --background: transparent;
+}
+
+ion-item.border-rounded {
+  border-radius: var(--border-radius-md);
+}
+
+/* Ion-list utilities */
+ion-list.transparent {
+  background: transparent;
+}
+
+ion-list > div.list-content {
+  border: 1px solid var(--ion-background-color-step-200);
+  border-radius: var(--border-radius-md);
+  margin: var(--space-sm);
+  background: var(--background-contrast);
+}
+
+/* Ion-button utilities */
+ion-button.no-shadow {
+  --box-shadow: none !important;
+}
+
+/* HR */
+hr {
+  border-top: 1px solid var(--ion-background-color-step-200);
 }
 
 hr.style1 {
-  /* border-top: 1px solid var(--ion-background-color-step-50); */
-  border-top: 1px solid #b3b4b7;
+  border-top: 1px solid var(--ion-background-color-step-200);
   width: 100%;
+}
+
+/* Border color utilities */
+.border-primary {
+  border: 1px solid var(--ion-color-primary);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-secondary {
+  border: 1px solid var(--ion-color-secondary);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-tertiary {
+  border: 1px solid var(--ion-color-tertiary);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-success {
+  border: 1px solid var(--ion-color-success);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-warning {
+  border: 1px solid var(--ion-color-warning);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-danger {
+  border: 1px solid var(--ion-color-danger);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-light {
+  border: 1px solid var(--ion-color-light);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-medium {
+  border: 1px solid var(--ion-color-medium);
+  border-radius: var(--border-radius-sm);
+}
+
+.border-dark {
+  border: 1px solid var(--ion-color-dark);
+  border-radius: var(--border-radius-sm);
+}
+
+/* Validation error */
+.validation-error {
+  color: var(--ion-color-danger);
+  font-size: 0.85em;
+  padding-left: 16px;
+  margin-top: 4px;
+}
+
+/* Main card content height helper */
+.main-card-content {
+  height: calc(100dvh - 80px);
+}
+
+/* Fade transition */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-fast);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }

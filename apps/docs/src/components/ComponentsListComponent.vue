@@ -1,134 +1,83 @@
 <template>
-  <ion-row>
-    <ion-col>
-      <ion-item style="background: transparent" lines="full">
-        <ion-select
-          interface="popover"
-          :label="getTranslation({ key: 'menu.framework-selector.main-label' })"
-          value="vue"
-        >
-          <ion-select-option value="vue"> Vue </ion-select-option>
-          <ion-select-option disabled value="angular">
-            Angular
-          </ion-select-option>
-          <ion-select-option disabled value="react"> React</ion-select-option>
-        </ion-select>
-      </ion-item>
-    </ion-col>
-  </ion-row>
-
-  <PackageVersionSelector />
-
-  <ion-row>
-    <ion-col>
-      <!-- introduction -->
-      <div
-        :class="{
-          'menu-option-selected': $route.name == 'IntroComponent',
-        }"
-      >
-        <ion-item
-          button
-          lines="none"
-          @click="$router.push({ name: 'IntroComponent' })"
-        >
-          <ion-label>{{
-            getTranslation({ key: "menu.introduccion" })
-          }}</ion-label>
+  <nav class="components-nav" aria-label="Navegación de componentes">
+    <ion-row>
+      <ion-col>
+        <ion-item class="framework-selector" lines="full">
+          <ion-select
+            interface="popover"
+            :label="getTranslation({ key: 'menu.framework-selector.main-label' })"
+            value="vue"
+            aria-label="Seleccionar framework"
+          >
+            <ion-select-option value="vue">Vue</ion-select-option>
+            <ion-select-option disabled value="angular">Angular</ion-select-option>
+            <ion-select-option disabled value="react">React</ion-select-option>
+          </ion-select>
         </ion-item>
-      </div>
+      </ion-col>
+    </ion-row>
 
-      <!-- button expand -->
-      <div
-        :class="{
-          'menu-option-selected': $route.name == 'ButtonExpandComponent',
-        }"
-      >
-        <ion-item
-          button
-          lines="none"
-          @click="$router.push({ name: 'ButtonExpandComponent' })"
-        >
-          <ion-label>Button Expand</ion-label>
-        </ion-item>
-      </div>
+    <PackageVersionSelector />
 
-      <!-- card alert -->
-      <div
-        :class="{
-          'menu-option-selected': $route.name == 'CardAlertComponent',
-        }"
-      >
-        <ion-item
-          button
-          lines="none"
-          @click="$router.push({ name: 'CardAlertComponent' })"
-        >
-          <ion-label>Card Alert</ion-label>
-        </ion-item>
-      </div>
+    <ion-list class="ion-margin-top" lines="none">
+      <ion-list-header>
+        <ion-label>{{ getTranslation({ key: 'menu.introduccion' }) }}</ion-label>
+      </ion-list-header>
 
-      <!-- Card expand -->
-      <div
-        :class="{
-          'menu-option-selected': $route.name == 'CardExpandOptions',
-        }"
-      >
-        <ion-item
-          button
-          lines="none"
-          @click="$router.push({ name: 'CardExpandOptions' })"
-        >
-          <ion-label>Card options expand</ion-label>
-        </ion-item>
-      </div>
+      <ComponentNavItem
+        :to="{ name: 'IntroComponent' }"
+        :icon="homeOutline"
+        :label="getTranslation({ key: 'menu.introduccion' })"
+        :is-active="$route.name === 'IntroComponent'"
+      />
 
-      <!-- Card code -->
-      <div
-        :class="{
-          'menu-option-selected': $route.name == 'CardCode',
-        }"
-      >
-        <ion-item
-          button
-          lines="none"
-          @click="$router.push({ name: 'CardCode' })"
-        >
-          <ion-label>Card code</ion-label>
-        </ion-item>
-      </div>
+      <ion-list-header>
+        <ion-label>Componentes</ion-label>
+      </ion-list-header>
 
-      <!-- List / Todo -->
-      <div
-        :class="{
-          'menu-option-selected': $route.name == 'ListComponent',
-        }"
-      >
-        <ion-item
-          button
-          lines="none"
-          @click="$router.push({ name: 'ListComponent' })"
-        >
-          <ion-label>List / Todo</ion-label>
-        </ion-item>
-      </div>
+      <ComponentNavItem
+        :to="{ name: 'ButtonExpandComponent' }"
+        :icon="expandOutline"
+        :label="getTranslation({ key: 'pageTitles.buttonExpand' })"
+        :is-active="$route.name === 'ButtonExpandComponent'"
+      />
 
-      <!-- Action Split Button -->
-      <div
-        :class="{
-          'menu-option-selected': $route.name == 'ActionSplitButtonComponent',
-        }"
-      >
-        <ion-item
-          button
-          lines="none"
-          @click="$router.push({ name: 'ActionSplitButtonComponent' })"
-        >
-          <ion-label>Action Split Button</ion-label>
-        </ion-item>
-      </div>
-    </ion-col>
-  </ion-row>
+      <ComponentNavItem
+        :to="{ name: 'CardAlertComponent' }"
+        :icon="alertCircleOutline"
+        :label="getTranslation({ key: 'pageTitles.cardAlert' })"
+        :is-active="$route.name === 'CardAlertComponent'"
+      />
+
+      <ComponentNavItem
+        :to="{ name: 'CardExpandOptions' }"
+        :icon="menuOutline"
+        :label="getTranslation({ key: 'pageTitles.cardExpandOptions' })"
+        :is-active="$route.name === 'CardExpandOptions'"
+      />
+
+      <ComponentNavItem
+        :to="{ name: 'CardCode' }"
+        :icon="codeOutline"
+        :label="getTranslation({ key: 'pageTitles.cardCode' })"
+        :is-active="$route.name === 'CardCode'"
+      />
+
+      <ComponentNavItem
+        :to="{ name: 'ListComponent' }"
+        :icon="listOutline"
+        :label="getTranslation({ key: 'pageTitles.listComponent' })"
+        :is-active="$route.name === 'ListComponent'"
+      />
+
+      <ComponentNavItem
+        :to="{ name: 'ActionSplitButtonComponent' }"
+        :icon="appsOutline"
+        :label="getTranslation({ key: 'pageTitles.actionSplitButton' })"
+        :is-active="$route.name === 'ActionSplitButtonComponent'"
+      />
+    </ion-list>
+  </nav>
 </template>
 
 <script setup lang="ts">
@@ -139,39 +88,49 @@ import {
   IonRow,
   IonSelect,
   IonSelectOption,
+  IonList,
+  IonListHeader,
 } from "@ionic/vue";
-// Removed unused "useI18n" import
+import { homeOutline, expandOutline, alertCircleOutline, menuOutline, codeOutline, listOutline, appsOutline } from "ionicons/icons";
 
 // 3. Child components
 import PackageVersionSelector from "@/components/PackageVersionSelector.vue"
+import ComponentNavItem from "./ComponentNavItem.vue"
 
 // controllers
 import TranslationComponent from "@/controllers/translationController";
 const translationComponent = new TranslationComponent();
-// end controllers
 
 // functions
 function getTranslation(params: { key: string }) {
-  const { key } = params;
-  return translationComponent.getTranslation({ key });
+  const { key } = params
+  return translationComponent.getTranslation({ key })
 }
 </script>
 
 <style scoped>
-.menu-option-selected {
-  border-left: 6px solid var(--ion-color-secondary);
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
-  transition: border-left 0.4s ease-in-out;
+.components-nav {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.menu-option-selected > ion-item {
-  --background: var(--ion-color-primary-background-hover);
-  transition: background 0.4s ease-in-out;
+.framework-selector {
+  --background: transparent;
 }
 
-.menu-option-selected > ion-item > ion-label {
-  color: var(--ion-color-secondary);
-  transition: color 0.4s ease-in-out;
+ion-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+ion-list-header {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  color: var(--ion-text-color-step-400);
 }
 </style>

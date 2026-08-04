@@ -70,3 +70,8 @@ i18n.cache
 # Local AI runtime state
 .atl/
 .codegraph/
+
+# Local environment (Lingo.dev token)
+.env
+.env.*
+!.env.example
