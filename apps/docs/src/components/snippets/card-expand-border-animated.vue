@@ -8,13 +8,32 @@
             :expanded="cardBorderSolidExpanded"
           >
             <template #header>
-              <ion-row style="cursor: pointer" class="ion-padding" @click="cardBorderSolidExpanded = !cardBorderSolidExpanded">
-                <ion-col size="10"> Tareas </ion-col>
-              </ion-row>
+              <ion-item
+                button
+                :aria-expanded="cardBorderSolidExpanded"
+                lines="none"
+                @click="cardBorderSolidExpanded = !cardBorderSolidExpanded"
+                @keydown.enter.space.prevent="cardBorderSolidExpanded = !cardBorderSolidExpanded"
+              >
+                <ion-label>Tareas</ion-label>
+                <ion-icon
+                  slot="end"
+                  :icon="cardBorderSolidExpanded ? chevronUpOutline : chevronDownOutline"
+                  aria-hidden="true"
+                />
+              </ion-item>
             </template>
             <template #content>
-              <ion-item v-for="(task, indexTask) in tasks" :key="indexTask" button @click="task.checked = !task.checked">
-                <ion-checkbox slot="start" :checked="task.checked"></ion-checkbox>
+              <ion-item
+                v-for="(task, indexTask) in tasks"
+                :key="indexTask"
+                lines="none"
+              >
+                <ion-checkbox
+                  slot="start"
+                  :checked="task.checked"
+                  @ion-change="task.checked = $event.detail.checked"
+                ></ion-checkbox>
                 <ion-label>{{ task.task }}</ion-label>
               </ion-item>
             </template>
@@ -28,9 +47,21 @@
             :border="{ active: cardBorderAnimatedExpanded, type: 'animated', color: 'danger' }"
           >
             <template #header>
-              <ion-item button :lines="cardBorderAnimatedExpanded ? 'full' : 'none'"
-                @click="cardBorderAnimatedExpanded = !cardBorderAnimatedExpanded">
+              <ion-item
+                button
+                :aria-expanded="cardBorderAnimatedExpanded"
+                :lines="cardBorderAnimatedExpanded ? 'full' : 'none'"
+                @click="cardBorderAnimatedExpanded = !cardBorderAnimatedExpanded"
+                @keydown.enter.space.prevent="
+                  cardBorderAnimatedExpanded = !cardBorderAnimatedExpanded
+                "
+              >
                 <ion-label>Continuar?</ion-label>
+                <ion-icon
+                  slot="end"
+                  :icon="cardBorderAnimatedExpanded ? chevronUpOutline : chevronDownOutline"
+                  aria-hidden="true"
+                />
               </ion-item>
             </template>
             <template #content>
@@ -49,7 +80,8 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonRow, IonCol, IonItem, IonLabel, IonCheckbox } from "@ionic/vue"
+import { IonPage, IonRow, IonCol, IonItem, IonLabel, IonCheckbox, IonIcon } from "@ionic/vue"
+import { chevronDownOutline, chevronUpOutline } from "ionicons/icons"
 import { CardOptionsExpand } from "@dowar/ionic-extra-vue"
 import { ref } from "vue"
 

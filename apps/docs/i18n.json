@@ -3,7 +3,8 @@
   "locale": {
     "source": "es",
     "targets": [
-      "en"
+      "en",
+      "pt"
     ]
   },
   "buckets": {

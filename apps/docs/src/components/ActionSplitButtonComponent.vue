@@ -1,41 +1,23 @@
 <template>
   <DocsPageLayout>
-  <ComponentDocs :anatomy :props>
-    <template #introduction>
-      <ion-row>
-        <ion-col>
-          <p>
-            <ion-text>
-              <b>{{
-                getTranslation({ key: "actionSplitButton.introduction.title" })
-              }}</b>
-              {{
-                getTranslation({ key: "actionSplitButton.introduction.description" })
-              }}
-            </ion-text>
-          </p>
-        </ion-col>
-      </ion-row>
-    </template>
+  <ComponentDocs
+    :anatomy
+    :props
+    :title="getTranslation({ key: 'actionSplitButton.introduction.title' })"
+    :description="getTranslation({ key: 'actionSplitButton.introduction.description' })"
+  >
 
     <template #examples>
       <section>
-        <ion-row>
-          <ion-col>
-            <h2>
-              {{ getTranslation({ key: "actionSplitButton.examples.usage" }) }}
-            </h2>
-          </ion-col>
-        </ion-row>
+        <h2>
+          {{ getTranslation({ key: "actionSplitButton.examples.usage" }) }}
+        </h2>
 
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{ getTranslation({ key: "actionSplitButton.examples.default" }) }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{ getTranslation({ key: "actionSplitButton.examples.default" }) }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <ActionSplitButton :label="getTranslation({ key: 'actionSplitButton.examples.defaultOptions.save' })" @click="handleClick">
@@ -47,7 +29,7 @@
                 </template>
               </ActionSplitButton>
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetDefault"
@@ -61,15 +43,12 @@
         </section>
 
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "actionSplitButton.examples.color.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "actionSplitButton.examples.color.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -85,6 +64,7 @@
                 <a
                   href="https://ionicframework.com/docs/theming/colors"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <p>
                     {{
@@ -96,7 +76,7 @@
                 </a>
               </section>
 
-              <ActionSplitButton label="Primary" color="primary" @click="handleClick">
+              <ActionSplitButton :label="getTranslation({ key: 'common.colorNames.primary' })" color="primary" @click="handleClick">
                 <template #popover-content>
                   <ion-list>
                     <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
@@ -104,7 +84,7 @@
                 </template>
               </ActionSplitButton>
 
-              <ActionSplitButton label="Success" color="success" @click="handleClick">
+              <ActionSplitButton :label="getTranslation({ key: 'common.colorNames.success' })" color="success" @click="handleClick">
                 <template #popover-content>
                   <ion-list>
                     <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
@@ -120,7 +100,7 @@
                 </template>
               </ActionSplitButton>
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetColor"
@@ -134,15 +114,12 @@
         </section>
 
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "actionSplitButton.examples.fill.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "actionSplitButton.examples.fill.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -165,7 +142,7 @@
                 </template>
               </ActionSplitButton>
 
-              <ActionSplitButton label="Outline" fill="outline" @click="handleClick">
+              <ActionSplitButton :label="getTranslation({ key: 'common.colorNames.outline' })" fill="outline" @click="handleClick">
                 <template #popover-content>
                   <ion-list>
                     <ion-item button>{{ getTranslation({ key: 'actionSplitButton.examples.defaultOptions.option' }) }}</ion-item>
@@ -181,7 +158,7 @@
                 </template>
               </ActionSplitButton>
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetFill"
@@ -195,15 +172,12 @@
         </section>
 
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "actionSplitButton.examples.disabled.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "actionSplitButton.examples.disabled.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -230,7 +204,7 @@
                 </template>
               </ActionSplitButton>
 
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetDisabled"
@@ -263,7 +237,7 @@
               <ion-col size="12" size-md="6">
                 <ion-item>
                   <ion-label position="stacked">{{ getTranslation({ key: 'actionSplitButton.props.label.name' }) }}</ion-label>
-                  <ion-input v-model="playgroundState.label" placeholder="Guardar" />
+                  <ion-input v-model="playgroundState.label" :placeholder="getTranslation({ key: 'actionSplitButton.playground.labelPlaceholder' })" autocomplete="off" />
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -313,9 +287,12 @@
               </ion-col>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.disabled" checked-color="danger">
-                    <ion-label>{{ getTranslation({ key: 'actionSplitButton.props.disabled.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.disabled"
+                    checked-color="danger"
+                    :label="getTranslation({ key: 'actionSplitButton.props.disabled.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -354,7 +331,6 @@ import { computed, reactive } from "vue";
 import {
   IonRow,
   IonCol,
-  IonText,
   IonIcon,
   IonList,
   IonItem,

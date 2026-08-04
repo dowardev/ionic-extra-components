@@ -2,6 +2,37 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [Unreleased]
+
+### Added
+
+- Portuguese (pt) translations for the docs site with `pt` locale support in i18n and language switching
+- `ComponentNavItem`: accessible sidebar navigation item with active state and `aria-current`
+- Split theme into separate `light.css` and `dark.css` files under `theme/files/`
+
+### Changed
+
+- Migrated docs translations from Crowdin to lingo.dev with file-based project configuration
+- Improved UI/UX and accessibility of the docs site
+- Restyled component intro header and rewrote component descriptions
+
+### Fixed
+
+- Removed shadow from code cards and fixed language popover reopening
+- Fixed stray closing tags and improved semantics, accessibility, and i18n usage across component pages:
+  - Keyboard-accessible expandable headers (`aria-expanded`, Enter/Space handlers, chevron icons)
+  - Checkbox groups toggled via `@ion-change` instead of click on the wrapping item
+  - `prefers-reduced-motion` respected for transition animations
+  - Loose `ion-card-header` blocks replaced with semantic headings
+  - Removed unnecessary `ion-row`/`ion-col` header wrappers and duplicate toggle labels
+  - Removed misleading `checked-color="success"` from non-status toggles
+  - i18n keys for component labels and playground placeholders
+- Propagated accessible expandable-header patterns to `card-expand` snippets
+
+### Security
+
+- Added `rel="noopener noreferrer"` to external links opened in a new tab
+
 ## 0.8.1 (2026-07-29)
 
 ### Fixed

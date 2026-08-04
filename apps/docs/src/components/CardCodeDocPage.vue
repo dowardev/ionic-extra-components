@@ -1,38 +1,21 @@
 <template>
   <DocsPageLayout>
-  <ComponentDocs :props="props" :anatomy="anatomy">
-    <!-- Introduction -->
-    <template #introduction>
-      <ion-row>
-        <ion-col>
-          <p>
-            <ion-text>
-              <b>{{
-                getTranslation({ key: "cardCode.introduction.title" })
-              }}</b>
-              {{ getTranslation({ key: "cardCode.introduction.description" }) }}
-            </ion-text>
-          </p>
-        </ion-col>
-      </ion-row>
-    </template>
+  <ComponentDocs
+    :props="props"
+    :anatomy="anatomy"
+    :title="getTranslation({ key: 'cardCode.introduction.title' })"
+    :description="getTranslation({ key: 'cardCode.introduction.description' })"
+  >
 
     <template #examples>
       <section>
         <!-- Usage -->
-        <ion-row>
-          <ion-col>
-            <h2>{{ getTranslation({ key: "cardCode.examples.usage" }) }}</h2>
-          </ion-col>
-        </ion-row>
+        <h2>{{ getTranslation({ key: "cardCode.examples.usage" }) }}</h2>
 
         <!-- Default -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "cardCode.examples.default" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "cardCode.examples.default" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <CardCode language="html" :code='`<b>Hola mundo</b>`'>
@@ -45,7 +28,7 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
-                :code="snippetDefault">
+                :code="snippetDefault"
               >
                 <template #icon>
                   <ion-icon :icon="logoVue"> </ion-icon>
@@ -57,11 +40,8 @@
 
         <!-- Border -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "cardCode.examples.border.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "cardCode.examples.border.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <p>
@@ -76,6 +56,7 @@
               <a
                 href="https://ionicframework.com/docs/theming/colors"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <p>
                   {{
@@ -108,7 +89,7 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
-                :code="snippetBorder">
+                :code="snippetBorder"
               >
                 <template #icon>
                   <ion-icon :icon="logoVue"> </ion-icon>
@@ -120,11 +101,8 @@
 
         <!-- Background -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "cardCode.examples.background.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "cardCode.examples.background.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <p>
@@ -139,6 +117,7 @@
               <a
                 href="https://ionicframework.com/docs/theming/colors"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <p>
                   {{
@@ -171,7 +150,7 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
-                :code="snippetBackground">
+                :code="snippetBackground"
               >
                 <template #icon>
                   <ion-icon :icon="logoVue"> </ion-icon>
@@ -183,11 +162,8 @@
 
         <!-- Code -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "cardCode.examples.code.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "cardCode.examples.code.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <p>
@@ -243,7 +219,7 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
-                :code="snippetCodeProp">
+                :code="snippetCodeProp"
               >
                 <template #icon>
                   <ion-icon :icon="logoVue"> </ion-icon>
@@ -255,11 +231,8 @@
 
         <!-- Shadow -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "cardCode.examples.shadow.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "cardCode.examples.shadow.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <p>
@@ -288,7 +261,7 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
-                :code="snippetShadow">
+                :code="snippetShadow"
               >
                 <template #icon>
                   <ion-icon :icon="logoVue"> </ion-icon>
@@ -300,11 +273,8 @@
 
         <!-- Syntax highlighting -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "cardCode.examples.syntaxHighlighting.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "cardCode.examples.syntaxHighlighting.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <CardAlert color="warning" :shadow="false">
@@ -334,11 +304,8 @@
 
         <!-- How to pass code -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>{{ getTranslation({ key: "cardCode.examples.codePassMethods.title" }) }}</h3>
-            </ion-col>
-          </ion-row>
+          <h3>{{ getTranslation({ key: "cardCode.examples.codePassMethods.title" }) }}</h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -350,11 +317,9 @@
               </section>
 
               <!-- Inline -->
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+              <h3 class="example-subsection">
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.title" }) }}
+              </h3>
               <p>
                 <ion-text>
                   {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.description" }) }}
@@ -368,11 +333,9 @@
               </CardCode>
 
               <!-- Const -->
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+              <h3 class="example-subsection">
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.title" }) }}
+              </h3>
               <p>
                 <ion-text>
                   {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.description" }) }}
@@ -386,11 +349,9 @@
               </CardCode>
 
               <!-- ?raw import -->
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+              <h3 class="example-subsection">
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.title" }) }}
+              </h3>
               <p>
                 <ion-text>
                   {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.description" }) }}
@@ -404,11 +365,9 @@
               </CardCode>
 
               <!-- Computed -->
-              <ion-card-header>
-                <ion-card-title>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.title" }) }}
-                </ion-card-title>
-              </ion-card-header>
+              <h3 class="example-subsection">
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.title" }) }}
+              </h3>
               <p>
                 <ion-text>
                   {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.description" }) }}
@@ -444,30 +403,36 @@
               <ion-col size="12" size-md="6">
                 <ion-item>
                   <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.language.name' }) }}</ion-label>
-                  <ion-input v-model="playgroundState.language" placeholder="html" />
+                  <ion-input v-model="playgroundState.language" :placeholder="getTranslation({ key: 'cardCode.playground.languagePlaceholder' })" autocomplete="off" />
                 </ion-item>
               </ion-col>
             </ion-row>
             <ion-row>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.border" checked-color="success">
-                    <ion-label>{{ getTranslation({ key: 'cardCode.props.border.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.border"
+                    :label="getTranslation({ key: 'cardCode.props.border.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.shadow" checked-color="success">
-                    <ion-label>{{ getTranslation({ key: 'cardCode.props.shadow.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.shadow"
+                    :label="getTranslation({ key: 'cardCode.props.shadow.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.background" checked-color="success">
-                    <ion-label>{{ getTranslation({ key: 'cardCode.props.background.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.background"
+                    :label="getTranslation({ key: 'cardCode.props.background.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -482,15 +447,17 @@
               </ion-col>
               <ion-col size="12" size-md="6">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.lineNumbers" checked-color="success">
-                    <ion-label>{{ getTranslation({ key: 'cardCode.props.lineNumbers.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.lineNumbers"
+                    :label="getTranslation({ key: 'cardCode.props.lineNumbers.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
             </ion-row>
             <ion-item>
               <ion-label position="stacked">{{ getTranslation({ key: 'cardCode.props.code.name' }) }}</ion-label>
-              <ion-textarea v-model="playgroundState.code" placeholder="<b>Hola mundo</b>" :rows="3" />
+              <ion-textarea v-model="playgroundState.code" :placeholder="getTranslation({ key: 'cardCode.playground.codePlaceholder' })" :rows="3" autocomplete="off" />
             </ion-item>
           </ion-grid>
         </template>
@@ -523,9 +490,6 @@ import { informationOutline, informationCircleOutline, logoHtml5, logoVue } from
 import {
   IonRow,
   IonCol,
-  IonText,
-  IonCardHeader,
-  IonCardTitle,
   IonIcon,
   IonToggle,
   IonSelect,
@@ -707,5 +671,12 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .example-section {
   margin-bottom: 32px;
+}
+
+.example-subsection {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 </style>

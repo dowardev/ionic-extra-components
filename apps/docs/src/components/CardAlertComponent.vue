@@ -1,42 +1,24 @@
 <template>
   <DocsPageLayout>
-  <ComponentDocs :anatomy="anatomy" :props="props">
-    <template #introduction>
-      <ion-row>
-        <ion-col>
-          <p>
-            <ion-text>
-              <b>{{
-                getTranslation({ key: "cardAlert.introduction.title" })
-              }}</b>
-              {{
-                getTranslation({ key: "cardAlert.introduction.description" })
-              }}
-            </ion-text>
-          </p>
-        </ion-col>
-      </ion-row>
-    </template>
+  <ComponentDocs
+    :anatomy="anatomy"
+    :props="props"
+    :title="getTranslation({ key: 'cardAlert.introduction.title' })"
+    :description="getTranslation({ key: 'cardAlert.introduction.description' })"
+  >
 
     <template #examples>
       <!-- example -->
       <section>
         <!-- use -->
-        <ion-row>
-          <ion-col>
-            <h2>{{ getTranslation({ key: "cardAlert.examples.usage" }) }}</h2>
-          </ion-col>
-        </ion-row>
+        <h2>{{ getTranslation({ key: "cardAlert.examples.usage" }) }}</h2>
 
         <!-- basic -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{ getTranslation({ key: "cardAlert.examples.default" }) }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{ getTranslation({ key: "cardAlert.examples.default" }) }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <CardAlert>
@@ -47,15 +29,12 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetDefault"
@@ -70,15 +49,12 @@
 
         <!-- border -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "cardAlert.examples.border.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "cardAlert.examples.border.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -99,6 +75,7 @@
                     })
                   "
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <p>
                     {{
@@ -118,10 +95,7 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
@@ -133,10 +107,7 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
@@ -148,15 +119,12 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetBorder"
@@ -171,15 +139,12 @@
 
         <!-- color -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{
-                  getTranslation({ key: "cardAlert.examples.color.title" })
-                }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{
+              getTranslation({ key: "cardAlert.examples.color.title" })
+            }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -200,6 +165,7 @@
                     })
                   "
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <p>
                     {{
@@ -219,10 +185,7 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
@@ -234,10 +197,7 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
@@ -249,15 +209,12 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetBackground"
@@ -272,13 +229,10 @@
 
         <!-- mode -->
         <section class="example-section">
-          <ion-row>
-            <ion-col>
-              <h3>
-                {{ getTranslation({ key: "cardAlert.examples.mode.title" }) }}
-              </h3>
-            </ion-col>
-          </ion-row>
+          <h3>
+            {{ getTranslation({ key: "cardAlert.examples.mode.title" }) }}
+          </h3>
+
           <ion-row>
             <ion-col>
               <section class="sect-component-description">
@@ -301,10 +255,7 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
@@ -316,15 +267,12 @@
                 <template #title>Hola </template>
                 <template #sub-title>Mundo</template>
                 <template #content>
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                  Aliquid quod autem, consequatur inventore quidem minus non
-                  culpa nulla fugit quaerat ab, at qui, nesciunt ducimus
-                  consectetur illo reiciendis incidunt totam.
+                  {{ getTranslation({ key: "cardAlert.examples.body" }) }}
                 </template>
               </CardAlert>
 
               <!-- code -->
-              <CardCode
+              <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
                 :code="snippetMode"
@@ -367,16 +315,20 @@
             <ion-row>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.border" checked-color="success">
-                    <ion-label>{{ getTranslation({ key: 'cardAlert.props.border.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.border"
+                    :label="getTranslation({ key: 'cardAlert.props.border.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
               <ion-col size="12" size-md="4">
                 <ion-item>
-                  <ion-toggle v-model="playgroundState.background" checked-color="success">
-                    <ion-label>{{ getTranslation({ key: 'cardAlert.props.background.name' }) }}</ion-label>
-                  </ion-toggle>
+                  <ion-toggle
+                    v-model="playgroundState.background"
+                    :label="getTranslation({ key: 'cardAlert.props.background.name' })"
+                    label-placement="end"
+                  />
                 </ion-item>
               </ion-col>
               <ion-col size="12" size-md="4">
@@ -392,17 +344,17 @@
 
             <ion-item>
               <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.title.name' }) }}</ion-label>
-              <ion-input v-model="playgroundState.title" placeholder="Título" />
+              <ion-input v-model="playgroundState.title" :placeholder="getTranslation({ key: 'cardAlert.playground.titlePlaceholder' })" autocomplete="off" />
             </ion-item>
 
             <ion-item>
               <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.subtitle.name' }) }}</ion-label>
-              <ion-input v-model="playgroundState.subtitle" placeholder="Subtítulo" />
+              <ion-input v-model="playgroundState.subtitle" :placeholder="getTranslation({ key: 'cardAlert.playground.subtitlePlaceholder' })" autocomplete="off" />
             </ion-item>
 
             <ion-item>
               <ion-label position="stacked">{{ getTranslation({ key: 'cardAlert.props.content.name' }) }}</ion-label>
-              <ion-textarea v-model="playgroundState.content" placeholder="Contenido" :rows="3" />
+              <ion-textarea v-model="playgroundState.content" :placeholder="getTranslation({ key: 'cardAlert.playground.contentPlaceholder' })" :rows="3" autocomplete="off" />
             </ion-item>
           </ion-grid>
         </template>
@@ -442,7 +394,6 @@ import {
 import {
   IonRow,
   IonCol,
-  IonText,
   IonIcon,
   IonItem,
   IonLabel,
