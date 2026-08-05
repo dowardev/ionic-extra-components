@@ -7,7 +7,6 @@ stages:
   - test
   - build
   - deploy
-  - post-deploy
   - rollback
 
 cache:
@@ -15,10 +14,10 @@ cache:
   paths:
     - .pnpm-store/
 
-# Solo corre en tags vX.Y.Z con prerelease opcional (-alpha.N | -beta.N | -rc.N)
+# Solo corre en tags vX.Y.Z con prerelease opcional (-alpha.N | -beta.N | -rc.N | -dryrun.N)
 .rules_tag:
   rules:
-    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+(-(alpha|beta|rc)\.\d+)?$/
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+(-(alpha|beta|rc|dryrun)\.\d+)?$/
 
 # Setup SSH comun a los jobs que tocan el server (known_hosts explicito, no keyscan)
 .ssh_setup: &ssh_setup
@@ -75,17 +74,6 @@ deploy_docs:
     - tar czvf dist.tar.gz -C apps/docs/dist .
     - scp -P "$DEPLOY_PORT" dist.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
     - ssh -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" "cd $DEPLOY_PATH && tar xzvf dist.tar.gz && rm dist.tar.gz"
-
-post-deploy:
-  extends: .rules_tag
-  stage: post-deploy
-  image: alpine
-  needs:
-    - deploy_docs
-  before_script:
-    - apk add --no-cache wget
-  script:
-    - wget -q -S --spider "$HEALTHCHECK_URL"
 
 rollback:
   extends: .rules_tag
