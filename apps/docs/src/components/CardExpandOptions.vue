@@ -120,6 +120,7 @@
                   :shadow="false"
                   language="vue"
                   :prettier-format="true"
+                  :border="true"
                   :code="snippetBasic"
                 >
                   <template #icon>
@@ -264,6 +265,7 @@
                   :shadow="false"
                   language="vue"
                   :prettier-format="true"
+                  :border="true"
                   :code="snippetAnimated"
                 >
                   <template #icon>

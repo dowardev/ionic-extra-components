@@ -1,12 +1,8 @@
 {
   "name": "@dowar/ionic-extra-vue",
   "description": "Set of reusable Vue 3 components for Ionic Framework 8: CardAlert, CardCode, CardOptionsExpand, ListComponent, LoadButton.",
-  "version": "0.16.0",
-  "author": {
-    "name": "Gonzalo Dowar",
-    "email": "gonzalo@dowar.xyz",
-    "url": "https://dowar.xyz"
-  },
+  "version": "0.16.1",
+  "author": "dowardev",
   "homepage": "https://ionic-components.dowar.xyz/",
   "repository": {
     "type": "git",

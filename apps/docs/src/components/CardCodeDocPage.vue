@@ -18,7 +18,7 @@
 
           <ion-row>
             <ion-col>
-              <CardCode language="html" :code='`<b>Hola mundo</b>`'>
+              <CardCode language="html" :code='`<b>Hola mundo</b>`' :shadow="false">
                 <template #icon>
                   <ion-icon :icon="logoHtml5"> </ion-icon>
                 </template>
@@ -28,6 +28,8 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
+                :shadow="false"
+                :border="true"
                 :code="snippetDefault"
               >
                 <template #icon>
@@ -67,19 +69,19 @@
                 </p>
               </a>
 
-              <CardCode language="html" color="primary" :border="true" border-color="primary" :code='`<b>Hola mundo</b>`'>
+              <CardCode language="html" color="primary" :border="true" border-color="primary" :code='`<b>Hola mundo</b>`' :shadow="false">
                 <template #icon>
                   <ion-icon :icon="logoHtml5"> </ion-icon>
                 </template>
               </CardCode>
 
-              <CardCode language="html" color="success" :border="true" border-color="success" :code='`<b>Hola mundo</b>`'>
+              <CardCode language="html" color="success" :border="true" border-color="success" :code='`<b>Hola mundo</b>`' :shadow="false">
                 <template #icon>
                   <ion-icon :icon="logoHtml5"> </ion-icon>
                 </template>
               </CardCode>
 
-              <CardCode language="html" color="danger" :border="true" border-color="danger" :code='`<b>Hola mundo</b>`'>
+              <CardCode language="html" color="danger" :border="true" border-color="danger" :code='`<b>Hola mundo</b>`' :shadow="false">
                 <template #icon>
                   <ion-icon :icon="logoHtml5"> </ion-icon>
                 </template>
@@ -89,6 +91,8 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
+                :shadow="false"
+                :border="true"
                 :code="snippetBorder"
               >
                 <template #icon>
@@ -150,6 +154,8 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
+                :shadow="false"
+                :border="true"
                 :code="snippetBackground"
               >
                 <template #icon>
@@ -219,6 +225,8 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
+                :shadow="false"
+                :border="true"
                 :code="snippetCodeProp"
               >
                 <template #icon>
@@ -261,6 +269,8 @@
               <CardCode
                 language="vue"
                 :prettier-format="true"
+                :shadow="false"
+                :border="true"
                 :code="snippetShadow"
               >
                 <template #icon>
@@ -291,7 +301,7 @@
                     </ion-text>
                   </p>
                   <p>
-                    <CardCode language="ts" :code="installCode" :show-copy-button="true" />
+                    <CardCode language="ts" :code="installCode" :show-copy-button="true" :shadow="false" :border="true" />
                   </p>
                   <a :href="themesUrl" target="_blank" rel="noopener noreferrer">
                     {{ themesLabel }}
@@ -326,7 +336,7 @@
                 </ion-text>
               </p>
 
-              <CardCode language="html" :code="codeInlineExample">
+              <CardCode language="html" :code="codeInlineExample" :shadow="false" :border="true">
                 <template #icon>
                   <ion-icon :icon="logoHtml5"></ion-icon>
                 </template>
@@ -342,7 +352,7 @@
                 </ion-text>
               </p>
 
-              <CardCode language="vue" :code="codeConstExample">
+              <CardCode language="vue" :code="codeConstExample" :shadow="false" :border="true">
                 <template #icon>
                   <ion-icon :icon="logoVue"></ion-icon>
                 </template>
@@ -358,7 +368,7 @@
                 </ion-text>
               </p>
 
-              <CardCode language="vue" :code="codeRawExample">
+              <CardCode language="vue" :code="codeRawExample" :shadow="false" :border="true">
                 <template #icon>
                   <ion-icon :icon="logoVue"></ion-icon>
                 </template>
@@ -374,7 +384,7 @@
                 </ion-text>
               </p>
 
-              <CardCode language="vue" :code="codeComputedExample">
+              <CardCode language="vue" :code="codeComputedExample" :shadow="false" :border="true">
                 <template #icon>
                   <ion-icon :icon="logoVue"></ion-icon>
                 </template>
