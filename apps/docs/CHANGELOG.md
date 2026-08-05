@@ -2,7 +2,7 @@
 
 <!-- markdownlint-disable MD024 -->
 
-## [Unreleased]
+## 0.9.1 (2026-08-05)
 
 ### Added
 
@@ -33,6 +33,8 @@
 ### Security
 
 - Added `rel="noopener noreferrer"` to external links opened in a new tab
+
+## [Unreleased]
 
 ## 0.8.1 (2026-07-29)
 
