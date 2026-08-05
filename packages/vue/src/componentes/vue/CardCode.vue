@@ -1,15 +1,16 @@
 <template>
   <ion-card
     class="card-code"
+    :class="{
+      'card-code-shadow': shadow,
+      'card-code-no-shadow': !shadow,
+      'card-code-background': background,
+    }"
     :style="{
       border: '1px solid ' + borderCardColor,
       '--card-code-bg': background && color ? `var(--ion-color-${color}-tint)` : 'transparent',
     }"
     :color="background && color ? color : ''"
-    :class="{
-      'card-code-shadow': shadow,
-      'card-code-background': background,
-    }"
   >
     <ion-row class="ion-padding ion-align-items-center">
       <ion-col size="auto">
@@ -367,8 +368,14 @@ function copyCode(): void {
   --border-radius: 8px;
 }
 
-.card-code-shadow {
+.card-code-shadow,
+.card-code-shadow::part(native) {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card-code-no-shadow,
+.card-code-no-shadow::part(native) {
+  box-shadow: none;
 }
 
 .card-code-background .code-wrapper pre {

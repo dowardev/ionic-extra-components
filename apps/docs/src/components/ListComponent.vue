@@ -34,6 +34,7 @@
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetDefault"
               >
                 <template #icon>
@@ -73,6 +74,7 @@
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetInputFill"
               >
                 <template #icon>
@@ -106,6 +108,7 @@
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetInputLabel"
               >
                 <template #icon>
@@ -145,6 +148,7 @@
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetInputMode"
               >
                 <template #icon>
@@ -205,6 +209,7 @@
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetButtonColor"
               >
                 <template #icon>
@@ -250,6 +255,7 @@
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetButtonFill"
               >
                 <template #icon>
@@ -295,6 +301,7 @@ text: 'Agregar', fill: 'solid', color: 'primary',
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetButtonIcon"
               >
                 <template #icon>
@@ -333,6 +340,7 @@ text: 'Agregar', fill: 'solid', color: 'primary',
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="snippetTodoDefault"
               >
                 <template #icon>

@@ -46,6 +46,7 @@
               <CardCode :shadow="false"
                 language="vue"
                 :prettier-format="true"
+                :border="true"
                 :code="exampleCode"
                 :show-copy-button="true"
               >

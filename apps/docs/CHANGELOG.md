@@ -18,6 +18,7 @@
 
 ### Fixed
 
+- Applied `:shadow="false"` and `:border="true"` to all `CardCode` instances across the docs site for visual consistency
 - Removed shadow from code cards and fixed language popover reopening
 - Fixed stray closing tags and improved semantics, accessibility, and i18n usage across component pages:
   - Keyboard-accessible expandable headers (`aria-expanded`, Enter/Space handlers, chevron icons)
