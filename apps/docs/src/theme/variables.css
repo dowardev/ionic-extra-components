@@ -244,11 +244,6 @@ hr {
   border-top: 1px solid var(--ion-background-color-step-200);
 }
 
-hr.style1 {
-  border-top: 1px solid var(--ion-background-color-step-200);
-  width: 100%;
-}
-
 /* Border color utilities */
 .border-primary {
   border: 1px solid var(--ion-color-primary);

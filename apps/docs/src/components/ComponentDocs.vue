@@ -47,42 +47,7 @@
             aria-labelledby="props-heading"
           >
             <h2 id="props-heading">{{ t({ key: 'componentDocs.properties' }) }}</h2>
-
-            <ion-card v-for="(prop, index) in propsData" :key="index" class="docs-prop-card">
-              <ion-card-content>
-                <div class="prop-header">
-                  <code class="prop-name">{{ prop.name }}</code>
-                </div>
-
-                <table class="prop-table">
-                  <tbody>
-                    <tr>
-                      <th scope="row">{{ t({ key: 'componentDocs.description' }) }}</th>
-                      <td>{{ prop.description }}</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">{{ t({ key: 'componentDocs.attribute' }) }}</th>
-                      <td>
-                        <code>{{ prop.attribute }}</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">{{ t({ key: 'componentDocs.type' }) }}</th>
-                      <td>
-                        <code class="prop-type">{{ formatType(prop.type) }}</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">{{ t({ key: 'componentDocs.default' }) }}</th>
-                      <td>
-                        <code v-if="prop.default !== ''">{{ prop.default }}</code>
-                        <span v-else class="text-muted">—</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </ion-card-content>
-            </ion-card>
+            <DocsPropCard v-for="(prop, index) in propsData" :key="index" variant="prop" :prop="prop" />
           </section>
 
           <!-- ANATOMY - Same <table> pattern -->
@@ -92,29 +57,7 @@
             aria-labelledby="anatomy-heading"
           >
             <h2 id="anatomy-heading">{{ t({ key: 'componentDocs.anatomy' }) }}</h2>
-            <ion-card v-for="(item, indexAnatomy) in anatomyData" :key="indexAnatomy" class="docs-prop-card">
-              <ion-card-header>
-                <div class="prop-header">
-                  <ion-card-title>{{ item.name }}</ion-card-title>
-                </div>
-              </ion-card-header>
-              <ion-card-content>
-                <table class="prop-table">
-                  <tbody>
-                    <tr>
-                      <th scope="row">{{ t({ key: 'componentDocs.attribute' }) }}</th>
-                      <td>
-                        <code>{{ item.attribute }}</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row">{{ t({ key: 'componentDocs.description' }) }}</th>
-                      <td>{{ item.description }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </ion-card-content>
-            </ion-card>
+            <DocsPropCard v-for="(item, indexAnatomy) in anatomyData" :key="indexAnatomy" variant="anatomy" :item="item" />
           </section>
         </div>
       </ion-col>
@@ -123,14 +66,11 @@
 </template>
 
 <script setup lang="ts">
+// 1. Imports (vue/ionicons/ionic)
 import {
   IonRow,
   IonCol,
   IonGrid,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
   IonButton,
   IonIcon,
   menuController,
@@ -138,30 +78,17 @@ import {
 import { withDefaults, defineProps, computed, watch, inject } from "vue"
 import { playOutline, closeOutline, listOutline } from "ionicons/icons"
 
-import TranslationComponent from "@/controllers/translationController"
-const translationComponent = new TranslationComponent()
-
+// 2. Composable imports
 import { useDocViewer } from "@/composables/useDocViewer"
 
-interface AnatomyItem {
-  attribute: string
-  description: string
-  name: string
-}
+// 3. Child components
+import DocsPropCard from "@/components/DocsPropCard.vue"
+import TranslationComponent from "@/controllers/translationController"
 
-interface PropsTableItem {
-  name: string
-  description: string
-  attribute: string
-  type: string
-  default: string
-}
+// 4. Types (import type only)
+import type { AnatomyItem, PropsTableItem, DocPropsMenuState } from "@/types/docProps"
 
-interface DocPropsMenuState {
-  props: PropsTableItem[]
-  anatomy: AnatomyItem[]
-}
-
+// 5. Props & Emits
 const props = withDefaults(
   defineProps<{
     anatomy?: AnatomyItem[]
@@ -177,15 +104,12 @@ const props = withDefaults(
   },
 )
 
+// 6. Vars & const
+const translationComponent = new TranslationComponent()
 const { isPlayground, isDesktop, toggleMode } = useDocViewer()
-
 const menuState = inject("docPropsMenuState") as DocPropsMenuState
 
-const hasSidebar = computed(() => props.props.length > 0 || props.anatomy.length > 0)
-
-const propsData = computed(() => props.props)
-const anatomyData = computed(() => props.anatomy)
-
+// 7. Watch
 watch(
   [() => props.props, () => props.anatomy],
   ([p, a]) => {
@@ -195,13 +119,14 @@ watch(
   { immediate: true },
 )
 
+// 8. Computed
+const hasSidebar = computed(() => props.props.length > 0 || props.anatomy.length > 0)
+const propsData = computed(() => props.props)
+const anatomyData = computed(() => props.anatomy)
+
+// 10. Functions (named parameters pattern)
 async function togglePropsMenu() {
   await menuController.toggle("doc-props-menu")
-}
-
-function formatType(type: string): string {
-  // Pretty print union types: "string | number | boolean" -> "string \| number \| boolean"
-  return type.replace(/\|/g, ' \\| ')
 }
 
 function t(params: { key: string }) {
@@ -268,30 +193,6 @@ function t(params: { key: string }) {
 
 .docs-col-main::-webkit-scrollbar {
   display: none;
-}
-
-/* Prop table typography */
-.prop-type {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
-}
-
-.text-muted {
-  color: var(--ion-text-color-step-400);
-  font-style: italic;
-}
-
-/* Prop header - card title row with copy button */
-.prop-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.prop-name {
-  font-weight: 600;
-  font-size: 0.9375rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
