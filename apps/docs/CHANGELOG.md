@@ -36,6 +36,23 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Unified the duplicated `PropCard.vue` and `AnatomyCard.vue` into a single `DocsPropCard.vue` driven by a `variant: 'prop' | 'anatomy'` prop and a data-driven `PropRow[]`, eliminating duplicated scoped styles and making future variants a data change instead of a new component
+- Extracted `formatType` from the deleted `PropCard.vue` into `apps/docs/src/utils/formatType.ts` as a pure, importable utility
+- Centralized the `AnatomyItem`, `PropsTableItem`, and `DocPropsMenuState` interfaces in `apps/docs/src/types/docProps.ts` (shared by `ComponentDocs.vue` and `ComponentsPage.vue`) and extended them with `PropRow` and `PropRowKind`
+
+### Removed
+
+- `apps/docs/src/components/PropCard.vue` and `apps/docs/src/components/AnatomyCard.vue` (replaced by `DocsPropCard.vue`)
+- Unused `hr.style1` rule from `apps/docs/src/theme/variables.css`
+- Orphaned `.prop-type`, `.text-muted`, `.prop-header`, and `.prop-name` styles from `ComponentDocs.vue`
+
+### Fixed
+
+- `PropCard.vue:44` — `props` assigned but never used (caused by importing `defineProps` from `vue`, which is a `<script setup>` compiler macro and must not be imported)
+- `ComponentsPage.vue:86` — `AnatomyItem` and `PropsTableItem` imported but never used
+
 ## 0.8.1 (2026-07-29)
 
 ### Fixed

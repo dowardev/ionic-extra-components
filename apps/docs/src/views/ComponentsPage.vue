@@ -39,43 +39,16 @@
           </ion-segment>
 
           <section v-if="menuTab === 'props'">
-            <ion-card v-for="(table, index) in menuState.props" :key="index" class="border-1">
-              <ion-card-header>
-                <ion-card-title>{{ table.name }}</ion-card-title>
-              </ion-card-header>
-              <ion-card-content>
-                <ion-list>
-                  <p><b>{{ getTranslation({ key: 'componentDocs.description' }) }}</b></p>
-                  <p>{{ table.description }}</p>
-                  <hr class="style1" />
-                  <p><b>{{ getTranslation({ key: 'componentDocs.attribute' }) }}</b></p>
-                  <p>{{ table.attribute }}</p>
-                  <hr class="style1" />
-                  <p><b>{{ getTranslation({ key: 'componentDocs.type' }) }}</b></p>
-                  <p>{{ table.type }}</p>
-                  <hr class="style1" />
-                  <p><b>{{ getTranslation({ key: 'componentDocs.default' }) }}</b></p>
-                  <p>{{ table.default }}</p>
-                </ion-list>
-              </ion-card-content>
-            </ion-card>
+            <DocsPropCard v-for="(table, index) in menuState.props" :key="index" variant="prop" :prop="table" />
           </section>
 
           <section v-if="menuTab === 'anatomy'">
-            <ion-card v-for="(item, indexAnatomy) in menuState.anatomy" :key="indexAnatomy" class="border-1">
-              <ion-card-header>
-                <ion-card-title>{{ item.name }}</ion-card-title>
-              </ion-card-header>
-              <ion-card-content>
-                <ion-list>
-                  <p><b>{{ getTranslation({ key: 'componentDocs.attribute' }) }}</b></p>
-                  <p>{{ item.attribute }}</p>
-                  <hr class="style1" />
-                  <p><b>{{ getTranslation({ key: 'componentDocs.description' }) }}</b></p>
-                  <p>{{ item.description }}</p>
-                </ion-list>
-              </ion-card-content>
-            </ion-card>
+            <DocsPropCard
+              v-for="(item, indexAnatomy) in menuState.anatomy"
+              :key="indexAnatomy"
+              variant="anatomy"
+              :item="item"
+            />
           </section>
         </ion-content>
       </ion-menu>
@@ -86,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+// 1. Imports (vue/ionicons/ionic)
 import {
   IonContent,
   IonPage,
@@ -97,44 +71,31 @@ import {
   IonRouterOutlet,
   IonSegment,
   IonSegmentButton,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
-  IonList,
 } from "@ionic/vue"
-import ComponentsListComponent from "@/components/ComponentsListComponent.vue"
 import { reactive, ref, computed, provide } from "vue"
+
+// 2. Composable imports
 import { useDocViewer } from "@/composables/useDocViewer"
 import { useDocsPage } from "@/composables/useDocsPage"
 
+// 3. Child components
+import ComponentsListComponent from "@/components/ComponentsListComponent.vue"
+import DocsPropCard from "@/components/DocsPropCard.vue"
+
+// 4. Types (import type only)
+import type { DocPropsMenuState } from "@/types/docProps"
+
+// 6. Vars & const
 const { isPlayground } = useDocViewer()
 const { getTranslation } = useDocsPage()
-
-interface PropsTableItem {
-  name: string
-  description: string
-  attribute: string
-  type: string
-  default: string
-}
-
-interface AnatomyItem {
-  attribute: string
-  description: string
-  name: string
-}
-
-interface DocPropsMenuState {
-  props: PropsTableItem[]
-  anatomy: AnatomyItem[]
-}
-
 const menuState = reactive<DocPropsMenuState>({ props: [], anatomy: [] })
 provide("docPropsMenuState", menuState)
-
 const menuTab = ref("props")
-const hasMenuContent = computed(() => menuState.props.length > 0 || menuState.anatomy.length > 0)
+
+// 8. Computed
+const hasMenuContent = computed(
+  () => menuState.props.length > 0 || menuState.anatomy.length > 0,
+)
 </script>
 
 <style scoped>
