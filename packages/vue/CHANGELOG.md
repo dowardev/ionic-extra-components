@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **CardCode**: removed `ion-card-content` wrapper that was stacking its padding on top of the `<pre>`'s own padding. Typography is preserved by the existing `.code-wrapper pre` rule.
+
 ## 0.16.1 (2026-08-05)
 
 ### Fixed
@@ -10,8 +16,6 @@
 
 - License changed from GPL-3.0 to GPL-3.0-or-later
 - Added LICENSE file to package distribution
-
-## [Unreleased]
 
 ## 0.15.0 (2026-07-25)
 
