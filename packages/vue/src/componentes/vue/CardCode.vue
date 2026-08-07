@@ -59,11 +59,9 @@
       </ion-col>
     </ion-row>
 
-    <ion-card-content>
-      <div class="code-wrapper">
-        <pre><code ref="codeBlock" :class="lineNumbersClass" v-html="displayCode" /></pre>
-      </div>
-    </ion-card-content>
+    <div class="code-wrapper">
+      <pre><code ref="codeBlock" :class="lineNumbersClass" v-html="displayCode" /></pre>
+    </div>
   </ion-card>
 
   <ion-modal

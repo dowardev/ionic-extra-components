@@ -16,381 +16,353 @@
         <section class="example-section">
           <h3>{{ getTranslation({ key: "cardCode.examples.default" }) }}</h3>
 
-          <ion-row>
-            <ion-col>
-              <CardCode language="html" :code='`<b>Hola mundo</b>`' :shadow="false">
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" :code='`<b>Hola mundo</b>`' :shadow="false">
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <!-- code -->
-              <CardCode
-                language="vue"
-                :prettier-format="true"
-                :shadow="false"
-                :border="true"
-                :code="snippetDefault"
-              >
-                <template #icon>
-                  <ion-icon :icon="logoVue"> </ion-icon>
-                </template>
-              </CardCode>
-            </ion-col>
-          </ion-row>
+          <!-- code -->
+          <CardCode
+            language="vue"
+            :prettier-format="true"
+            :shadow="false"
+            :border="true"
+            :code="snippetDefault"
+          >
+            <template #icon>
+              <ion-icon :icon="logoVue"> </ion-icon>
+            </template>
+          </CardCode>
         </section>
 
         <!-- Border -->
         <section class="example-section">
           <h3>{{ getTranslation({ key: "cardCode.examples.border.title" }) }}</h3>
 
-          <ion-row>
-            <ion-col>
-              <p>
-                <ion-text>
-                  {{
-                    getTranslation({
-                      key: "cardCode.examples.border.description",
-                    })
-                  }}
-                </ion-text>
-              </p>
-              <a
-                href="https://ionicframework.com/docs/theming/colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <p>
-                  {{
-                    getTranslation({
-                      key: "cardCode.examples.border.documentation",
-                    })
-                  }}
-                </p>
-              </a>
+          <p>
+            <ion-text>
+              {{
+                getTranslation({
+                  key: "cardCode.examples.border.description",
+                })
+              }}
+            </ion-text>
+          </p>
+          <a
+            href="https://ionicframework.com/docs/theming/colors"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <p>
+              {{
+                getTranslation({
+                  key: "cardCode.examples.border.documentation",
+                })
+              }}
+            </p>
+          </a>
 
-              <CardCode language="html" color="primary" :border="true" border-color="primary" :code='`<b>Hola mundo</b>`' :shadow="false">
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" color="primary" :border="true" border-color="primary" :code='`<b>Hola mundo</b>`' :shadow="false">
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <CardCode language="html" color="success" :border="true" border-color="success" :code='`<b>Hola mundo</b>`' :shadow="false">
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" color="success" :border="true" border-color="success" :code='`<b>Hola mundo</b>`' :shadow="false">
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <CardCode language="html" color="danger" :border="true" border-color="danger" :code='`<b>Hola mundo</b>`' :shadow="false">
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" color="danger" :border="true" border-color="danger" :code='`<b>Hola mundo</b>`' :shadow="false">
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <!-- code -->
-              <CardCode
-                language="vue"
-                :prettier-format="true"
-                :shadow="false"
-                :border="true"
-                :code="snippetBorder"
-              >
-                <template #icon>
-                  <ion-icon :icon="logoVue"> </ion-icon>
-                </template>
-              </CardCode>
-            </ion-col>
-          </ion-row>
+          <!-- code -->
+          <CardCode
+            language="vue"
+            :prettier-format="true"
+            :shadow="false"
+            :border="true"
+            :code="snippetBorder"
+          >
+            <template #icon>
+              <ion-icon :icon="logoVue"> </ion-icon>
+            </template>
+          </CardCode>
         </section>
 
         <!-- Background -->
         <section class="example-section">
           <h3>{{ getTranslation({ key: "cardCode.examples.background.title" }) }}</h3>
 
-          <ion-row>
-            <ion-col>
-              <p>
-                <ion-text>
-                  {{
-                    getTranslation({
-                      key: "cardCode.examples.background.description",
-                    })
-                  }}
-                </ion-text>
-              </p>
-              <a
-                href="https://ionicframework.com/docs/theming/colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <p>
-                  {{
-                    getTranslation({
-                      key: "cardCode.examples.background.documentation",
-                    })
-                  }}
-                </p>
-              </a>
+          <p>
+            <ion-text>
+              {{
+                getTranslation({
+                  key: "cardCode.examples.background.description",
+                })
+              }}
+            </ion-text>
+          </p>
+          <a
+            href="https://ionicframework.com/docs/theming/colors"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <p>
+              {{
+                getTranslation({
+                  key: "cardCode.examples.background.documentation",
+                })
+              }}
+            </p>
+          </a>
 
-              <CardCode language="html" color="primary" :code='`<b>Hola mundo</b>`'>
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" color="primary" :code='`<b>Hola mundo</b>`'>
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <CardCode language="html" color="success" :code='`<b>Hola mundo</b>`'>
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" color="success" :code='`<b>Hola mundo</b>`'>
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <CardCode language="html" color="danger" :code='`<b>Hola mundo</b>`'>
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" color="danger" :code='`<b>Hola mundo</b>`'>
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <!-- code -->
-              <CardCode
-                language="vue"
-                :prettier-format="true"
-                :shadow="false"
-                :border="true"
-                :code="snippetBackground"
-              >
-                <template #icon>
-                  <ion-icon :icon="logoVue"> </ion-icon>
-                </template>
-              </CardCode>
-            </ion-col>
-          </ion-row>
+          <!-- code -->
+          <CardCode
+            language="vue"
+            :prettier-format="true"
+            :shadow="false"
+            :border="true"
+            :code="snippetBackground"
+          >
+            <template #icon>
+              <ion-icon :icon="logoVue"> </ion-icon>
+            </template>
+          </CardCode>
         </section>
 
         <!-- Code -->
         <section class="example-section">
           <h3>{{ getTranslation({ key: "cardCode.examples.code.title" }) }}</h3>
 
-          <ion-row>
-            <ion-col>
+          <p>
+            <ion-text>
+              {{
+                getTranslation({
+                  key: "cardCode.examples.code.description",
+                })
+              }}
+            </ion-text>
+          </p>
+          <CardAlert color="success" border :shadow="false">
+            <template #icon>
+              <ion-icon :icon="informationOutline"></ion-icon>
+            </template>
+            <template #title>
+              {{
+                getTranslation({
+                  key: "cardCode.examples.code.note.title",
+                })
+              }}
+            </template>
+            <template #content>
               <p>
-                <ion-text>
-                  {{
-                    getTranslation({
-                      key: "cardCode.examples.code.description",
-                    })
-                  }}
-                </ion-text>
+                -
+                {{
+                  getTranslation({
+                    key: "cardCode.examples.code.note.content[0]",
+                  })
+                }}
               </p>
-              <CardAlert color="success" border :shadow="false">
-                <template #icon>
-                  <ion-icon :icon="informationOutline"></ion-icon>
-                </template>
-                <template #title>
-                  {{
-                    getTranslation({
-                      key: "cardCode.examples.code.note.title",
-                    })
-                  }}
-                </template>
-                <template #content>
-                  <p>
-                    -
-                    {{
-                      getTranslation({
-                        key: "cardCode.examples.code.note.content[0]",
-                      })
-                    }}
-                  </p>
-                  <p>
-                    -
-                    {{
-                      getTranslation({
-                        key: "cardCode.examples.code.note.content[1]",
-                      })
-                    }}
-                  </p>
-                </template>
-              </CardAlert>
+              <p>
+                -
+                {{
+                  getTranslation({
+                    key: "cardCode.examples.code.note.content[1]",
+                  })
+                }}
+              </p>
+            </template>
+          </CardAlert>
 
-              <CardCode language="html" code="<b>Hola mundo</b>">
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" code="<b>Hola mundo</b>">
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <CardCode :code='`<b>Hola mundo</b>`'>
-              </CardCode>
+          <CardCode :code='`<b>Hola mundo</b>`'>
+          </CardCode>
 
-              <!-- code -->
-              <CardCode
-                language="vue"
-                :prettier-format="true"
-                :shadow="false"
-                :border="true"
-                :code="snippetCodeProp"
-              >
-                <template #icon>
-                  <ion-icon :icon="logoVue"> </ion-icon>
-                </template>
-              </CardCode>
-            </ion-col>
-          </ion-row>
+          <!-- code -->
+          <CardCode
+            language="vue"
+            :prettier-format="true"
+            :shadow="false"
+            :border="true"
+            :code="snippetCodeProp"
+          >
+            <template #icon>
+              <ion-icon :icon="logoVue"> </ion-icon>
+            </template>
+          </CardCode>
         </section>
 
         <!-- Shadow -->
         <section class="example-section">
           <h3>{{ getTranslation({ key: "cardCode.examples.shadow.title" }) }}</h3>
 
-          <ion-row>
-            <ion-col>
-              <p>
-                <ion-text>
-                  {{
-                    getTranslation({
-                      key: "cardCode.examples.shadow.description",
-                    })
-                  }}
-                </ion-text>
-              </p>
+          <p>
+            <ion-text>
+              {{
+                getTranslation({
+                  key: "cardCode.examples.shadow.description",
+                })
+              }}
+            </ion-text>
+          </p>
 
-              <CardCode language="html" :shadow="true" :code='`<b>Hola mundo</b>`'>
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" :shadow="true" :code='`<b>Hola mundo</b>`'>
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <CardCode language="html" :shadow="false" :code='`<b>Hola mundo</b>`'>
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"> </ion-icon>
-                </template>
-              </CardCode>
+          <CardCode language="html" :shadow="false" :code='`<b>Hola mundo</b>`'>
+            <template #icon>
+              <ion-icon :icon="logoHtml5"> </ion-icon>
+            </template>
+          </CardCode>
 
-              <!-- code -->
-              <CardCode
-                language="vue"
-                :prettier-format="true"
-                :shadow="false"
-                :border="true"
-                :code="snippetShadow"
-              >
-                <template #icon>
-                  <ion-icon :icon="logoVue"> </ion-icon>
-                </template>
-              </CardCode>
-            </ion-col>
-          </ion-row>
+          <!-- code -->
+          <CardCode
+            language="vue"
+            :prettier-format="true"
+            :shadow="false"
+            :border="true"
+            :code="snippetShadow"
+          >
+            <template #icon>
+              <ion-icon :icon="logoVue"> </ion-icon>
+            </template>
+          </CardCode>
         </section>
 
         <!-- Syntax highlighting -->
         <section class="example-section">
           <h3>{{ getTranslation({ key: "cardCode.examples.syntaxHighlighting.title" }) }}</h3>
 
-          <ion-row>
-            <ion-col>
-              <CardAlert color="warning" :shadow="false">
-                <template #icon>
-                  <ion-icon :icon="informationCircleOutline"></ion-icon>
-                </template>
-                <template #title>
-                  {{ getTranslation({ key: "cardCode.examples.syntaxHighlighting.note.title" }) }}
-                </template>
-                <template #content>
-                  <p>
-                    <ion-text>
-                      {{ getTranslation({ key: "cardCode.examples.syntaxHighlighting.note.description" }) }}
-                    </ion-text>
-                  </p>
-                  <p>
-                    <CardCode language="ts" :code="installCode" :show-copy-button="true" :shadow="false" :border="true" />
-                  </p>
-                  <a :href="themesUrl" target="_blank" rel="noopener noreferrer">
-                    {{ themesLabel }}
-                  </a>
-                </template>
-              </CardAlert>
-            </ion-col>
-          </ion-row>
+          <CardAlert color="warning" :shadow="false">
+            <template #icon>
+              <ion-icon :icon="informationCircleOutline"></ion-icon>
+            </template>
+            <template #title>
+              {{ getTranslation({ key: "cardCode.examples.syntaxHighlighting.note.title" }) }}
+            </template>
+            <template #content>
+              <p>
+                <ion-text>
+                  {{ getTranslation({ key: "cardCode.examples.syntaxHighlighting.note.description" }) }}
+                </ion-text>
+              </p>
+              <p>
+                <CardCode language="ts" :code="installCode" :show-copy-button="true" :shadow="false" :border="true" />
+              </p>
+              <a :href="themesUrl" target="_blank" rel="noopener noreferrer">
+                {{ themesLabel }}
+              </a>
+            </template>
+          </CardAlert>
         </section>
 
         <!-- How to pass code -->
         <section class="example-section">
           <h3>{{ getTranslation({ key: "cardCode.examples.codePassMethods.title" }) }}</h3>
 
-          <ion-row>
-            <ion-col>
-              <section class="sect-component-description">
-                <p>
-                  <ion-text>
-                    {{ getTranslation({ key: "cardCode.examples.codePassMethods.description" }) }}
-                  </ion-text>
-                </p>
-              </section>
+          <section class="sect-component-description">
+            <p>
+              <ion-text>
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.description" }) }}
+              </ion-text>
+            </p>
+            </section>
 
-              <!-- Inline -->
-              <h3 class="example-subsection">
-                {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.title" }) }}
-              </h3>
-              <p>
-                <ion-text>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.description" }) }}
-                </ion-text>
-              </p>
+            <!-- Inline -->
+            <h3 class="example-subsection">
+              {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.title" }) }}
+            </h3>
+            <p>
+              <ion-text>
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.inline.description" }) }}
+              </ion-text>
+            </p>
 
-              <CardCode language="html" :code="codeInlineExample" :shadow="false" :border="true">
-                <template #icon>
-                  <ion-icon :icon="logoHtml5"></ion-icon>
-                </template>
-              </CardCode>
+            <CardCode language="html" :code="codeInlineExample" :shadow="false" :border="true">
+              <template #icon>
+                <ion-icon :icon="logoHtml5"></ion-icon>
+              </template>
+            </CardCode>
 
-              <!-- Const -->
-              <h3 class="example-subsection">
-                {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.title" }) }}
-              </h3>
-              <p>
-                <ion-text>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.description" }) }}
-                </ion-text>
-              </p>
+            <!-- Const -->
+            <h3 class="example-subsection">
+              {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.title" }) }}
+            </h3>
+            <p>
+              <ion-text>
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.const.description" }) }}
+              </ion-text>
+            </p>
 
-              <CardCode language="vue" :code="codeConstExample" :shadow="false" :border="true">
-                <template #icon>
-                  <ion-icon :icon="logoVue"></ion-icon>
-                </template>
-              </CardCode>
+            <CardCode language="vue" :code="codeConstExample" :shadow="false" :border="true">
+              <template #icon>
+                <ion-icon :icon="logoVue"></ion-icon>
+              </template>
+            </CardCode>
 
-              <!-- ?raw import -->
-              <h3 class="example-subsection">
-                {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.title" }) }}
-              </h3>
-              <p>
-                <ion-text>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.description" }) }}
-                </ion-text>
-              </p>
+            <!-- ?raw import -->
+            <h3 class="example-subsection">
+              {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.title" }) }}
+            </h3>
+            <p>
+              <ion-text>
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.raw.description" }) }}
+              </ion-text>
+            </p>
 
-              <CardCode language="vue" :code="codeRawExample" :shadow="false" :border="true">
-                <template #icon>
-                  <ion-icon :icon="logoVue"></ion-icon>
-                </template>
-              </CardCode>
+            <CardCode language="vue" :code="codeRawExample" :shadow="false" :border="true">
+              <template #icon>
+                <ion-icon :icon="logoVue"></ion-icon>
+              </template>
+            </CardCode>
 
-              <!-- Computed -->
-              <h3 class="example-subsection">
-                {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.title" }) }}
-              </h3>
-              <p>
-                <ion-text>
-                  {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.description" }) }}
-                </ion-text>
-              </p>
+            <!-- Computed -->
+            <h3 class="example-subsection">
+              {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.title" }) }}
+            </h3>
+            <p>
+              <ion-text>
+                {{ getTranslation({ key: "cardCode.examples.codePassMethods.computed.description" }) }}
+              </ion-text>
+            </p>
 
-              <CardCode language="vue" :code="codeComputedExample" :shadow="false" :border="true">
-                <template #icon>
-                  <ion-icon :icon="logoVue"></ion-icon>
-                </template>
-              </CardCode>
-            </ion-col>
-          </ion-row>
+            <CardCode language="vue" :code="codeComputedExample" :shadow="false" :border="true">
+              <template #icon>
+                <ion-icon :icon="logoVue"></ion-icon>
+              </template>
+            </CardCode>
         </section>
       </section>
     </template>
@@ -681,6 +653,11 @@ function getTranslation(params: { key: string }) {
 <style scoped>
 .example-section {
   margin-bottom: 32px;
+}
+
+.example-section :deep(ion-card) {
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .example-subsection {
