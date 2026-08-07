@@ -38,18 +38,18 @@ git tag v0.8.1 && git push origin v0.8.1
 
 ### GitLab CI/CD variables
 
-| Variable | Value | Purpose |
-|---|---|---|
-| `SSH_PRIVATE_KEY` | Private SSH key | Auth to deploy server |
-| `SSH_KNOWN_HOSTS` | Host fingerprint line | Replaces `ssh-keyscan` (MITM risk). Get with: `ssh-keyscan -p 65002 195.179.236.189` and paste the line |
-| `DEPLOY_HOST` | `195.179.236.189` | Server hostname or IP |
-| `DEPLOY_PORT` | `65002` | SSH port |
-| `DEPLOY_USER` | `u902881280` | SSH user |
-| `DEPLOY_PATH` | `/home/u902881280/public_html/subdomains/ionic-components` | Remote path for site files |
-| `HEALTHCHECK_URL` | `https://ionic-components.dowar.xyz` | Public URL checked after deploy by the `post-deploy` job |
+| Variable | Purpose |
+|---|---|
+| `SSH_PRIVATE_KEY` | Private SSH key — auth to deploy server |
+| `SSH_KNOWN_HOSTS` | SSH host fingerprint line. Get with: `ssh-keyscan -p <port> <host>` |
+| `DEPLOY_HOST` | Server hostname or IP |
+| `DEPLOY_PORT` | SSH port |
+| `DEPLOY_USER` | SSH user |
+| `DEPLOY_PATH` | Remote path where site files are extracted |
+| `HEALTHCHECK_URL` | Public URL checked after deploy by the `post-deploy` job |
 
-All variables must be configured in **GitLab → Settings → CI/CD → Variables**.
-Mark `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` as **Masked**.
+> **Security:** Real values are not committed to the repo. Configure each variable in GitLab → Settings → CI/CD → Variables with the actual values for your deploy server.
+> Mark `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` as **Masked**.
 
 ### npm
 
@@ -62,6 +62,22 @@ Mark `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` as **Masked**.
 - Node LTS
 - pnpm >= 9
 - `tar`, `scp`, `ssh` installed
+
+### Local config
+
+- **`.env`** (gitignored, copy from `.env.example`) — holds `LINGODOTDEV_API_KEY` for i18n and `DEPLOY_HOST`/`DEPLOY_PORT`/`DEPLOY_USER`/`DEPLOY_PATH` for manual deploy
+
+**Variable roles** (values are NOT committed — get them from a maintainer or GitLab CI/CD Variables):
+
+| Variable | Purpose |
+|---|---|
+| `LINGODOTDEV_API_KEY` | Your Lingo.dev API key for i18n translations |
+| `DEPLOY_HOST` | SSH hostname/IP of the deploy server |
+| `DEPLOY_PORT` | SSH port on the deploy server |
+| `DEPLOY_USER` | SSH username on the deploy server |
+| `DEPLOY_PATH` | Remote directory where site files are extracted |
+
+> **Security:** Real server connection values must never be committed to the repo. They live in your local `.env` (gitignored) and in GitLab CI/CD Variables (server-side secrets).
 
 ### Quick glossary
 
@@ -143,6 +159,51 @@ npm view ionic-extra-components
 ## 🟠 Manual deploy (if CI fails)
 
 Useful when CI fails or you need to restore a previous version.
+
+### Option A: Automated script (recommended)
+
+Reads connection variables from `.env` (copy `.env.example` and fill in):
+
+```bash
+./scripts/deploy-docs.sh              # full deploy with checks
+./scripts/deploy-docs.sh --skip-checks # skip lint + tests (hotfix only)
+```
+
+> **Variable values:** see [Local config](#local-config) for the purpose of each deploy variable. The script itself expects `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH` to be set in `.env` — it exits with an error if any is missing.
+>
+> **Why fewer variables than CI/CD?** The local script relies on your local environment: SSH keys in `~/.ssh/` (or your agent) and the server fingerprint already in `~/.ssh/known_hosts`. GitLab CI/CD runners have no such state, so the pipeline needs `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` injected as variables. The script also skips the `HEALTHCHECK_URL` post-deploy check that the pipeline's `post-deploy` job runs.
+>
+> **Pre-deploy checks:** by default the script runs `pnpm lint` + `pnpm test:unit` (parity with the CI/CD `lint` and `test` stages). If any check fails, the deploy is aborted. Pass `--skip-checks` to bypass both checks (use only for urgent hotfixes when you've already validated locally).
+
+The script then:
+1. `pnpm install --frozen-lockfile`
+2. `pnpm -r lint` (unless `--skip-checks`) — runs in all workspaces
+3. `pnpm -r test:unit --run` (unless `--skip-checks`) — runs vitest in run-once mode
+4. `pnpm -r build` (Vue package + docs app)
+5. Compresses `apps/docs/dist/` to `dist.tar.gz`
+6. `scp` uploads to server
+7. `ssh` extracts on server
+8. Cleans up local artifact
+9. Compares local vue package version against npm and prints a reminder at the end if needed
+
+> **Why all workspaces?** `apps/docs` imports `@dowar/ionic-extra-vue` as a workspace dependency. If the Vue package fails lint/test, the docs build fails too. Same approach as the CI/CD pipeline (`pnpm lint` and `pnpm test:unit` root scripts call `pnpm -r ...`).
+>
+> **Why `--run` on vitest?** Without `--run`, vitest enters watch mode (TTY detection) and the script never proceeds past the test stage. `--run` forces run-once-and-exit behavior, matching how GitLab CI runs vitest (non-TTY).
+
+### Vue package version check
+
+Before deploying, the script reads `packages/vue/package.json` and compares it to the version currently published on npm (`@dowar/ionic-extra-vue`):
+
+| Result | What it means | Action |
+|---|---|---|
+| `local == npm` | Nothing to publish | Silent |
+| `local > npm` | Vue package has changes not yet published | **Reminder at end** — non-blocking. Docs deploy is still valid. |
+| `local < npm` | Local is behind npm (unusual) | Warning at end — check git status |
+| `npm unreachable` or `package not published` | Can't verify | Strong warning at start + end |
+
+The check is **never blocking** — docs-only deploys are valid (translations, copy fixes, dependency bumps, etc.) and shouldn't require a vue package publish. The reminder helps you catch the case where you intended to publish but forgot.
+
+### Option B: Step-by-step (fallback / understanding)
 
 Get the connection values from the GitLab CI/CD variables
 (`DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`).
@@ -249,7 +310,7 @@ localization engine translates them into the target locales (`en.json`,
 | File | Purpose |
 |---|---|
 | [`apps/docs/i18n.json`](apps/docs/i18n.json) | Lingo.dev config (committed). Source `es`, targets `en`/`pt`, bucket `i18n/[locale].json` |
-| `.env` / `.env.example` | Local secrets (gitignored) / template. Holds `LINGODOTDEV_API_KEY` |
+| `.env` / `.env.example` | Local secrets (gitignored) / template. Holds `LINGODOTDEV_API_KEY` (i18n) and `DEPLOY_HOST`/`DEPLOY_PORT`/`DEPLOY_USER`/`DEPLOY_PATH` (manual deploy) |
 | `apps/docs/i18n.lock` | Checksums generated by lingo.dev to track which strings are already translated |
 
 The config is **committed** to the repo but the API key is **never stored**
@@ -261,10 +322,15 @@ in it. The CLI reads `LINGODOTDEV_API_KEY` from the local `.env` file
 1. **Account**: create a free account at [lingo.dev](https://lingo.dev)
    (Sandbox plan is enough for this project).
 2. **API key**: Lingo.dev → Settings → API keys → Create. Copy the key.
-3. **Set the key locally**: copy `.env.example` to `.env` and fill in the key:
+3. **Set the key locally**: copy `.env.example` to `.env` and fill in the key **and deploy variables** (get the deploy values from a maintainer or GitLab → Settings → CI/CD → Variables — see [Local config](#local-config)):
    ```bash
    cp .env.example .env
-   # edit .env and set LINGODOTDEV_API_KEY=your_key_here
+   # edit .env and set:
+   # LINGODOTDEV_API_KEY=your_key_here
+   # DEPLOY_HOST=...
+   # DEPLOY_PORT=...
+   # DEPLOY_USER=...
+   # DEPLOY_PATH=...
    ```
    The CLI reads `.env` automatically. Never paste the key into the repo or
    chat.
