@@ -75,3 +75,7 @@ i18n.cache
 .env
 .env.*
 !.env.example
+scripts/deploy.conf
+.env
+scripts/deploy.conf
+scripts/deploy/.env
