@@ -210,6 +210,10 @@
         "title": "Borde",
         "description": "Define la visibilidad del borde del componente. El borde será visible únicamente cuando se especifique un color válido.",
         "documentation": "Documentación de Ionic Framework."
+      },
+      "shadow": {
+        "title": "Sombra",
+        "description": "El siguiente ejemplo muestra la diferencia entre el componente con y sin sombra."
       }
     },
     "props": {
@@ -226,6 +230,10 @@
         "attribute": "expanded",
         "type": "boolean",
         "default": "false"
+      },
+      "shadow": {
+        "name": "Sombra",
+        "description": "Define si el componente muestra o no la sombra."
       }
     },
     "anatomy": {

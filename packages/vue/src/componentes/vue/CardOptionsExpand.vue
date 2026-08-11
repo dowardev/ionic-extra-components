@@ -6,6 +6,8 @@
       '--ion-color-current': `var(--ion-color-${props.border.color})`,
     }"
     :class="{
+      'card-expand-shadow': shadow,
+      'card-expand-no-shadow': !shadow,
       'border-animated': border.active && border.type === 'animated',
       'border-solid': border.active && border.type === 'solid',
     }"
@@ -26,6 +28,7 @@ import { Animation, createAnimation } from "@ionic/vue";
 const props = withDefaults(
   defineProps<{
     expanded?: boolean;
+    shadow?: boolean;
     border?: {
       active: boolean;
       type: "solid" | "animated";
@@ -34,6 +37,7 @@ const props = withDefaults(
   }>(),
   {
     expanded: false,
+    shadow: true,
     border: () => ({
       active: false,
       type: "solid",
@@ -188,6 +192,16 @@ async function toggleExpand() {
 
 ion-card {
   border: 2px solid transparent;
+}
+
+.card-expand-shadow,
+.card-expand-shadow::part(native) {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card-expand-no-shadow,
+.card-expand-no-shadow::part(native) {
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
