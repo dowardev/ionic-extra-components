@@ -197,6 +197,10 @@
         "title": "Border",
         "description": "Defines the visibility of the component's border. The border will only be visible when a valid color is specified.",
         "documentation": "Ionic Framework Documentation."
+      },
+      "shadow": {
+        "title": "Shadow",
+        "description": "The following example shows the difference between the component with and without shadow."
       }
     },
     "props": {
@@ -213,6 +217,10 @@
         "attribute": "expanded",
         "type": "boolean",
         "default": "false"
+      },
+      "shadow": {
+        "name": "Shadow",
+        "description": "Defines whether the component shows the shadow."
       }
     },
     "anatomy": {

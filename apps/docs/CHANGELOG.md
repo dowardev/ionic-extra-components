@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **CardExpandOptionsDocPage**: new "Shadow" example section showing the component with and without its shadow, a playground `shadow` toggle, and the prop in the props table; added `en`/`es`/`pt` translations for the new section and prop, plus a `card-expand-shadow` snippet.
+
 ### Fixed
 
 - **CardCodeDocPage**: flattened the 7 single-column `<ion-row><ion-col>` example wrappers (multi-column responsive grids left intact) and reset the `ion-card` horizontal margin via `:deep()` so the example cards match the description's width. Vertical margin is preserved so adjacent cards keep their separation.

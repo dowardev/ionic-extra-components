@@ -2,7 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- **CardOptionsExpand**: new `shadow` prop (default `true`) that controls the card box-shadow, mirroring the existing `CardCode` pattern (`::part(native)`).
+
 ### Fixed
+
+- **CardOptionsExpand**: expand/contract animation and border-color sync now resolve the native `ion-card` element via `$el`. Previously, when consumers register Ionic components globally (the standard Ionic Vue setup), the template ref returned the component instance and `createAnimation` failed silently — the expand animation and the border-color update broke at runtime.
 
 - **CardCode**: removed `ion-card-content` wrapper that was stacking its padding on top of the `<pre>`'s own padding. Typography is preserved by the existing `.code-wrapper pre` rule.
 

@@ -275,6 +275,126 @@
               </ion-col>
             </ion-row>
           </section>
+
+          <!-- shadow -->
+          <section class="example-section">
+            <h3>
+              {{
+                getTranslation({
+                  key: "cardExpandOptions.examples.shadow.title",
+                })
+              }}
+            </h3>
+
+            <ion-row>
+              <ion-col>
+                <section class="sect-component-description">
+                  <p>
+                    <ion-text>
+                      {{
+                        getTranslation({
+                          key: "cardExpandOptions.examples.shadow.description",
+                        })
+                      }}
+                    </ion-text>
+                  </p>
+                </section>
+
+                <ion-row>
+                  <ion-col>
+                    <CardOptionsExpand
+                      :expanded="cardShadowTrueExpanded"
+                      :shadow="true"
+                    >
+                      <template #header>
+                        <ion-item
+                          button
+                          :aria-expanded="cardShadowTrueExpanded"
+                          lines="none"
+                          @click="cardShadowTrueExpanded = !cardShadowTrueExpanded"
+                          @keydown.enter.space.prevent="
+                            cardShadowTrueExpanded = !cardShadowTrueExpanded
+                          "
+                        >
+                          <ion-label>Opciones con sombra</ion-label>
+                          <ion-icon
+                            slot="end"
+                            :icon="
+                              cardShadowTrueExpanded ? chevronUpOutline : chevronDownOutline
+                            "
+                            aria-hidden="true"
+                          />
+                        </ion-item>
+                      </template>
+
+                      <template #content>
+                        <ion-item button>
+                          <ion-label>Opción 1</ion-label>
+                        </ion-item>
+
+                        <ion-item button>
+                          <ion-label>Opción 2</ion-label>
+                        </ion-item>
+                      </template>
+                    </CardOptionsExpand>
+                  </ion-col>
+                </ion-row>
+
+                <ion-row>
+                  <ion-col>
+                    <CardOptionsExpand
+                      :expanded="cardShadowFalseExpanded"
+                      :shadow="false"
+                    >
+                      <template #header>
+                        <ion-item
+                          button
+                          :aria-expanded="cardShadowFalseExpanded"
+                          lines="none"
+                          @click="cardShadowFalseExpanded = !cardShadowFalseExpanded"
+                          @keydown.enter.space.prevent="
+                            cardShadowFalseExpanded = !cardShadowFalseExpanded
+                          "
+                        >
+                          <ion-label>Opciones sin sombra</ion-label>
+                          <ion-icon
+                            slot="end"
+                            :icon="
+                              cardShadowFalseExpanded ? chevronUpOutline : chevronDownOutline
+                            "
+                            aria-hidden="true"
+                          />
+                        </ion-item>
+                      </template>
+
+                      <template #content>
+                        <ion-item button>
+                          <ion-label>Opción 1</ion-label>
+                        </ion-item>
+
+                        <ion-item button>
+                          <ion-label>Opción 2</ion-label>
+                        </ion-item>
+                      </template>
+                    </CardOptionsExpand>
+                  </ion-col>
+                </ion-row>
+
+                <!-- code -->
+                <CardCode
+                  :shadow="false"
+                  language="vue"
+                  :prettier-format="true"
+                  :border="true"
+                  :code="snippetShadow"
+                >
+                  <template #icon>
+                    <ion-icon :icon="logoVue"> </ion-icon>
+                  </template>
+                </CardCode>
+              </ion-col>
+            </ion-row>
+          </section>
         </section>
       </template>
 
@@ -327,12 +447,24 @@
                   </ion-item>
                 </ion-col>
               </ion-row>
+
+              <ion-row>
+                <ion-col size="12" size-md="6">
+                  <ion-item>
+                    <ion-label position="stacked">{{
+                      getTranslation({ key: "cardExpandOptions.props.shadow.name" })
+                    }}</ion-label>
+                    <ion-toggle v-model="playgroundState.shadow" />
+                  </ion-item>
+                </ion-col>
+              </ion-row>
             </ion-grid>
           </template>
 
           <template #preview>
             <CardOptionsExpand
               :expanded="playgroundState.expanded"
+              :shadow="playgroundState.shadow"
               :border="{
                 active: playgroundState.borderActive,
                 type: playgroundState.borderType,
@@ -389,6 +521,7 @@ import ComponentPlayground from "./ComponentPlayground.vue";
 import { logoVue, chevronUpOutline, chevronDownOutline } from "ionicons/icons";
 import snippetBasic from "./snippets/card-expand-border-basic.vue?raw";
 import snippetAnimated from "./snippets/card-expand-border-animated.vue?raw";
+import snippetShadow from "./snippets/card-expand-shadow.vue?raw";
 // end components
 
 // controllers
@@ -407,10 +540,13 @@ const basicTasks = ref([
 ]);
 const cardBorderSolidExpanded = ref(false);
 const cardBorderAnimatedExpanded = ref(false);
+const cardShadowTrueExpanded = ref(false);
+const cardShadowFalseExpanded = ref(false);
 
 // playground state
 const playgroundState = reactive({
   expanded: false,
+  shadow: true,
   borderActive: false,
   borderType: "solid" as const,
   borderColor: "primary" as const,
@@ -469,6 +605,15 @@ const props = computed(() => [
     attribute: "expanded",
     type: "boolean",
     default: "false",
+  },
+  {
+    name: getTranslation({ key: "cardExpandOptions.props.shadow.name" }),
+    description: getTranslation({
+      key: "cardExpandOptions.props.shadow.description",
+    }),
+    attribute: "shadow",
+    type: "boolean",
+    default: "true",
   },
 ]);
 

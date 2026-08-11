@@ -6,6 +6,8 @@
       '--ion-color-current': `var(--ion-color-${props.border.color})`,
     }"
     :class="{
+      'card-expand-shadow': shadow,
+      'card-expand-no-shadow': !shadow,
       'border-animated': border.active && border.type === 'animated',
       'border-solid': border.active && border.type === 'solid',
     }"
@@ -21,11 +23,13 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, nextTick } from "vue";
 import { Animation, createAnimation } from "@ionic/vue";
+import type { ComponentPublicInstance } from "vue";
 
 // component props
 const props = withDefaults(
   defineProps<{
     expanded?: boolean;
+    shadow?: boolean;
     border?: {
       active: boolean;
       type: "solid" | "animated";
@@ -34,6 +38,7 @@ const props = withDefaults(
   }>(),
   {
     expanded: false,
+    shadow: true,
     border: () => ({
       active: false,
       type: "solid",
@@ -47,7 +52,7 @@ const emit = defineEmits<{
 // end component props
 
 // vars
-const cardRef = ref<HTMLElement | null>(null);
+const cardRef = ref<HTMLElement | ComponentPublicInstance | null>(null);
 const isExpanded = ref(false);
 let expandAnimation: Animation;
 let contractAnimation: Animation;
@@ -55,9 +60,8 @@ let contractAnimation: Animation;
 
 // life
 onMounted(() => {
-  if (cardRef.value) {
-    const element = cardRef.value;
-
+  const element = getCardElement();
+  if (element) {
     expandAnimation = createAnimation()
       .addElement(element)
       .duration(200)
@@ -95,8 +99,9 @@ watch(
 watch(
   () => props.border.color,
   (newColor) => {
-    if (cardRef.value) {
-      cardRef.value.style.setProperty(
+    const element = getCardElement();
+    if (element) {
+      element.style.setProperty(
         "--ion-color-current",
         `var(--ion-color-${newColor})`,
       );
@@ -111,6 +116,13 @@ function getReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function getCardElement(): HTMLElement | null {
+  const refValue = cardRef.value;
+  if (!refValue) return null;
+  if (refValue instanceof HTMLElement) return refValue;
+  return (refValue.$el as HTMLElement | undefined) ?? null;
+}
+
 async function toggleExpand() {
   if (getReducedMotion()) {
     isExpanded.value = !isExpanded.value;
@@ -119,9 +131,10 @@ async function toggleExpand() {
   }
 
   if (isExpanded.value) {
-    if (cardRef.value) {
+    const element = getCardElement();
+    if (element) {
       await nextTick();
-      const height = cardRef.value.offsetHeight;
+      const height = element.offsetHeight;
       contractAnimation.keyframes([
         { offset: 0, height: `${height}px` },
         { offset: 1, height: "55px" },
@@ -131,10 +144,11 @@ async function toggleExpand() {
     isExpanded.value = false;
     await contractAnimation?.play();
   } else {
-    if (cardRef.value) {
+    const element = getCardElement();
+    if (element) {
       isExpanded.value = true;
       await nextTick();
-      const finalHeight = cardRef.value.scrollHeight;
+      const finalHeight = element.scrollHeight;
       isExpanded.value = false;
 
       expandAnimation.keyframes([
@@ -188,6 +202,16 @@ async function toggleExpand() {
 
 ion-card {
   border: 2px solid transparent;
+}
+
+.card-expand-shadow,
+.card-expand-shadow::part(native) {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card-expand-no-shadow,
+.card-expand-no-shadow::part(native) {
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

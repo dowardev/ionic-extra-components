@@ -220,6 +220,9 @@ importers:
       '@vitejs/plugin-vue':
         specifier: ^4.0.0
         version: 4.6.2(vite@5.2.14(@types/node@22.13.1)(terser@5.48.0))(vue@3.5.13(typescript@5.7.3))
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.4.6
       jsdom:
         specifier: ^22.1.0
         version: 22.1.0
