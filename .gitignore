@@ -79,3 +79,6 @@ scripts/deploy.conf
 .env
 scripts/deploy.conf
 scripts/deploy/.env
+
+# ODD task notes stay local-only
+odd/
