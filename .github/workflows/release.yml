@@ -1,0 +1,433 @@
+# ============================================================
+# ionic-extra-components — GitHub Actions
+#
+# Canonical pipeline for the GitHub-hosted repos of the dowardev
+# namespace. The npm publish and the docs deploy happen on a release tag;
+# pull requests only validate.
+#
+# Deploy methods:
+#   - Official: this pipeline, triggered by a semver tag.
+#   - Fast path: scripts/deploy/deploy.sh, a local shortcut to try a fix in
+#     production without waiting for the tag pipeline. Whatever is tried that
+#     way has to go through this pipeline afterwards.
+#
+# The jobs live in a single workflow so the build artifact flows from
+# `build` to `publish_npm` and `deploy_docs`: nothing is rebuilt downstream.
+#
+# Job names are the required checks:
+#   lint | test | build | ssh_preflight | workflow_scripts
+#   publish_npm | deploy_docs | rollback
+# ============================================================
+
+name: Release
+
+on:
+  pull_request:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to roll back to (empty = previous tag computed automatically)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================
+  # Lint stage
+  # ============================================================
+
+  # Gate de tag semver: las expresiones de GitHub Actions no tienen regex
+  # (no existe `matches()`), asi que el filtro exacto de las tag rules de
+  # GitLab (^vX.Y.Z con prerelease opcional) se evalua aqui en bash.
+  # Salida `release`: 'true' solo para tags semver validas.
+  release_gate:
+    name: release_gate
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.check.outputs.release }}
+      stable: ${{ steps.check.outputs.stable }}
+    steps:
+      - id: check
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc|dryrun)\.[0-9]+)?$ ]]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            # `stable` distingue un release de verdad de una validacion: solo
+            # los tags sin prerelease publican en npm. Un tag `-dryrun.N` es
+            # una prueba del pipeline y no debe tocar el registro.
+            if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "stable=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "stable=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "stable=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' || needs.release_gate.outputs.release == 'true'
+    needs: [release_gate]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.3.0'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run lint
+        run: pnpm lint
+
+  # ============================================================
+  # Test stage
+  # ============================================================
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' || needs.release_gate.outputs.release == 'true'
+    needs: [release_gate, lint]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.3.0'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm test:unit
+
+  # ============================================================
+  # Build stage
+  # ============================================================
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' || needs.release_gate.outputs.release == 'true'
+    needs: [release_gate, lint]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.3.0'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the npm package and the docs site
+        run: |
+          pnpm --filter @dowar/ionic-extra-vue build
+          pnpm --filter @ionic-extra/docs build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            packages/vue/dist/
+            apps/docs/dist/
+          retention-days: 1
+
+  # ============================================================
+  # Deploy stage
+  # ============================================================
+
+  # ============================================================
+  # Preflight SSH: verifica que la llave de CI este autorizada
+  # en el servidor. Corre en paralelo con los builds, asi una
+  # llave caida se detecta en segundos en vez de al final del
+  # deploy, y el error dice exactamente que hacer.
+  # ============================================================
+  ssh_preflight:
+    name: ssh_preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [release_gate]
+    if: always() && (needs.release_gate.outputs.release == 'true' || github.event_name == 'workflow_dispatch')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check deploy key against the server
+        env:
+          DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+        run: bash .github/scripts/ssh-preflight.sh
+
+  # El codigo de los workflows tiene su propio test: el preflight SSH corre
+  # contra un ssh stub que reproduce cada falla posible del servidor, asi que
+  # un cambio en el diagnostico o en los reintentos no llega al release.
+  workflow_scripts:
+    name: workflow_scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the deploy preflight script
+        run: bash .github/scripts/ssh-preflight.test.sh
+
+  deploy_docs:
+    name: deploy_docs
+    runs-on: ubuntu-latest
+    needs: [release_gate, build]
+    # sin este gate el deploy se dispararia en cada pull_request
+    if: needs.release_gate.outputs.release == 'true'
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      # GitLab hacia el setup a mano: id_rsa + known_hosts + ~/.ssh/config con
+      # los algoritmos RSA legacy. Se replica igual: la accion
+      # webfactory/ssh-agent no tiene input para known_hosts.
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          eval $(ssh-agent -s) && ssh-add ~/.ssh/id_rsa
+          printf '%s\n' "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          printf 'Host *\n  HostKeyAlgorithms +ssh-rsa\n  PubkeyAcceptedAlgorithms +ssh-rsa\n' > ~/.ssh/config
+
+      - name: Verify the deploy key is authorized on the server
+        env:
+          DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+        run: bash .github/scripts/ssh-preflight.sh
+
+      - name: Deploy docs
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_PATH_DOCS: ${{ vars.DEPLOY_PATH_DOCS }}
+        run: |
+          tar czvf dist.tar.gz -C apps/docs/dist .
+          scp -P "$SSH_PORT" dist.tar.gz "$SSH_USER@$SSH_HOST:$DEPLOY_PATH_DOCS"
+          ssh -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "cd $DEPLOY_PATH_DOCS && tar xzvf dist.tar.gz && rm dist.tar.gz"
+
+  # ============================================================
+  # Rollback stage (manual en GitLab -> workflow_dispatch)
+  # ============================================================
+
+  rollback:
+    name: rollback
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.3.0'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      # GitLab hacia el setup a mano: id_rsa + known_hosts + ~/.ssh/config con
+      # los algoritmos RSA legacy. Se replica igual: la accion
+      # webfactory/ssh-agent no tiene input para known_hosts.
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          eval $(ssh-agent -s) && ssh-add ~/.ssh/id_rsa
+          printf '%s\n' "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          printf 'Host *\n  HostKeyAlgorithms +ssh-rsa\n  PubkeyAcceptedAlgorithms +ssh-rsa\n' > ~/.ssh/config
+
+      - name: Resolve previous release tag
+        id: prev
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$REQUESTED_TAG" ]; then
+            echo "tag=$REQUESTED_TAG" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          PREVIOUS_TAG=$(git tag --list "v*" --sort=-version:refname | sed -n '2p')
+          if [ -z "$PREVIOUS_TAG" ]; then
+            echo "No previous release tag to roll back to (only one v* tag exists). Nothing to do."
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Rolling back to $PREVIOUS_TAG"
+          echo "tag=$PREVIOUS_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Build previous release
+        if: steps.prev.outputs.tag != ''
+        env:
+          PREVIOUS_TAG: ${{ steps.prev.outputs.tag }}
+        run: |
+          git checkout "$PREVIOUS_TAG"
+          pnpm install --frozen-lockfile
+          pnpm --filter @ionic-extra/docs build
+
+      - name: Verify the deploy key is authorized on the server
+        env:
+          DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+        run: bash .github/scripts/ssh-preflight.sh
+
+      - name: Deploy previous release
+        if: steps.prev.outputs.tag != ''
+        env:
+          PREVIOUS_TAG: ${{ steps.prev.outputs.tag }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_PATH_DOCS: ${{ vars.DEPLOY_PATH_DOCS }}
+        run: |
+          tar czvf dist.tar.gz -C apps/docs/dist .
+          scp -P "$SSH_PORT" dist.tar.gz "$SSH_USER@$SSH_HOST:$DEPLOY_PATH_DOCS"
+          ssh -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "cd $DEPLOY_PATH_DOCS && tar xzvf dist.tar.gz && rm dist.tar.gz"
+
+  # ============================================================
+  # Publish stage
+  # Publica el paquete npm. En GitLab NO habia job de publish (se
+  # publicaba a mano desde una maquina local); esto lo automatiza con el
+  # mismo criterio que el deploy.
+  #
+  # - Solo publica en un tag de release estable: un tag `-dryrun.N` o un
+  #   prerelease (`-alpha/-beta/-rc`) valida el pipeline pero NO toca el
+  #   registro de npm. El gate es `release_gate.outputs.stable`.
+  #
+  # - Solo se publica packages/vue (@dowar/ionic-extra-vue): el
+  #   package.json de la raiz conserva el nombre viejo `ionic-extra-components`,
+  #   que esta deprecado.
+  # - Reutiliza el build ya testeado (artifact), no recompila.
+  # - No publica si esa version ya esta en el registro.
+  # - Sin el secret NPM_TOKEN el job FALLA (no omite en silencio): si hay
+  #   algo que publicar y no hay credencial, el release tiene que quedar en
+  #   rojo. Si no hay nada que publicar, el job se omite igual.
+  # ============================================================
+  publish_npm:
+    name: publish:npm
+    runs-on: ubuntu-latest
+    needs: [release_gate, build]
+    if: startsWith(github.ref, 'refs/tags/') && needs.release_gate.outputs.stable == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.3.0'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Download the tested build
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      - name: Check the version against the npm registry
+        id: version
+        env:
+          PACKAGE_DIR: packages/vue
+        run: |
+          set -euo pipefail
+          name=$(node -p "require('./$PACKAGE_DIR/package.json').name")
+          version=$(node -p "require('./$PACKAGE_DIR/package.json').version")
+          echo "package=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          published=$( { npm view "$name" versions --json 2>/dev/null || true; } | node -e '
+            let raw = "";
+            process.stdin.on("data", (chunk) => (raw += chunk));
+            process.stdin.on("end", () => {
+              try {
+                const parsed = JSON.parse(raw);
+                console.log(Array.isArray(parsed) ? parsed.join(" ") : String(parsed));
+              } catch (error) {
+                console.log("");
+              }
+            });
+          ' )
+          if [[ " $published " == *" $version "* ]]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "La version $version de $name ya esta publicada: se omite." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to npm
+        if: steps.version.outputs.publish == 'true'
+        working-directory: packages/vue
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PACKAGE_NAME: ${{ steps.version.outputs.package }}
+          PACKAGE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [[ -z "${NODE_AUTH_TOKEN:-}" ]]; then
+            echo "::notice::No hay secret NPM_TOKEN: se intenta con trusted publishing (OIDC). Si no esta configurado en npmjs.com, la publicacion falla."
+          fi
+          if ! npm publish --provenance --access public; then
+            echo "::error::No se pudo publicar $PACKAGE_NAME@$PACKAGE_VERSION: falta la credencial (secret NPM_TOKEN o trusted publishing de npm en npmjs.com)"
+            echo "Publicacion fallida: falta la credencial para $PACKAGE_NAME@$PACKAGE_VERSION" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

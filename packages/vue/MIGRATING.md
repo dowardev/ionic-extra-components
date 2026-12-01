@@ -65,4 +65,4 @@ further updates.
   **identical** between the old and new packages.
 
 If you find any incompatibility, open an issue at
-<https://gitlab.com/dowardev/ionic-extra-components/-/issues>.
+<https://github.com/dowardev/ionic-extra-components/issues>.
