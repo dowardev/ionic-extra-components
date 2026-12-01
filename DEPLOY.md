@@ -147,8 +147,20 @@ The pipeline accepts `vX.Y.Z`, `vX.Y.Z-alpha.N`, `vX.Y.Z-beta.N`,
 `vX.Y.Z-rc.N`, and `vX.Y.Z-dryrun.N`. Anything else is ignored.
 
 ⚠️ **Important:** `dryrun` tags trigger the full pipeline including the docs
-deploy, but they never publish the npm package (`@dowar/ionic-extra-vue`): the
-publish job only runs for a non-prerelease release tag.
+deploy, but they never publish the npm package (`@dowar/ionic-extra-vue`). The
+same applies to the prerelease tags (`-alpha.N`, `-beta.N`, `-rc.N`).
+
+The npm publication only runs on a **stable release tag** (`vX.Y.Z`). The
+`release_gate` job exposes two outputs to enforce that:
+
+| Tag | `release` | `stable` | Deploys the docs | Publishes to npm |
+|---|---|---|---|---|
+| `v0.16.2` | `true` | `true` | yes | **yes** |
+| `v0.0.0-dryrun.1` | `true` | `false` | yes | no |
+| `v0.17.0-rc.1` | `true` | `false` | yes | no |
+
+So a validation tag exercises the whole pipeline without touching the npm
+registry.
 
 ### Rollback
 

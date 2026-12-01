@@ -6,7 +6,7 @@
   "homepage": "https://ionic-components.dowar.xyz/",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/dowardev/ionic-extra-components.git"
+    "url": "https://github.com/dowardev/ionic-extra-components.git"
   },
   "keywords": [
     "ionic",
