@@ -127,3 +127,5 @@ in DEPLOY.md (API key stored in a local `.env` as `LINGODOTDEV_API_KEY`).
 ## 📄 License
 
 [GPL-3.0](LICENSE)
+
+[![Built with Gentle-AI](https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/docs/assets/brand/built-with-gentle-ai.png)](https://github.com/Gentleman-Programming/gentle-ai)
