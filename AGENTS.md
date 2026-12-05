@@ -4,8 +4,6 @@
 > For humans with questions about the project: see [README.md](README.md).
 > For deployments and publishing: see [DEPLOY.md](DEPLOY.md).
 
----
-
 ## Global rules
 
 | Rule | Explanation |
@@ -14,8 +12,6 @@
 | **No `ion-page`, `ion-header`, `ion-content`** | Library components are reusable. Those elements belong to the consuming app. |
 | **Import Ionic explicitly** | Every component must import the Ionic components it uses in its `<script setup>`. |
 | **Ionic-first layout** | Prefer `ion-grid`/`ion-row`/`ion-col`, `ion-list`/`ion-item`, `ion-card` and CSS utilities (`ion-padding-*`, `ion-text-*`) over `<div>` with manual styles. |
-
----
 
 ## Vue / TypeScript conventions
 
@@ -57,8 +53,6 @@ Components **must** follow this order, with numbered comments:
 | Composable | `use<Name>.ts` | `useElementList.ts` |
 | Public types | `PascalCase` | `CardAlertProps` |
 
----
-
 ## Version phase conventions
 
 Package phase (`alfa` | `beta` | `rc` | `stable`) is determined by SemVer prerelease tags:
@@ -80,8 +74,6 @@ Phase colors (Ionic colors):
 - `success` → RC
 - `primary` → Stable
 
----
-
 ## File index
 
 > Which file to edit for each common task.
@@ -102,14 +94,10 @@ Phase colors (Ionic colors):
 | Use template for new component | `guides/TemplateComponent.vue` |
 | Use template for new composable | `guides/TemplateComposable.ts` |
 
----
-
 ## Code style
 
 - **No añadir comentarios innecesarios** (explicativos, "this function does X", etc.)
 - **Excepción**: headers de licencia/copyright (SPDX, GPL, MIT, etc.) en archivos fuente (`.vue`, `.ts`, `.js`, etc.) — se permiten y recomiendan según la licencia del proyecto
-
----
 
 ## Agent workflow
 
@@ -128,11 +116,46 @@ Phase colors (Ionic colors):
    ```
 6. Do not commit (unless the user asks).
 
----
-
 ## What's NOT here
 
 | If you need… | Look in… |
 |---|---|
 | Project introduction, installing as a library, dev commands | [`README.md`](README.md) |
 | Deploy process, npm publishing, troubleshooting | [`DEPLOY.md`](DEPLOY.md) |
+
+## Ticket / Issue Policy
+
+NEVER create or edit GitHub issues (or any external issue/ticket) without the user explicitly asking for it. Creating an issue is a mutation an agent must never do on its own initiative — even when a finding, follow-up, or proposal seems obvious. If you think an issue is warranted, propose it in the conversation and ask the user first; only create it after an explicit request. This also covers branch names derived from issues: do not branch off an issue that was not requested.
+
+This rule exists because tickets (unlike code) are project-planning artifacts the user owns: content, priority, and even whether an item deserves a ticket are the user's decisions, not the agent's. The same applies to changelog/package edits that imply a release decision — propose, don't act.
+
+Before creating anything, search for open duplicates first:
+  gh issue list --repo dowardev/ionic-extra-components --state open --search "QUERY" --limit 20
+If a clear duplicate exists, do NOT create a second one: comment on the existing
+issue and ask the user (comment on the existing / create anyway).
+
+
+## Formato HTML / Vue / Ionic (legibilidad para review)
+
+- Dejá UNA línea en blanco entre cada par de elementos hermanos, en TODOS los niveles de anidación (no solo primer nivel).
+- No agregues línea en blanco justo después de la apertura ni justo antes del cierre, solo ENTRE hermanos.
+
+Ejemplo correcto:
+
+```vue
+<ion-item>
+  <ion-label>Título</ion-label>
+
+  <ion-button>Guardar</ion-button>
+</ion-item>
+```
+
+Ejemplo incorrecto (sin saltos):
+
+```vue
+<ion-item>
+  <ion-label>Título</ion-label>
+  <ion-button>Guardar</ion-button>
+</ion-item>
+```
+

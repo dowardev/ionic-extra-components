@@ -6,11 +6,12 @@
 
 ## 🟢 Executive summary
 
-- **Website** → pushing a **semver tag** (e.g. `v0.8.1`, `v1.0.0-rc.1`)
-  triggers an automated GitLab pipeline that builds, packages and uploads
-  files to the server.
-- **npm packages** → published **manually** from your local terminal
-  (independent from the website deploy).
+- **Official deploy** → pushing a **semver tag** (e.g. `v0.16.1`, `v1.0.0-rc.1`)
+  triggers the GitHub Actions pipeline, which builds, publishes the npm package
+  and uploads the documentation to the server.
+- **Fast path (auxiliary)** → `scripts/deploy/deploy.sh` is a local shortcut to
+  try a fix in production without waiting for the tag pipeline. Whatever is
+  tried that way has to go through the CI/CD afterwards.
 
 ```
 git tag v0.8.1 && git push origin v0.8.1
@@ -36,21 +37,28 @@ git tag v0.8.1 && git push origin v0.8.1
 
 ## 🔵 Prerequisites
 
-### GitLab CI/CD variables
+### GitHub Actions configuration
 
-| Variable | Purpose |
+Configure the deploy credentials and the server coordinates in **GitHub → Settings
+→ Secrets and variables → Actions**. The exact names and their purpose are
+documented in [`CI_TEMPLATE.md`](CI_TEMPLATE.md).
+
+| Kind | Purpose |
 |---|---|
-| `SSH_PRIVATE_KEY` | Private SSH key — auth to deploy server |
-| `SSH_KNOWN_HOSTS` | SSH host fingerprint line. Get with: `ssh-keyscan -p <port> <host>` |
-| `DEPLOY_HOST` | Server hostname or IP |
-| `DEPLOY_PORT` | SSH port |
-| `DEPLOY_USER` | SSH user |
-| `DEPLOY_PATH` | Remote path where site files are extracted |
-| `HEALTHCHECK_URL` | Public URL checked after deploy by the `post-deploy` job |
+| Repository secret | Private SSH key used to authenticate against the deploy server |
+| Repository secret | SSH host fingerprint line, captured once with `ssh-keyscan -p <port> <host>` |
+| Repository secret | npm publish credential (fallback when trusted publishing is not configured) |
+| Repository variable | Server hostname or IP |
+| Repository variable | SSH port |
+| Repository variable | SSH user |
+| Repository variable | Remote path where the site files are extracted |
+| Repository variable | Public URL checked after the deploy |
 
-> **Security:** Real values are not committed to the repo. Configure each variable in GitLab → Settings → CI/CD → Variables with the actual values for your deploy server.
-> Mark `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` as **Masked**.
-
+> **Security:** Real values are not committed to the repo. Mark the SSH ones as **Masked**.
+>
+> The host fingerprint is captured once, locally, and stored as a whole line.
+> Never call `ssh-keyscan` inside the pipeline (MITM risk). The preflight script
+> fails if the stored entry does not match the server and port.
 ### npm
 
 | Requirement | Where to configure |
@@ -67,7 +75,7 @@ git tag v0.8.1 && git push origin v0.8.1
 
 - **`.env`** (gitignored, copy from `.env.example`) — holds `LINGODOTDEV_API_KEY` for i18n and `DEPLOY_HOST`/`DEPLOY_PORT`/`DEPLOY_USER`/`DEPLOY_PATH` for manual deploy
 
-**Variable roles** (values are NOT committed — get them from a maintainer or GitLab CI/CD Variables):
+**Variable roles** (values are NOT committed — get them from a maintainer or the GitHub Actions repository variables):
 
 | Variable | Purpose |
 |---|---|
@@ -77,7 +85,7 @@ git tag v0.8.1 && git push origin v0.8.1
 | `DEPLOY_USER` | SSH username on the deploy server |
 | `DEPLOY_PATH` | Remote directory where site files are extracted |
 
-> **Security:** Real server connection values must never be committed to the repo. They live in your local `.env` (gitignored) and in GitLab CI/CD Variables (server-side secrets).
+> **Security:** Real server connection values must never be committed to the repo. They live in your local `.env` (gitignored) and in the GitHub Actions repository secrets.
 
 ### Quick glossary
 
@@ -95,32 +103,42 @@ git tag v0.8.1 && git push origin v0.8.1
 
 Pushing a **semver tag** (`v<major>.<minor>.<patch>`, optionally with
 `-alpha.N`, `-beta.N`, or `-rc.N`) runs the pipeline defined in
-[`.gitlab-ci.yml`](.gitlab-ci.yml).
+[`.github/workflows/release.yml`](.github/workflows/release.yml).
 
-### Stages
+### Jobs
 
-| Stage | What it does | Approximate duration |
-|---|---|---|---|
-| **build_docs** | `pnpm install`, compiles Vue package + docs app | 1–2 min |
-| **package_docs** | Compresses `apps/docs/dist/` into `dist.tar.gz` | < 10 s |
-| **deploy_docs** | Sends `.tar.gz` to the server and extracts it | < 15 s |
+| Job | What it does | When |
+|---|---|---|
+| **release_gate** | Validates the tag against the semver rule | every run |
+| **lint** | `pnpm lint` over every workspace | PR and tag |
+| **test** | `pnpm test:unit` over every workspace | PR and tag |
+| **build** | Builds the npm package and the docs site, uploads the artifact | PR and tag |
+| **ssh_preflight** | Checks the deploy key against the server | tag and manual run |
+| **workflow_scripts** | Runs the preflight script test suite | tag and manual run |
+| **publish_npm** | Publishes `@dowar/ionic-extra-vue` from the built artifact | tag only |
+| **deploy_docs** | Sends the docs build to the server and extracts it | tag only |
+| **rollback** | Redeploys a previous tag | manual run only |
+
+The build artifact flows from **build** to **publish_npm** and **deploy_docs**:
+nothing is rebuilt downstream, so what the tests validated is what gets
+published and deployed.
 
 ### How to trigger and follow
 
-1. Create and push a tag: `git tag v0.8.1 && git push origin v0.8.1`
-2. Go to GitLab → **CI/CD → Pipelines** (a new pipeline appears).
-3. Select the pipeline; each job should be green ✅.
+1. Create and push a tag: `git tag v0.16.1 && git push origin v0.16.1`
+2. Go to GitHub → **Actions** (a new run appears).
+3. Select the run; each job should be green ✅.
 4. Visit <https://ionic-components.dowar.xyz/> to confirm changes.
 
 ### Validation deploys (dryrun)
 
-To exercise the GitLab CI pipeline end-to-end against the real server without
-polluting the release history, push a tag with the `-dryrun.N` suffix:
+To exercise the pipeline end-to-end against the real server without polluting
+the release history, push a tag with the `-dryrun.N` suffix:
 
 ```bash
 git tag -a v0.0.0-dryrun.1 -m "dryrun: validate CI changes against server"
 git push origin v0.0.0-dryrun.1
-# ... watch pipeline, verify behaviour ...
+# ... watch the run, verify behaviour ...
 git tag -d v0.0.0-dryrun.1
 git push origin :refs/tags/v0.0.0-dryrun.1
 ```
@@ -129,9 +147,32 @@ The pipeline accepts `vX.Y.Z`, `vX.Y.Z-alpha.N`, `vX.Y.Z-beta.N`,
 `vX.Y.Z-rc.N`, and `vX.Y.Z-dryrun.N`. Anything else is ignored.
 
 ⚠️ **Important:** `dryrun` tags trigger the full pipeline including the docs
-deploy, but they never publish the npm package (`@dowar/ionic-extra-vue`).
-npm publishing is manual — see [Publishing a new npm package version](#-publishing-a-new-npm-package-version).
+deploy, but they never publish the npm package (`@dowar/ionic-extra-vue`). The
+same applies to the prerelease tags (`-alpha.N`, `-beta.N`, `-rc.N`).
 
+The npm publication only runs on a **stable release tag** (`vX.Y.Z`). The
+`release_gate` job exposes two outputs to enforce that:
+
+| Tag | `release` | `stable` | Deploys the docs | Publishes to npm |
+|---|---|---|---|---|
+| `v0.16.2` | `true` | `true` | yes | **yes** |
+| `v0.0.0-dryrun.1` | `true` | `false` | yes | no |
+| `v0.17.0-rc.1` | `true` | `false` | yes | no |
+
+So a validation tag exercises the whole pipeline without touching the npm
+registry.
+
+### Rollback
+
+The **rollback** job can be started manually from the Actions tab
+(**workflow_dispatch**). It accepts a `tag` input — leave it empty to roll back
+to the previous release automatically — and redeploys that version.
+
+### Retries
+
+Only an unreachable server is retried (three attempts with exponential
+backoff). A rejected key or a changed host key is not retried: retrying cannot
+fix either one, and the preflight script says exactly what to correct.
 ---
 
 ## 🔴 Deprecating the legacy package
@@ -144,7 +185,7 @@ the old name must be deprecated on npm so users see a migration notice.
 ```bash
 # After publishing the new package, deprecate the old one:
 npm deprecate ionic-extra-components \
-  "⚠️ This package has been renamed to @dowar/ionic-extra-vue. See https://gitlab.com/dowardev/ionic-extra-components for migration instructions."
+  "⚠️ This package has been renamed to @dowar/ionic-extra-vue. See https://github.com/dowardev/ionic-extra-components for migration instructions."
 ```
 
 ### Verify
@@ -171,7 +212,7 @@ Reads connection variables from `.env` (copy `.env.example` and fill in):
 
 > **Variable values:** see [Local config](#local-config) for the purpose of each deploy variable. The script itself expects `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH` to be set in `.env` — it exits with an error if any is missing.
 >
-> **Why fewer variables than CI/CD?** The local script relies on your local environment: SSH keys in `~/.ssh/` (or your agent) and the server fingerprint already in `~/.ssh/known_hosts`. GitLab CI/CD runners have no such state, so the pipeline needs `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` injected as variables. The script also skips the `HEALTHCHECK_URL` post-deploy check that the pipeline's `post-deploy` job runs.
+> **Why fewer variables than CI/CD?** The local script relies on your local environment: SSH keys in `~/.ssh/` (or your agent) and the server fingerprint already in `~/.ssh/known_hosts`. CI runners have no such state, so the pipeline needs the SSH key and the host fingerprint injected as repository secrets. The script also skips the `HEALTHCHECK_URL` post-deploy check that the pipeline runs.
 >
 > **Pre-deploy checks:** by default the script runs `pnpm lint` + `pnpm test:unit` (parity with the CI/CD `lint` and `test` stages). If any check fails, the deploy is aborted. Pass `--skip-checks` to bypass both checks (use only for urgent hotfixes when you've already validated locally).
 
@@ -188,7 +229,7 @@ The script then:
 
 > **Why all workspaces?** `apps/docs` imports `@dowar/ionic-extra-vue` as a workspace dependency. If the Vue package fails lint/test, the docs build fails too. Same approach as the CI/CD pipeline (`pnpm lint` and `pnpm test:unit` root scripts call `pnpm -r ...`).
 >
-> **Why `--run` on vitest?** Without `--run`, vitest enters watch mode (TTY detection) and the script never proceeds past the test stage. `--run` forces run-once-and-exit behavior, matching how GitLab CI runs vitest (non-TTY).
+> **Why `--run` on vitest?** Without `--run`, vitest enters watch mode (TTY detection) and the script never proceeds past the test stage. `--run` forces run-once-and-exit behavior, matching how CI runs vitest (non-TTY).
 
 ### Vue package version check
 
@@ -205,7 +246,7 @@ The check is **never blocking** — docs-only deploys are valid (translations, c
 
 ### Option B: Step-by-step (fallback / understanding)
 
-Get the connection values from the GitLab CI/CD variables
+Get the connection values from the GitHub Actions repository variables
 (`DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`).
 
 ```bash
@@ -219,7 +260,7 @@ pnpm -r build
 cd apps/docs && tar czvf ../../dist.tar.gz -C dist .
 cd ../..
 
-# 4. Upload to server (replace with values from GitLab Settings → CI/CD → Variables)
+# 4. Upload to server (replace with the values from GitHub → Settings → Secrets and variables → Actions)
 DEPLOY_PORT=<port> DEPLOY_USER=<user> DEPLOY_HOST=<host> DEPLOY_PATH=<path>
 scp -P "$DEPLOY_PORT" dist.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
 
@@ -233,7 +274,7 @@ rm dist.tar.gz
 
 ### Manual deploy checklist
 
-- [ ] Connection variables (`DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`) obtained from GitLab CI/CD settings.
+- [ ] Connection variables (`DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`) obtained from the GitHub Actions repository variables.
 - [ ] SSH access to server verified (`ssh -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST"`).
 - [ ] `pnpm install --frozen-lockfile` runs without errors.
 - [ ] `pnpm -r build` finishes without errors.
@@ -246,8 +287,9 @@ rm dist.tar.gz
 
 ## 🟣 Publishing a new npm package version
 
-This is **independent** from the website deploy. Only applies to publishable
-packages in `packages/<framework>/`.
+The npm publication is **part of the pipeline**: the `publish_npm` job runs on
+the same release tag that deploys the documentation. Only publishable packages
+in `packages/<framework>/` are affected.
 
 | Package | Status |
 |---|---|
@@ -255,46 +297,33 @@ packages in `packages/<framework>/`.
 | `@dowar/ionic-extra-angular` | 🚧 Coming soon |
 | `@dowar/ionic-extra-react` | 🚧 Coming soon |
 
-### Requirements
+### How it works
 
-- **Authenticate with npm** (choose one):
+- The job reuses the artifact built by the `build` job, the same one the tests
+  validated. It never recompiles.
+- If the version is already in the registry, the publication is skipped.
+- The publication carries provenance. The credential is the trusted publisher
+  configured on npmjs.com; the registry token kept in the repository is only
+  the fallback.
+- Without a credential the job **fails** (it never skips in silence): a release
+  that has something to publish and no credential has to stay red.
 
-  ```bash
-  # Option A: interactive login (local)
-  pnpm login
-  # prompts for username / password / email
+> Only `packages/vue` is published. The root `package.json` still carries the
+> old `ionic-extra-components` name, which is deprecated.
 
-  # Option B: token for CI or automated scripts
-  # 1) Generate a token at https://www.npmjs.com/settings/<username>/tokens
-  # 2) Export it before publishing:
-  export NPM_TOKEN=your_token_here
-  ```
-
-  > **Tip:** `pnpm login` is enough if you publish from your machine.
-  > `NPM_TOKEN` is used in GitLab CI to avoid exposing credentials.
-
-### Steps
+### Deprecating a package
 
 ```bash
-# 1.
-cd packages/<framework>
-
-# 2. Build
-pnpm --filter @dowar/ionic-extra-<framework> build
-
-# 3. Run tests
-pnpm --filter @dowar/ionic-extra-<framework> test:unit
-
-# 4. Publish (npm prints the published version, e.g. @dowar/ionic-extra-vue@0.15.0)
-pnpm --filter @dowar/ionic-extra-<framework> publish
+npm deprecate <legacy-name> "<message pointing to the new package>"
 ```
 
 ### npm publish checklist
 
-- [ ] Local build succeeds.
-- [ ] Unit tests pass.
-- [ ] `pnpm publish` succeeds.
+- [ ] The tag was pushed and the pipeline run is green.
+- [ ] The `publish_npm` job ran and published the expected version.
 - [ ] (If applicable) Legacy package deprecated: `npm deprecate <legacy-name> <message>`.
+
+---
 
 ---
 
@@ -322,7 +351,7 @@ in it. The CLI reads `LINGODOTDEV_API_KEY` from the local `.env` file
 1. **Account**: create a free account at [lingo.dev](https://lingo.dev)
    (Sandbox plan is enough for this project).
 2. **API key**: Lingo.dev → Settings → API keys → Create. Copy the key.
-3. **Set the key locally**: copy `.env.example` to `.env` and fill in the key **and deploy variables** (get the deploy values from a maintainer or GitLab → Settings → CI/CD → Variables — see [Local config](#local-config)):
+3. **Set the key locally**: copy `.env.example` to `.env` and fill in the key **and deploy variables** (get the deploy values from a maintainer or from GitHub → Settings → Secrets and variables → Actions — see [Local config](#local-config)):
    ```bash
    cp .env.example .env
    # edit .env and set:
@@ -379,10 +408,10 @@ The CLI only processes strings that changed since the last run (tracked in
 
 | 🔴 | Problem | Likely cause | Solution |
 |---|---|---|---|
-| 🔴 | `Permission denied (publickey)` during deploy | `SSH_PRIVATE_KEY` invalid or expired | Regenerate key, update in GitLab → Settings → CI/CD → Variables |
-| 🔴 | Deploy step uses `DEPLOY_HOST`, `DEPLOY_PORT`, etc. but job fails with empty values | GitLab CI/CD variables not configured | Go to Settings → CI/CD → Variables and add all variables listed in [Prerequisites](#gitlab-ci-cd-variables) |
+| 🔴 | `Permission denied (publickey)` during deploy | `SSH_PRIVATE_KEY` invalid or expired | Regenerate key, update it in GitHub → Settings → Secrets and variables → Actions |
+| 🔴 | Deploy step uses `DEPLOY_HOST`, `DEPLOY_PORT`, etc. but job fails with empty values | The GitHub Actions variables are not configured | Go to Settings → Secrets and variables → Actions and add the variables listed in [Prerequisites](#github-actions-configuration) |
 | 🔴 | `No space left on device` on server | Disk full | SSH into server and clean temp files |
-| 🔴 | `Bad port ''` or `Bad port '$DEPLOY_PORT'` during deploy | Variable value reached the job empty or as literal `$VAR` | Verify the variable in Settings → CI/CD → Variables is set correctly and `.gitlab-ci.yml` has no `variables:` block re-declaring it with `"$VAR"` literals |
+| 🔴 | `Bad port ''` or `Bad port '$DEPLOY_PORT'` during deploy | Variable value reached the job empty or as literal `$VAR` | Verify the variable in Settings → Secrets and variables → Actions is set correctly and that no `env:` block in the workflow re-declares it with `"$VAR"` literals |
 | 🟠 | `tsconfig include` empty during build | Merge conflict in `tsconfig.json` | Restore with `include: ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]` |
 | 🟠 | `@ionic/vue peer dep mismatch` | Outdated Ionic version | Align `apps/docs/package.json` to `^8.8.12` |
 | 🟡 | Site doesn't reflect changes | Browser cache | `Ctrl+Shift+R` or incognito window |
@@ -392,7 +421,7 @@ The CLI only processes strings that changed since the last run (tracked in
 
 ## 🔴 Rollback
 
-1. Go to GitLab → **CI/CD → Pipelines**.
+1. Go to GitHub → **Actions** and select the run of the tag to roll back.
 2. Find a previous **green** pipeline.
 3. Download the `dist.tar.gz` artifact from that pipeline.
 4. Follow the steps in the **[Manual deploy](#manual-deploy-if-ci-fails)** section
@@ -404,7 +433,7 @@ The CLI only processes strings that changed since the last run (tracked in
 
 | File | Content |
 |---|---|
-| [`.gitlab-ci.yml`](.gitlab-ci.yml) | Full CI/CD pipeline definition |
+| [`.github/workflows/release.yml`](.github/workflows/release.yml) | Full CI/CD pipeline definition |
 | [`packages/vue/package.json`](packages/vue/package.json) | `@dowar/ionic-extra-vue` — dependencies and scripts |
 | [`packages/react/package.json`](packages/react/package.json) | `@dowar/ionic-extra-react` — placeholder |
 | [`packages/angular/package.json`](packages/angular/package.json) | `@dowar/ionic-extra-angular` — placeholder |

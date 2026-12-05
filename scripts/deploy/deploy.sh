@@ -205,6 +205,39 @@ esac
 # ============================================================
 # SSH Setup — mirrors .gitlab-ci.yml .ssh_setup exactly
 # ============================================================
+# The private key can arrive in two shapes: as the content of the
+# variable, or as the path to a file (a GitLab file variable holds the
+# content in a file and puts the path in the variable).
+write_private_key() {
+    local destination="$1" source_value="$2"
+    if [ -f "$source_value" ]; then
+        cp "$source_value" "$destination"
+    else
+        printf '%s\n' "$source_value" > "$destination"
+    fi
+    chmod 600 "$destination"
+}
+
+# Check that the file really holds a private key. A malformed key would fail
+# later at connection time with an opaque ssh error.
+validate_private_key() {
+    local key_file="$1"
+    if ! command -v ssh-keygen >/dev/null 2>&1; then
+        if [[ "${ALLOW_UNVALIDATED_SSH_KEY:-}" == "1" ]]; then
+            log_warn "ssh-keygen not found — the private key format is NOT validated"
+            return 0
+        fi
+        log_error "ssh-keygen not found — the private key cannot be validated"
+        return 1
+    fi
+    if ssh-keygen -y -f "$key_file" >/dev/null 2>&1; then
+        log_debug "Private key format OK: $key_file"
+        return 0
+    fi
+    log_error "Invalid private key: $key_file"
+    return 1
+}
+
 setup_ssh() {
   local ssh_dir="$HOME/.ssh"
 
@@ -221,11 +254,12 @@ setup_ssh() {
   if [[ -n "${SSH_PRIVATE_KEY:-}" ]]; then
     if [[ -f "$ssh_dir/id_rsa" ]]; then
       log_warn "SSH auth: SSH_PRIVATE_KEY set but $ssh_dir/id_rsa already exists — keeping existing key"
+      validate_private_key "$ssh_dir/id_rsa" || exit 2
       USE_KEY_FILE=true
       KEY_SOURCE="existing-file"
     else
-      echo "$SSH_PRIVATE_KEY" > "$ssh_dir/id_rsa"
-      chmod 600 "$ssh_dir/id_rsa"
+      write_private_key "$ssh_dir/id_rsa" "$SSH_PRIVATE_KEY"
+      validate_private_key "$ssh_dir/id_rsa" || exit 2
       log_info "SSH auth: SSH_PRIVATE_KEY (GitLab CI style)"
       USE_KEY_FILE=true
       KEY_SOURCE="SSH_PRIVATE_KEY"
@@ -684,17 +718,24 @@ deploy_docs() {
   run_cmd "Build all packages" "$BUILD_CMD"
 
   log_phase "PACKAGE ARTIFACT"
-  run_cmd "Compress docs build" "cd '$ARTIFACT_SOURCE' && tar czf '../../$ARTIFACT_NAME' . && cd ../.."
+  # Use absolute destination + tar -C so the artifact lands at a known path
+  # regardless of ARTIFACT_SOURCE depth. The previous `cd .../../..` pattern
+  # silently miscounted one `..` and dropped the tarball into docs/ instead
+  # of the repo root, which made the next scp step fail with
+  # "stat local dist.tar.gz: No such file or directory".
+  run_cmd "Compress docs build" \
+    "tar -czf '$REPO_ROOT/$ARTIFACT_NAME' -C '$ARTIFACT_SOURCE' ."
 
   log_phase "UPLOAD"
-  run_cmd "Upload tarball to server" "scp ${SCP_OPTS[*]} $ARTIFACT_NAME ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}"
+  run_cmd "Upload tarball to server" \
+    "scp ${SCP_OPTS[*]} '$REPO_ROOT/$ARTIFACT_NAME' ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}"
 
   log_phase "REMOTE EXTRACT"
   REMOTE_CMD="cd ${DEPLOY_PATH} && tar xzvf ${ARTIFACT_NAME} && rm ${ARTIFACT_NAME}"
   run_remote "Extract on server" "$REMOTE_CMD"
 
   log_phase "CLEANUP"
-  [[ "$DRY_RUN" != "true" ]] && rm -f "$ARTIFACT_NAME"
+  [[ "$DRY_RUN" != "true" ]] && rm -f "$REPO_ROOT/$ARTIFACT_NAME"
   log_info "Local artifact cleaned up"
 }
 

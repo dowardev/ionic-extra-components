@@ -5,7 +5,7 @@
   "homepage": "https://ionic-components.dowar.xyz/",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/dowardev/ionic-extra-components"
+    "url": "https://github.com/dowardev/ionic-extra-components"
   },
   "version": "0.16.0",
   "license": "GPL-3.0-or-later",
