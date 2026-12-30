@@ -34,6 +34,11 @@ Several changelogs, no duplication:
 - The deployment documentation now describes the whole pipeline and states
   that only an unreachable server is retried, since retrying cannot fix a
   rejected key or a changed host key.
+- **The daily dependency audit**: the pipeline now reads the committed
+  lockfile every day and fails when it carries a known advisory, so the
+  notification arrives before a vulnerable package reaches a release. It opens
+  no pull request and changes no version. The advisories that are already
+  known are still open, so the first runs fail until they are drained.
 
 ### Fixed
 
